@@ -315,15 +315,7 @@ export default function ProfileEditPage() {
       setSaveStatus('saved')
       setTimeout(() => setSaveStatus('idle'), 2500)
     } catch (err: unknown) {
-      const fromBody = typeof err === 'object' && err !== null && 'message' in err
-        ? (err as { message?: unknown }).message
-        : undefined
-      const detail = err instanceof Error
-        ? err.message
-        : typeof fromBody === 'string' && fromBody
-          ? fromBody
-          : 'The save was rejected.'
-      setErrorMsg(`Could not save. Nothing was changed. ${detail}`)
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to save. Try again.')
       setSaveStatus('error')
     }
   }
