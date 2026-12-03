@@ -309,8 +309,7 @@ export default function ProfileEditPage() {
 
       if (error) throw error
 
-      // Update snapshot so isDirty resets to false. This runs only after the
-      // single update succeeds, so a rejected season value does not clear the form.
+      // Update snapshot so isDirty resets to false
       savedSnapshot.current = { ...form }
       setOriginalName(form.commander_name)
       setSaveStatus('saved')
