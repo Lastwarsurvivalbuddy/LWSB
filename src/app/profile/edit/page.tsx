@@ -309,13 +309,22 @@ export default function ProfileEditPage() {
 
       if (error) throw error
 
-      // Update snapshot so isDirty resets to false
+      // Update snapshot so isDirty resets to false. This runs only after the
+      // single update succeeds, so a rejected season value does not clear the form.
       savedSnapshot.current = { ...form }
       setOriginalName(form.commander_name)
       setSaveStatus('saved')
       setTimeout(() => setSaveStatus('idle'), 2500)
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : 'Failed to save. Try again.')
+      const fromBody = typeof err === 'object' && err !== null && 'message' in err
+        ? (err as { message?: unknown }).message
+        : undefined
+      const detail = err instanceof Error
+        ? err.message
+        : typeof fromBody === 'string' && fromBody
+          ? fromBody
+          : 'The save was rejected.'
+      setErrorMsg(`Could not save. Nothing was changed. ${detail}`)
       setSaveStatus('error')
     }
   }

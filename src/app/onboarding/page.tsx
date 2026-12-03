@@ -1009,8 +1009,11 @@ export default function OnboardingFlow() {
     loadProfile();
   }, []);
 
-  async function saveProgress(nextStep: number, complete = false) {
-    if (!supabase) return;
+  async function saveProgress(nextStep: number, complete = false): Promise<boolean> {
+    if (!supabase) {
+      setError('Could not save. Nothing was changed. The app is not connected.');
+      return false;
+    }
     setSaving(true);
     setError(null);
     try {
@@ -1043,40 +1046,52 @@ export default function OnboardingFlow() {
         updated_at: new Date().toISOString(),
       }).eq('id', user.id);
       if (upsertError) throw upsertError;
+      return true;
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : JSON.stringify(err));
+      const fromBody = typeof err === 'object' && err !== null && 'message' in err
+        ? (err as { message?: unknown }).message
+        : undefined;
+      const detail = err instanceof Error
+        ? err.message
+        : typeof fromBody === 'string' && fromBody
+          ? fromBody
+          : 'The save was rejected.';
+      setError(`Could not save. Nothing was changed. ${detail}`);
+      return false;
     } finally {
       setSaving(false);
     }
   }
 
   // Standard advance — used by steps 1–13.
+  // A rejected write stays on this step. The database update is one statement,
+  // so a constraint failure leaves the saved profile untouched.
   async function advance() {
     const nextStep = step + 1;
-    await saveProgress(nextStep);
-    setStep(nextStep);
+    const saved = await saveProgress(nextStep);
+    if (saved) setStep(nextStep);
   }
 
   // Advance from Step 14 (Reasons). Skip Step 15 entirely if the R4/R5 gate
   // isn't met — jump straight to Complete (Step 16).
   async function advanceFromReasons() {
     const nextStep = shouldShowAffiliateNudge(data) ? 15 : 16;
-    await saveProgress(nextStep);
-    setStep(nextStep);
+    const saved = await saveProgress(nextStep);
+    if (saved) setStep(nextStep);
   }
 
   // Affiliate nudge "Apply" — save progress as Complete, then route to /affiliate.
   // Treating Apply as completion of onboarding; they come back to dashboard from
   // the affiliate flow independently.
   async function advanceApplyToAffiliate() {
-    await saveProgress(TOTAL_STEPS + 1, true);
-    window.location.href = '/affiliate';
+    const saved = await saveProgress(TOTAL_STEPS + 1, true);
+    if (saved) window.location.href = '/affiliate';
   }
 
   // Affiliate nudge "Skip for now" — advance to Complete (Step 16).
   async function advanceSkipAffiliate() {
-    await saveProgress(16);
-    setStep(16);
+    const saved = await saveProgress(16);
+    if (saved) setStep(16);
   }
 
   function back() {
@@ -1090,8 +1105,8 @@ export default function OnboardingFlow() {
   }
 
   async function complete() {
-    await saveProgress(TOTAL_STEPS + 1, true);
-    window.location.href = '/upgrade';
+    const saved = await saveProgress(TOTAL_STEPS + 1, true);
+    if (saved) window.location.href = '/upgrade';
   }
 
   const stepProps: StepProps = { data, setData, onNext: advance, onBack: back, step };
