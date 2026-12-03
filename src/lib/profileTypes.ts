@@ -1,8 +1,8 @@
 // src/lib/profileTypes.ts
 // Central type definitions for profile bucket system
-// Last updated: March 31, 2026 — Season 6 Shadow Rainforest added; S1-S4 names added
+// Last updated: December 3, 2026 — Season 7 Return to the Golden Realm added
 
-export type Season = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export type Season = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export type SquadPowerTier =
   | 'under_10m'
