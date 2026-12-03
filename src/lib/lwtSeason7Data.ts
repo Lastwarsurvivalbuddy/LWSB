@@ -1,20 +1,53 @@
 // src/lib/lwtSeason7Data.ts
-// Season 7 (Return to the Golden Realm) — early official guide
-// Buddy's prompt appends getSeason7UpcomingBlock() for every player, labeled
-// "Upcoming season (Season 7), early info". It does not replace the current-season guide.
-// getSeason7Summary() is the longer reference and is not injected (prompt size).
+// Season 7 (Return to the Golden Realm).
+// When the commander's season is 7, Buddy's prompt injects getSeason7Summary()
+// as the current-season guide (same pattern as Seasons 1–6).
+// For every other season, Buddy appends getSeason7UpcomingBlock() so a Season 7
+// question still has this module. That block is not their current season.
 //
-// EARLY INFO, updated as official details are released. Last updated Nov 9, 2026.
+// Last read from cpt-hedge.com: Dec 3, 2026.
 //
 // Two kinds of source, kept apart:
-//   1. Official FirstFun posts (below). These are the "confirmed" sections.
-//   2. REPORTED BY CPT-HEDGE (unofficial) sections (SEASON7_COMMUNITY_*), added Nov 9, 2026,
-//      from cpt-hedge.com only. Unofficial. Buddy must say so.
-//      • https://cpt-hedge.com/guides/season-7-preseason — published 2026-11-09
-//      • https://cpt-hedge.com/guides/season-7-first-look — published 2026-10-20, updated 2026-11-05
-//      • https://cpt-hedge.com/guides/season-7-map-guide — published 2026-11-05
-//      • https://cpt-hedge.com/guides/season-7-desert-storm-changes — published 2026-11-05
-//   Do not move a fact reported by cpt-hedge.com into a confirmed section until an official post states it.
+//   1. Official FirstFun posts (the sections that are not titled REPORTED BY CPT-HEDGE).
+//   2. REPORTED BY CPT-HEDGE (unofficial) sections. From cpt-hedge.com only.
+//      Buddy must say so. Never call those facts confirmed.
+//      Read Dec 3, 2026:
+//      • https://cpt-hedge.com/guides/season-7-ultimate-guide
+//      • https://cpt-hedge.com/guides/season-7-preseason
+//      • https://cpt-hedge.com/guides/season-7-first-look
+//      • https://cpt-hedge.com/guides/season-7-map-guide (page says updated Nov 26, 2026)
+//      • https://cpt-hedge.com/guides/season-7-desert-storm-changes
+//      • https://cpt-hedge.com/guides/season-7-combat-lab
+//      • https://cpt-hedge.com/guides/season-7-season-summary
+//      • https://cpt-hedge.com/guides/season-7-hero-awakening
+//      • https://cpt-hedge.com/guides/season-7-carlie-awakening
+//      • https://cpt-hedge.com/guides/season-7-mcgregor-awakening
+//      • https://cpt-hedge.com/guides/season-7-murphy-awakening
+//      • https://cpt-hedge.com/guides/season-7-hero-promotion
+//      • https://cpt-hedge.com/guides/season-7-global-expedition
+//      • https://cpt-hedge.com/guides/season-7-purge-action
+//      • https://cpt-hedge.com/guides/season-7-digging-stronghold-clash
+//      • https://cpt-hedge.com/guides/season-7-city-clash
+//      • https://cpt-hedge.com/guides/season-7-return-of-the-dead
+//      • https://cpt-hedge.com/guides/season-7-temple-conquest
+//      • https://cpt-hedge.com/guides/season-7-trade-posts
+//      • https://cpt-hedge.com/guides/season-7-worm-slayer
+//      • https://cpt-hedge.com/guides/season-7-build-an-oasis
+//      • https://cpt-hedge.com/guides/season-7-desert-treasure
+//      • https://cpt-hedge.com/guides/season-7-war-merit-shop
+//      • https://cpt-hedge.com/buildings/combat-lab
+//      • https://cpt-hedge.com/buildings/curse-research-lab-s7
+//      • https://cpt-hedge.com/buildings/blessing-fountain-s7
+//      • https://cpt-hedge.com/buildings/protectors-field-s7
+//      • https://cpt-hedge.com/buildings/tank-base-s7
+//      • https://cpt-hedge.com/buildings/air-force-base-s7
+//      • https://cpt-hedge.com/buildings/missile-vehicle-base-s7
+//      • https://cpt-hedge.com/maps/season-7/interactive
+//      • https://cpt-hedge.com/calculators/profession-skills/engineer/season-7
+//      • https://cpt-hedge.com/calculators/profession-skills/warleader/season-7
+//   Earlier reads, still the source of the pre-season boost text: the same preseason,
+//   first-look, map, and desert-storm pages as of Nov 9, 2026.
+//   Do not move a fact reported by cpt-hedge.com into a confirmed section.
 //   • Wiki 620 "Season 7: Return to the Golden Realm is coming soon!"
 //     https://wiki.lastwar.com/en/show/620 — created 2026-10-18. Announcement image
 //     file S_VII_Wiki620_20261027_EN.png, revision dated 2026-10-27.
@@ -36,15 +69,16 @@
 export const SEASON7_EARLY_NOTE = `
 SEASON 7 — EARLY INFO
 
-Early info, updated as official details are released. Last updated Nov 9, 2026.
+Last read Dec 3, 2026. The publisher's October posts say some schedule content was still in development and may change. cpt-hedge.com says its Season 7 ultimate guide is based on the first batch of servers and that the in-game version is always leading.
 
 HOW TO ANSWER A SEASON 7 QUESTION:
-- Use only the facts in this module. This is early official info, and the publisher says some of it is still in development and may change.
-- If the question is on the Not yet confirmed list, or the answer is not written in this module, say you do not know. Do not guess. Do not invent a start date, a server group, a reward amount, a building, a tech change, a skill number, or a Combat Plan name.
-- Season days (D3, D28, D49, and the rest) are counts from the day the season starts on that server. Do not turn them into a calendar date. Do not say which weekday the season starts on.
+- Use only the facts in this module.
+- If the question is on the Not yet confirmed list, or the answer is not written in this module, say you do not know. Do not guess.
+- Season days (D3, D28, D49, and the rest) are counts from the day the season starts on that server. A calendar date reported by cpt-hedge.com is unofficial. Do not invent a date for a later server batch.
 - If the player's in-game event calendar disagrees with this guide, the in-game calendar wins. Say that.
+- Where the October 26, 2026 wiki schedule and a later cpt-hedge.com page disagree, say both, label the cpt-hedge.com line unofficial, and do not pick a winner.
 - Use official names. If the player uses a community alias, answer with the official name and mention the alias (see Naming).
-- Where sources differ (Thunder Feathers vs Tesla Coil), say the sources differ. Do not pick a winner.
+- Where sources differ (Thunder Feathers vs Tesla Coil, and any other pair called out below), say the sources differ. Do not pick a winner.
 - Sections titled REPORTED BY CPT-HEDGE (unofficial) come from cpt-hedge.com, not from the publisher. When you use one, say it is reported by cpt-hedge.com and is unofficial. Never call it confirmed.
 `;
 
@@ -53,19 +87,20 @@ SEASON 7 — NOT YET CONFIRMED
 
 If a player asks about any item on this list, say you do not know. Do not guess. Do not fill the gap with another season's numbers or with a community post.
 
-- Official start date. Reported by cpt-hedge.com (unofficial): pre-season began Nov 9, 2026 on servers 3-164 (see REPORTED BY CPT-HEDGE (unofficial): Pre-season).
-- Server rollout (which servers, and in what order). Reported by cpt-hedge.com (unofficial) for the first batch only (servers 3-164). Later batches: unknown.
-- Reward details (item lists, quantities, rank cutoffs). The only confirmed reward rule is that week 8 rewards are distributed from Alliance Goldust rankings.
-- Building and tech changes and their costs. Reported by cpt-hedge.com (unofficial): building names and purposes only (see REPORTED BY CPT-HEDGE (unofficial): Resources and buildings). Costs, levels, and tech trees: unknown.
-- Pre-season length and tasks. Reported by cpt-hedge.com (unofficial): 2 weeks, with a 7-day Season Preview event.
-- Names, effects, and numbers for the new Alliance Skills
-- Combat Plan names, categories, and any numeric effects. Reported by cpt-hedge.com (unofficial): three categories and three previewed plan names (see REPORTED BY CPT-HEDGE (unofficial): Combat Plans). Full plan list and all numbers: unknown.
-- Awakening shard counts, and any awakening prerequisites beyond red stars and the Global Expedition requirements described below
-- Base skin and its buff. Reported by cpt-hedge.com (unofficial): Meow-lody (see REPORTED BY CPT-HEDGE (unofficial): Season boosts).
-- Map layout. Reported by cpt-hedge.com (unofficial): a Season 3 style square desert map, not the combined multi-warzone map (see REPORTED BY CPT-HEDGE (unofficial): Map). City names, buffs, and capture limits: unknown.
-- Migration groupings and how Factions are matched
-- Hero troop type (Aircraft, Missile, or Tank) for Carlie, McGregor, or Murphy — the official Season 7 announcements do not state it. cpt-hedge.com lists Carlie Aircraft, McGregor Missile, Murphy Tank (unofficial).
-- A calendar date for any season day
+Still unknown. If asked, say you do not know. Do not fill the gap from another season.
+
+- Later server batches after servers 3-164, and any start date for them. cpt-hedge.com reports only the first batch.
+- The item list and quantities inside most reward tiers. cpt-hedge.com reports Gold Dust cutoffs and rank bands (see REPORTED BY CPT-HEDGE (unofficial): Rewards) and says the tiers share the same reward types in larger amounts. It does not print those item lists.
+- Exact daily capture caps for cities and strongholds. cpt-hedge.com says they are shown in-game under Alliance, Alliance Cities, and does not print the numbers.
+- How Factions are grouped and matched. cpt-hedge.com says the warzones are expected to split into two factions ahead of Golddust Conquest, and that the details would be added once the first servers reach week 3. Those details are not in the guide.
+- Whether the four Consoles run the Season 6 Console Contest. cpt-hedge.com says that is likely and not yet confirmed.
+- Desert Storm rescue numbers (units restored, Battle Points, how often a Recon Plane can be sent) and what Battlefield Achievements pay. The desert-storm page still says those changes are not live yet.
+- The Summon Protector base-skill effect.
+- Desert Protector conversion rates, and the Protector skills unlocked by how many you own.
+- Season 7 Global Expedition area buffs and the Season 7 shard payout table. cpt-hedge.com says those are not confirmed and points at the Season 6 guide for how the mode worked last season. Do not copy Season 6 numbers onto Season 7.
+- Season 7 Awakening Swap rules beyond the open day. cpt-hedge.com says it opens on day 29 and points at the Season 6 swap guide for how it worked last season.
+- A calendar date for a season day on any server outside the first batch.
+- Any profession-skill effect that is not written in the profession section below. The Season 7 profession calculators show skill names without effects on the page.
 `;
 
 export const SEASON7_NAMING = `
@@ -86,7 +121,7 @@ export const SEASON7_OVERVIEW = `
 SEASON 7 — RETURN TO THE GOLDEN REALM (overview)
 
 Official name: Season 7: Return to the Golden Realm.
-Status: announced. No official start date or server list in the official posts. Reported by cpt-hedge.com (unofficial): the pre-season began Nov 9, 2026 on servers 3-164 (see REPORTED BY CPT-HEDGE (unofficial): Pre-season). Early info. Last updated Nov 9, 2026.
+Status: the October official posts did not give a start date or a server list. Reported by cpt-hedge.com (unofficial), read Dec 3, 2026: the first batch, servers 3-164, started the pre-season on November 9, 2026 and started the season on November 23, 2026. Other servers follow later. No dates for them are on the pages. See REPORTED BY CPT-HEDGE (unofficial): Pre-season. Last read Dec 3, 2026.
 Length: 8 weeks, labeled WK1 through WK8 on the official schedule. WK8 is the Season Summary.
 Day counts on the schedule are season days (day 1 is the season's first day on that server).
 
@@ -255,7 +290,7 @@ What is confirmed:
 - Which plans are available shifts with the day's activity. Development-focused options are for non-combat days. Combat-focused options are for battle days.
 - The announcement also describes holding the line versus chaining offensive options. It does not name those options.
 
-Do not present a plan name or effect from cpt-hedge.com as official. Names and effects reported by cpt-hedge.com (unofficial) are in REPORTED BY CPT-HEDGE (unofficial): Combat Plans, and must be labeled as reported by cpt-hedge.com and unofficial. Never call them confirmed.
+Do not present a plan name or effect from cpt-hedge.com as official. The later plan list, with unlock levels and effects, is in REPORTED BY CPT-HEDGE (unofficial): Combat Plans. Label it unofficial. Never call it confirmed.
 `;
 
 export const SEASON7_DESERT_STORM = `
@@ -277,9 +312,9 @@ SEASON 7 — SEASON REWARDS
 Week 8 is the Season Summary. Rewards are distributed based on Alliance Goldust rankings.
 Goldust itself is won on the Goldust Conquest days (D24, D27, D31, D34, D38, D41, D45, D48), so those battles are what the ranking is built from. The schedule does not publish the ranking formula.
 
-Reward details — items, amounts, and rank cutoffs — are not published. If asked what a rank pays, say you do not know.
+The official posts do not publish reward items, amounts, or rank cutoffs. cpt-hedge.com later reported tier cutoffs and shop items. Those are unofficial. See REPORTED BY CPT-HEDGE (unofficial): Rewards and War Merit. Do not call them confirmed. If a number is not in either place, say you do not know.
 
-War Merit is the season currency shown on the official schedule. The War Merit Shop runs WK1–WK8 and refreshes weekly. The shop's item list is not in the official posts. If asked what the shop sells, say you do not know.
+War Merit is the season currency shown on the official schedule. The War Merit Shop runs WK1–WK8 and refreshes weekly.
 `;
 
 export const SEASON7_OTHER_CONFIRMED = `
@@ -300,41 +335,80 @@ The August 3 preview also asked for feedback on Exclusive Weapons, Tactics Cards
 A separate October 21, 2026 notice (wiki 621, Oct Week 4 Updates) added a Crystal Shop tab on the Shop building and a Limited Time Check-In for Oct 26–Nov 1, server time. That notice is not a Season 7 feature list. Do not describe the Crystal Shop or that check-in as part of Season 7.
 `;
 
+
 // ---------------------------------------------------------------------------
-// REPORTED BY CPT-HEDGE (unofficial). Source: cpt-hedge.com public guides only, read Nov 9, 2026.
-// Buddy must label every fact below as reported by cpt-hedge.com and unofficial, never confirmed.
+// REPORTED BY CPT-HEDGE (unofficial). Source: cpt-hedge.com public pages only.
+// First read Nov 9, 2026. Re-read Dec 3, 2026. The Nov 26, 2026 map update and
+// the post-launch guides replace the earlier "not yet reported" lines they cover.
+// Buddy must label every fact below as reported by cpt-hedge.com and unofficial,
+// never confirmed. If the in-game screen disagrees, the game wins.
 // ---------------------------------------------------------------------------
 
 export const SEASON7_COMMUNITY_PRESEASON = `
-SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): PRE-SEASON
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): PRE-SEASON AND START
 
-Reported by cpt-hedge.com on Nov 9, 2026. Unofficial. Never call it confirmed. If the player's game shows something different, the game wins.
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed. The ultimate guide says it is based on the first batch of servers and that some details may still change. If the player's game shows something different, the game wins.
 
-- The pre-season lasts two weeks. The first batch of servers (3-164) started the pre-season on November 9, 2026. Other servers follow later; no dates are reported for them.
-- The season itself starts after the two-week pre-season. No exact season start date is reported. Do not calculate one.
+- The pre-season lasts two weeks. Servers 3-164 started the pre-season on November 9, 2026.
+- Those same servers started Season 7 on November 23, 2026, after that two-week pre-season. The season runs 8 weeks.
+- Other servers follow later. No dates for them are on the pages. Do not invent one.
+- cpt-hedge.com says day 1 of the season is a Monday, so the season-day numbers line up with in-game weekdays, and day 28 is the Sunday of week 4.
 - The pre-season hub has three parts: Season VII (Grouping, Rules, and Rewards tabs), Season Boost (Pre-Season), and Season Preview.
-- Season Preview is a 7-day event. A new task stage unlocks each day. Finishing a stage gives its rewards. A skipped stage still unlocks its preview the next day, but its rewards are missed, so check in daily.
+- Season Preview is a 7-day event. A new task stage unlocks each day. Finishing a stage gives its rewards. A skipped stage still unlocks its preview the next day, but its rewards are missed.
 - Players need to download the new season pack.
-- Grouping and Faction details are not yet reported.
-- cpt-hedge.com says day 1 of the season is a Monday, so day 28 is the Sunday of week 4.
+- Grouping and how Factions are matched are not reported. The Faction Awards sit in week 3. The ultimate guide says the warzones of the season group are expected to split into two factions ahead of Golddust Conquest, and that the details would be added once the first servers reach week 3. Those details are not in the guide.
+`;
+
+export const SEASON7_COMMUNITY_SCHEDULE = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): SCHEDULE DIFFERENCES
+
+The October 26, 2026 wiki schedule is in the official sections above. cpt-hedge.com's later pages, read Dec 3, 2026, describe the live first-batch calendar. Where they disagree, say both and label this section unofficial. The in-game calendar wins.
+
+Reported the same as the October schedule:
+- Stronghold Conquest, days 1-14. In-game name: Digging Stronghold Clash.
+- City Clash: Lv1 D3, Lv2 D6, Lv3 D10, Lv4 D13, Lv5 D17, Lv6 D20.
+- Return of the Dead: D9, D12, D16, D19, D23, D26. cpt-hedge.com says those are Tuesdays and Fridays.
+- Global Expedition: phase 1 D4-17 (14 days), phase 2 D18-31 (14 days), phase 3 D32-49 (18 days).
+- Trade Posts: levels 1-2 on D14, D21, D28, D35, D42. Levels 3-4 on D18, D25, D32, D39, D46.
+- Capitol Conquest on D28.
+- Golddust Conquest: D24, D27, D31, D34, D38, D41, D45, D48.
+- Faction Duel on D49.
+- War Merit Shop, weeks 1-8.
+- Hero Awakening highlighted in weeks 1, 3, and 5. cpt-hedge.com also says all three awakenings open on day 4.
+
+Reported differently from the October wiki image:
+- Purge Action: the October schedule says a 7-day week-1 event. cpt-hedge.com's calendar says days 1-9. The purge guide says the official schedule lists it as a week-1 event, but the in-game timer keeps it open until the end of day 9.
+- Temple Conquest: the October image says D15 level 1, D22 levels 1-2, D29 levels 1-3, D36 levels 1-4. cpt-hedge.com says Lv1-2 on day 15, Lv1-4 on day 22, Lv1-6 on day 29, and all Lv1-7 on day 36. See the map section for which temple that is.
+- Sandworm Crisis is days 1-14. Worm Slayer then runs weeks 3-7. The October schedule named only Worm Slayer for weeks 3-7.
+- Season Summary: a mid-season settlement at the end of day 28, plus the final settlement in week 8. The October schedule named only the week-8 summary.
+
+Week shape reported by the ultimate guide:
+- Week 1: Purge Action, Stronghold Conquest, Sandworm Crisis, City Clash Lv1 on day 3 and Lv2 on day 6, Hero Awakening, Global Expedition phase 1 from day 4, War Merit Shop, Combat Lab.
+- Week 2: Return of the Dead on days 9 and 12. City Clash Lv3 on day 10 and Lv4 on day 13. First Lv1-2 Trade Posts on day 14. Purge Action ends after day 9. Stronghold Conquest and Sandworm Crisis end after day 14.
+- Week 3: Factions expected. Temple Conquest Lv1-2 on day 15. Worm Slayer replaces Sandworm Crisis. Second Hero Awakening week. Hero Promotion opens and stays to the end of the season. City Clash Lv5 on day 17 and Lv6 on day 20. Return of the Dead on days 16 and 19. Trade Posts Lv3-4 on day 18 and Lv1-2 on day 21. Global Expedition phase 2 opens on day 18.
+- Week 4: Golddust Conquest on days 24 and 27. Temples through Lv4 on day 22. Return of the Dead on days 23 and 26. Capitol Conquest and the mid-season settlement at the end of day 28.
+- Week 5: Golddust Conquest on days 31 and 34. Temples through Lv6 on day 29. Third Hero Awakening week. Global Expedition phase 3 from day 32 through day 49. Build an Oasis phase 2 starts.
+- Week 6: Golddust Conquest on days 38 and 41. All temples, including Lv7, on day 36.
+- Week 7: Golddust Conquest on days 45 and 48. Last Lv3-4 Trade Posts on day 46. Faction Duel on day 49.
+- Week 8: rewards from Alliance Gold Dust rankings, the Faction Gold Dust ranking, and Faction War Rank.
 `;
 
 export const SEASON7_COMMUNITY_BOOSTS = `
 SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): SEASON BOOSTS
 
-Reported by cpt-hedge.com from the in-game pre-season screens. Unofficial. Never call it confirmed. The boosts unlock progressively as the season advances.
+Reported by cpt-hedge.com from the in-game pre-season screens, and restated in the ultimate guide. Unofficial. Never call it confirmed. The boosts unlock progressively as the season advances.
 
-Meow-lody (base skin, returns from Season 3). cpt-hedge.com says staff confirmed it as the Season 7 base skin. That report is unofficial. Never call it confirmed.
+Meow-lody (base skin, returns from Season 3). The first-look page says staff confirmed it as the Season 7 base skin, the same base as Season 3. That report is unofficial. Never call it confirmed. If the commander still has it from Season 3, cpt-hedge.com says they are already set.
 - Mummy Attack +5% (Holding In Stock Attributes).
-- Unlocks the Summon Protector base skill (Holding In Stock Attributes). Its effect is not yet reported.
-- When someone Likes your base, the commander who liked it gets a Desert Gift (1 claim per commander for the same base).
+- Unlocks the Summon Protector base skill (Holding In Stock Attributes). Its effect is not reported. cpt-hedge.com guesses it ties into Desert Protectors. That guess is not a fact. Do not describe an effect.
+- When someone Likes the base, the commander who liked it gets a Desert Gift (1 claim per commander for the same base).
 
 Warrior's Monument (decoration)
 - Raises the chance of an S7 Gift Chest from Rallies: 1% at first, +1% per level, up to 5%.
 - Comes from Taylor, a paid survivor.
 
 Hospital Enhanced
-- PvP unit death reduction +25% during the season. Applies automatically.
+- PvP unit death reduction +25% during the season. Applies automatically. It also tracks the total number of unit deaths reduced over the season.
 
 Hero buffs during the season
 - Murphy, Carlie, and McGregor each reduce Damage Taken from Monsters by 5%.
@@ -343,103 +417,328 @@ Hero buffs during the season
 export const SEASON7_COMMUNITY_RULES = `
 SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): SEASON RULES
 
-Reported by cpt-hedge.com from the in-game pre-season Rules tab. Unofficial. Never call it confirmed. Exact numbers are not yet reported. If asked for a number, say you do not know.
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed.
 
-Story: Captain Jones of the Scarlet Legion touched the Golden Necklace and became the vessel for a Pharaoh who slept for a thousand years. The Army of the Dead stirs, and the Golden Tribe, guardians of the Sacred Land, blame outsiders. Carlie and her vanguard head to the ruins.
+Story: Captain Jones of the Scarlet Legion touched the Golden Necklace and became the vessel for a Pharaoh who slept for a thousand years. The Army of the Dead stirs, and the Golden Tribe, guardians of the Sacred Land, blame outsiders. Carlie and her vanguard head to the ruins. The ultimate guide shortens it to: the Pharaoh has returned through Captain Jones's body.
 
 Gold Dust
-- Produced over time in captured Cities.
-- The more Gold Dust an alliance owns at the end of the season, the higher its ranking and rewards.
-- Capturing Cities turns sand into greenery ("Build an Oasis"). What that does in gameplay is not reported.
+- Produced over time in captured Cities. That is what the alliance ranking, the faction ranking, and almost all season rewards are built from.
+- Capturing Cities turns sand into greenery (Build an Oasis). See that section.
 
 Alliance Center
-- Gives bonuses to commanders and their allies, and protects bases from Sandworms. Lone commanders are more vulnerable. Advice from the season notes: keep your base inside Alliance Center range.
+- Gives bonuses to commanders and their allies, and protects bases from Large Sandworms. Lone commanders are more vulnerable. Advice from the season notes: keep the base inside Alliance Center range.
 
 Desert Protectors
-- After units are killed, a portion is automatically converted into Desert Protectors. The Protector Horn item gives Desert Protectors instantly.
-- The number owned decides which Protector skills unlock.
+- After units are killed, a portion is automatically converted into Desert Protectors. The Protector Horn item gives Desert Protectors instantly. The ultimate guide says this happens under the Pharaoh's Obelisk.
+- The number owned decides which Protector skills unlock. The skill names and the conversion rate are not reported.
 - Once they march, they do not return to the base. They vanish at season end.
 - The Protector's Field building raises the maximum number you can hold.
-- Conversion rates and Protector skill effects: not reported.
 
-Sandworm Crisis
-- Sandworms react to the noise of frequent battles.
-- Small Sandworm: surrounds bases near the noise. Those bases cannot send troops for a while. A teleport escapes, but the sandworm flees and its rewards are lost.
-- Large Sandworm: attacks the base that made the noise and blasts it away, unless the base is inside Alliance Center range.
-- Giant Sandworm: ignores normal sounds. It can only be captured with Trap Landmines. Where Trap Landmines come from: not reported.
+Sandworms
+- They react to the noise of frequent battles. The worm guide calls that shock waves: alliance fights fill a shock-wave bar, and the commander who triggers the last shock wave attracts a sandworm. After it is defeated, that commander gets a bonus discovery reward by mail. Leaving the alliance stops shock-wave buildup.
+- Small Sandworm: encircles bases near the noise. Those bases cannot send troops for a while. Rally marches already on the way can continue. A teleport escapes, but the sandworm flees and its rewards are lost. cpt-hedge.com says it is usually better to have the alliance kill it.
+- Large Sandworm: appears as the event goes on. It blasts away the base that made the noise, unless the base is inside Alliance Center range.
+- Giant Sandworm: ignores normal sounds. It can be found with a Trap Landmine. The War Merit Shop sells a Trap Landmine Refill from week 3 (1,000 War Merit, weekly limit 5, season max 25). Where the first landmines come from is not stated.
 - Defeating Sandworms gives Sandworm Scales, exchanged at the Desert Bazaar.
+- Sandworm Crisis is days 1-14. Two daily missions: deal damage to sandworms once (200 War Merit) and participate in a kill once (200 War Merit). The ultimate guide says that is 400 War Merit a day. One-time goals pay 300, then 500 War Merit at later milestones (damage counts, kill counts, total damage 100M and 500M, single-attack damage 1M and 5M). Worm Slayer is weeks 3-7.
 `;
 
 export const SEASON7_COMMUNITY_RESOURCES = `
 SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): RESOURCES AND BUILDINGS
 
-Reported by cpt-hedge.com from the in-game pre-season Rules tab. Unofficial. Never call it confirmed. Costs, levels, and production numbers are not reported.
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed. Two pages on the same site disagree on two buildings. Say so. Do not pick a winner.
 
 Resources
 - Sacred Water: builds and upgrades season buildings, mainly the Curse Research Lab.
-- Mithril: builds and upgrades season buildings, such as the Blessing Fountain.
-- Power Cell: upgrades the Combat Lab to unlock stronger Combat Plans.
-- Unused Sacred Water, Mithril, and Power Cells convert into Profession EXP at season end. Season buildings are dismantled at season end.
-- Gold Dust is the ranking resource (see Season rules).
+- Mithril: the season guides say it builds and upgrades season buildings such as the Blessing Fountain. Strongholds produce it.
+- Power Cell: upgrades the Combat Lab.
+- Gold Dust is the ranking resource, produced by cities. It is not a construction resource.
+- Unused Sacred Water, Mithril, and Power Cells convert into Profession EXP at season end. Season buildings are dismantled at season end. Desert Protectors also disappear.
 
-Season buildings
-- Curse Research Lab (Sacred Water): grants Curse Resistance for desert threats. Required Curse Resistance levels: not reported.
-- Blessing Fountain (Mithril): improves Sacred Water production.
-- Protector's Field (Sacred Water and Mithril): raises maximum Desert Protector capacity.
-- Combat Lab (Power Cell): apply Combat Plans; upgrade it to unlock stronger plans.
+Curse Research Lab (Sacred Water). The building page says it unlocks at headquarters level 10 and has levels 1-30. The season guides call its stat Curse Resistance. The building page's column header says Virus Resistance. Same building, two names on cpt-hedge.com. Say the sources on that site use both names. Numbers in that column: level 1 is 250, level 5 is 1,500, level 20 is 9,000, level 30 is 15,000. Do not invent the levels in between.
+- Level 5 is required for the mid-season settlement rewards.
+- Level 20 is required for the faction ranking rewards.
+- The Weekly Pass adds +250 Curse Resistance and an extra Blessing Fountain.
+- Desert Bosses are heavily cursed. Stronghold boss resistance reported by the stronghold guide: Lv1 5,000, Lv2 8,750, Lv3 10,000, Lv4 12,000, Lv5 14,250, Lv6 15,250. Boss levels on those strongholds: 80, 90, 100, 110, 120, 130. Match resistance before the attack. cpt-hedge.com points at its Virus Resistance calculator with Season 7 selected for the damage loss. This module does not include that calculator's formula. If asked for the damage-loss percent, say you do not know.
 
-The season notes recommend prioritizing Season Specializations within your profession early.
+Blessing Fountain. The season guides say it improves Sacred Water production and is upgraded with Mithril. The building page header says it produces Mithril. Say those two cpt-hedge.com pages disagree. The building page also says there are four Blessing Fountains, each unlocked once the previous one reaches level 10, plus one more from the Weekly Pass, levels 1-30. Its level-1 row lists an hourly output of 720 and a max production time of 1 day. It does not say whether that output is Sacred Water or Mithril.
+
+Protector's Field. The pre-season rules text says it costs Sacred Water and Mithril. The building page says Food, Mithril, and Stone, unlocks at headquarters level 10, levels 1-30. Say the two pages disagree on the cost. The building page's Protector Limit column is 850 at level 1 and 2,600 at level 30. Its Protector HP, Attack, and Defense boost columns are 0 through level 10, then 1 at level 11 and 20 at level 30. The page does not say whether those boosts are percent. Do not call them percent.
+
+Combat Lab. See Combat Plans. Headquarters level 25. Upgraded with Power Cells. Levels 1-20. The building page's level-20 row: Power Cell cost 150 for that level, Compute Power storage 480, daily recovery 210, daily usage cap 250, 5-star plans.
+
+Troop bases, each levels 1-30, upgraded with Sacred Water, and each requires Curse Research Lab level 30:
+- Tank Base: boosts tank heroes' damage during Season 7.
+- Air Force Base: boosts aircraft heroes' damage during Season 7.
+- Missile Vehicle Base: boosts missile vehicle heroes' damage during Season 7.
+Per-level costs for these three are on the building pages and are not copied here. If asked for a specific level's cost, say you do not have that row.
+
+The season notes recommend prioritizing Season Specializations within the profession early.
 `;
 
 export const SEASON7_COMMUNITY_COMBAT_PLANS = `
 SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): COMBAT PLANS
 
-Reported by cpt-hedge.com, which says the developers previewed these. Unofficial. Never call it confirmed. Some translations call the system Operational Strategy.
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed. Some translations call the system Operational Strategy.
 
-- Plans are applied at the Combat Lab. Upgrading the Combat Lab with Power Cells unlocks stronger plans.
-- Three categories: Development (gathering, fighting in the wild, daily activities), Support (defending, healing, helping allies), and Attack (choosing targets, troop counters, ways to attack enemy positions).
-- Three previewed plans:
-  - Sandworm Bomb: plant it on your own base or an ally's base. A countdown starts. If nobody removes it, it explodes and deals heavy durability damage to nearby enemy bases. It is removed if the host base is knocked away or teleports. Bases hit become temporarily immune to more Sandworm Bomb damage.
-  - Call for Help: other players station troops at your base, and it slowly restores durability while they stay.
-  - Mummy Army: troops you lose while attacking a building can return as projections with reduced stats. Projections from several alliance members merge and, after a short time, automatically rally the building.
-- The full plan list, unlock levels, and every number: not reported. Say you do not know.
+The first-look page previewed three plans: Sandworm Bomb, Call for Help, and Mummy Army, in categories Development, Support, and Attack. The later Combat Lab guide is the full list. It does not use the names Call for Help or Mummy Army. It lists United Bastion and Guardian Army instead, plus Sandworm Bomb. Do not tell the player those preview names and the later names are the same system entry unless they ask, and if they ask, say the preview names are not in the later list.
+
+How it works, from the Combat Lab guide:
+- The Combat Lab offers a fresh random set of plans every day at 00:00 server time. The system recommends plans for that day's play. Unused plans are replaced at the next refresh and do not carry over.
+- Categories: Development (Farm), Support, and Offense (Attack). The ultimate-guide FAQ also says Farm, Attack, and Support.
+- Using a plan costs Compute Power. Plans available at the start cost 50. Compute Power recovers daily and unused Compute Power carries over, up to the storage cap. At Combat Lab level 1 the storage cap is 240, daily recovery is 150, and the daily usage cap is 150. The daily usage cap does not carry over. Use it every day or the recovery is wasted once storage is full.
+- Each plan can be used once per day. You cannot reactivate a plan while its previous effect is still running. Effects that span days stay active until they expire.
+- One Support plan and one Offense plan can be active at the same time. A new plan of the same type replaces the previous one.
+- From Combat Lab level 3, Targeted Swap replaces one unused plan with any unlocked plan that did not appear today, once per day.
+- Star levels follow the lab: 1 star at level 1, 2 stars at level 6, 3 at level 10, 4 at level 15, 5 at level 20. Higher stars make the effect stronger. The effects below are the 1-star effects.
+
+Plans, lab level, and 1-star effect:
+- Lv1 Season Resource Supply: instantly get 30,000 Mithril.
+- Lv1 Sacred Water Supply: for 60 minutes, each victory in the next 5 battles against Mummies gives 6,000 extra Sacred Water.
+- Lv1 Temporary Resistance Boost: for 60 minutes, all squads gain 250 temporary Resistance.
+- Lv1 Protector Supplies: get 50 Protector Horns.
+- Lv3 Bounty Squad: for 60 minutes, the next victorious rally against a Doom Elite gives 200 extra Diamonds to every participant who fights, up to 5 times per player per day.
+- Lv6 Defense Counterstrike: for 3 minutes, your own base defense troops gain 15% Morale. Not allied garrisons.
+- Lv6 Garrisoned Troops: for 5 minutes, the selected squad gains 20% Morale in its next 3 battles while garrisoning allied bases, neutral buildings, or alliance buildings.
+- Lv7 Intercity Trade Supplies: 1 truck dispatch and 5 Trade Contracts.
+- Lv7 Training Speed-up Supplies: 20 of the 1-hour training speed-ups.
+- Lv8 Radar Supplies: 10 Radar Task attempts.
+- Lv9 Building / Research Speed-up Supplies: 20 of the 1-hour building or research speed-ups.
+- Lv10 Arms Race Point Supplies: add 30,000 points to the current Arms Race phase.
+- Lv11 Preemptive Strike: for 5 minutes, the next 3 attacks on neutral buildings or Alliance Centers get +20% counter effect against enemy squads within 30% of your power.
+- Lv11 Combat First Aid: for 10 minutes, the selected squad's Death Rate is reduced by 10% in its first 5 battles against players.
+- Lv12 Targeted Blast: for 5 minutes, defeating 5 player squads in a row in a single march on a base or Alliance Center deals 1,000 bonus durability damage, up to 3 times, not in rallies.
+- Lv12 Trench Warfare: for 10 minutes, in the next 3 victorious defense battles at a neutral building or Alliance Center, 30% of injured, wounded, and killed units revive immediately.
+- Lv13 Precision Strike: for 10 minutes, the next 5 attacks on neutral buildings or Alliance Centers prioritize enemy squads up to 30% weaker than yours.
+- Lv13 Demolition Expert: for 10 minutes, deal 1,000 extra durability damage each time you demolish Ruins, and gain 0.5% Hero Attack for 5 minutes with allies who teleport onto the cleared territory.
+- Lv14 Prisoner Camp: for 5 minutes, 30% of enemy level-9-or-higher units (and Guardians) killed in the next 3 attacks become captives, shared with 5 nearby allies, up to 1,000 per player per day.
+- Lv14 Siege Specialist: for 5 minutes, durability damage increases by 500, and enemy bases below 4,000 durability are instantly blasted away.
+- Lv14 Secret Task Supplies: 2 Secret Mobile Squad task attempts and 4 Secret Orders.
+- Lv16 United Bastion: for 3 minutes, each allied squad garrisoned in your base restores 10 base durability every second, up to 5 squads.
+- Lv16 Golden Sandworm's Bounty: after claiming 10 Radar rewards in a day, summon a Golden Sandworm near the base. 85% chance of a Small Sandworm you can solo for 400 Diamonds. 15% chance of a Large Sandworm that needs a rally and drops a chest that can be claimed 10 times for 400 Diamonds each, up to 5 claims per player per day.
+- Lv17 Sandworm Bomb: plant it on your own base or an alliance base within 6 tiles. If it is not disarmed within 3 minutes, it deals 1,000 durability damage to every enemy base within 3 tiles. The enemy disarms it only by blasting away or teleporting the base it sits on. Bases hit in the last 10 minutes are unaffected by a new bomb.
+- Lv18 Bugle Call: for 5 minutes, defeating 5 player squads in a row while attacking a neutral building or Alliance Center gives you and all attacking allies +1% Morale for 5 minutes.
+- Lv18 Temporary Protector Boost: for 5 minutes, the next 3 uses of Guardian troops get +5% Morale.
+- Lv19 Transposition: send a base-swap request to an alliance member. If accepted within 120 seconds, the bases swap.
+- Lv19 Emergency Recovery: heal 3,000 wounded troops in the hospital.
+- Lv20 Guardian Army: for 5 minutes, a squad that falls while attacking a building forms a Guardian Army that merges with allies and launches a rally after 30 seconds.
+
+Role notes from the same guide: Development plans (resource supplies, Bounty Squad, speed-ups, Radar, Arms Race) for growth. Temporary Resistance Boost before a new Purge Action zombie level or a tough Desert Boss. Garrisoned Troops and Trench Warfare for Return of the Dead and for defending an Alliance Center in Golddust Conquest. United Bastion and Defense Counterstrike when your own base is attacked. Emergency Recovery after a big fight. Preemptive Strike, Precision Strike, and Bugle Call for City Clash and Capitol Conquest. Targeted Blast, Siege Specialist, Sandworm Bomb, and Guardian Army for enemy bases and Alliance Centers in Golddust Conquest. Combat First Aid to cut unit deaths in PvP sieges.
 `;
 
 export const SEASON7_COMMUNITY_MAP = `
 SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): MAP
 
-cpt-hedge.com's breakdown of the map image shared ahead of the season. Unofficial. Never call it confirmed. City names, buffs, and capture limits are not reported.
+cpt-hedge.com's map guide. Unofficial. Never call it confirmed. The page says it was updated November 26, 2026 with city names, city buffs, temple levels, and Mithril production, and that those match the official map data. Still label this section unofficial. An earlier reading of the pre-release map image on the same site had different temple levels (Starshimmer as a level-1 type, Moonlight as level 4). The November 26 update replaces that reading. Use the levels below.
 
-- Not the 8-warzone combined map of Seasons 5 and 6. A square desert map like Season 3, with a Lv7 Capitol in the center.
-- 144 buildings in a 12 by 12 grid around the Capitol. The map is point-symmetric.
-- Cities: 100 regular cities. Lv1 32, Lv2 24, Lv3 16, Lv4 16, Lv5 8, Lv6 4 (the four Lv6 cities surround the Capitol).
-- Temples: 30, in 7 types. Lv1 Starshimmer (8) and Sandworm (8); Lv2 Fountain (4) and Tempest (4); Lv3 Lightning (2) and Inferno (2); Lv4 Moonlight (2), closest to the Capitol. Which Alliance Skill each temple gives: not reported.
-- Trade Posts: 10, Lv1-4, on the top-left to bottom-right diagonal. Alliances cannot own them.
-- Consoles: 4, in the top-right and bottom-left corners. Alliances cannot own them. cpt-hedge.com guesses they are probably the Season 6 mini-game buildings; that part is cpt-hedge.com's guess.
-- Strongholds: levels rise from Lv1 at the edge to Lv6 around the Capitol.
+- Not the 8-warzone combined map of Seasons 5 and 6. A square desert map like Season 3.
+- Center: the level-7 Great Pyramid. It grants +10% march speed to its holder. It does not count toward a capture limit.
+- 144 buildings in a 12 by 12 grid around the Great Pyramid. The map is point-symmetric.
+- Cities: 100. They keep the Season 3 names and sit on the same spots as Season 3 cities of the same level. Lv1 Village, 32, outer ring. Lv2 Altar, 24. Lv3 Town, 16. Lv4 Temple of the Sun, 16. The Temple of the Sun is a city, not one of the new temples. Lv5 Ancient Tombs, 8. Lv6 Square of Judgement, 4, directly around the Great Pyramid.
+- Strongholds: levels rise from Lv1 at the edge to Lv6 around the Great Pyramid, same rings as Season 3.
+- Temples: 30, seven types. Levels do not match the city ring they sit in.
+  - Lv1 Starlit Temple, 8, near the corners. The page says the level-1 Starshimmer Temple is called Starlit Temple in-game. Alliance Skill: Wormhole. Opens a wormhole so members can move to a designated area for rallies or relocation.
+  - Lv2 Sandworm Temple, 8, near the corners. Sandworm Nest. Summons a nest that keeps sending sandworms at nearby enemy bases and leaves Contaminated Land that breaks shields.
+  - Lv3 Tempest Temple, 4. Targeted Strike. Marks a map building and gives members a temporary troop boost when they attack it.
+  - Lv4 Fountain Temple, 4. Building Maintenance. Puts an allied Alliance Center into Maintenance so its durability restores over time.
+  - Lv5 Lightning Temple, 2. Thunder Pulse. After relocating to the designated area, repeatedly strikes nearby enemy bases with lightning.
+  - Lv6 Inferno Temple, 2. Flame Storm. A fireball at a designated area that can displace bases, create Contaminated Land, and damage Alliance Centers.
+  - Lv7 Moonlight Temple, 2, closest temples to the Great Pyramid. Lunar Inversion. Instantly refreshes one Alliance Skill that is on cooldown.
+- An alliance cannot own a Sandworm Temple and an Inferno Temple at the same time.
+- These seven skill names are not the three returning names on the October 27 official image (Tranquil Rewind, Thunder Feathers, Warlord Missile). Say the sources do not list the same names. The ultimate guide still mentions Warlord Missiles as something that scores Conquest contribution points. Do not drop either report.
+- Trade Posts: 10, on the top-left to bottom-right diagonal. Lv1: 4, in those two corners. Lv2, Lv3, and Lv4: 2 each, closer to the pyramid. Alliances cannot own them. Season 3 had 20 trade posts. Season 7 has 10.
+- Consoles: 4, in the top-right and bottom-left corners. Alliances cannot own them. cpt-hedge.com says they are most likely the Season 6 mini-game buildings and that this is not confirmed.
+- Capture limits: 8 cities, 8 Digging Strongholds, and 3 temples. Temples do not count toward the city limit. The Great Pyramid, Trade Posts, and Consoles do not count toward those limits.
+- Production per hour: stronghold Mithril Lv1 300, Lv2 360, Lv3 420, Lv4 480, Lv5 540, Lv6 600. City Gold Dust Lv1 100, Lv2 200, Lv3 300, Lv4 400, Lv5 500, Lv6 600.
+- Stronghold buff: coin output, +1% per level.
+- City buffs: Lv1, Lv3, and Lv5 boost food or iron output. Lv2 and Lv4 boost coin output or gathering speed. The four Lv6 Squares of Judgement are +5% training speed, +10% healing speed, +20% construction speed, and +20% research speed. cpt-hedge.com does not say which Square has which of those four.
+- A city or stronghold buff applies only once that building's own area reaches 80% greenification. That 80% is per area, not server-wide.
 `;
 
-export const SEASON7_COMMUNITY_DESERT_STORM_AND_REWARDS = `
-SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): DESERT STORM DETAILS AND REWARD TABS
+export const SEASON7_COMMUNITY_EVENTS = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): EVENTS
 
-Desert Storm, reported by cpt-hedge.com. Unofficial. Never call it confirmed. cpt-hedge.com says these changes were not live yet as of Nov 5, 2026.
-- Recon Plane rescues: some badly wounded units wait in your main city instead of the hospital. Teammates send Recon Planes to restore some of them. The rescuer earns Battle Points. If your main city is in the Safe Area, they slowly Auto Repair.
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed.
+
+Digging Stronghold Clash (Stronghold Conquest), days 1-14.
+- Capture by defeating the Desert Boss on the stronghold. Rank is the highest level captured, earliest time wins a tie. Settled daily, rewards by mail.
+- An alliance with no stronghold and no city must take a level-1 Digging Stronghold before it can expand. Territory connects, diagonals count, and you declare only on buildings that connect.
+- Nothing else opens for the alliance until it owns one stronghold.
+
+City Clash.
+- R5 and R4 declare once territory connects, diagonals included. One city target at a time. Abandoning a city and declaring it again has a waiting period. The page does not give the length of that wait.
+- During sieges, troops are affected by curses. A portion of units dies outright instead of going to the hospital. Each city shows its own ratio. The page does not print those ratios.
+- First capture of a level-3 Town includes 2,000 War Merit for participants, plus recruitment tickets, Sacred Water, and speed-ups. The alliance also gets 20 Alliance Loot chests for a level-3 Town, which R5 or R4 hands out. Do not copy that 2,000 or that 20 onto other city levels.
+- A freshly captured city, and a city taken from you, enters protection. Abandoning a city does not reset that countdown. The page does not give the length.
+- There is a daily limit on city captures and a separate daily limit on stronghold captures. The numbers are in-game under Alliance, Alliance Cities. They are not printed.
+- Siege contribution: 1,000 points for defeating a neutral city's default garrison, and 1 point per point of durability taken off a neutral city.
+- The first captured city unlocks greening and turns the Contaminated Land around that city green.
+- With 8 cities per alliance and only 12 cities at level 5 and level 6, the top alliances need to agree who goes where.
+
+Return of the Dead. Desert Bosses under Dr. Nier attack the Alliance Center, 30 waves each attack.
+- Each wave defended pays the members. A breakthrough damages the Alliance Center, and later waves still pay until durability hits 0 and it becomes ruins. No Alliance Center, or one already in ruins, when the warning goes out means the defense fails and there are no rewards.
+- You can relocate the Alliance Center during the attack. The enemy keeps targeting it.
+- Regular wave: 150 War Merit, five 1-minute construction speed-ups, five 1-minute training speed-ups, ten 1-minute healing speed-ups, and ten 6K coin items.
+- Every fifth wave: 1,200 War Merit, one 5-minute healing speed-up, 1 recruitment ticket (2 on wave 30), three times 100 Diamonds, and three times 10 Stamina.
+- All 30 waves: 10,800 War Merit and 1,800 Diamonds per attack, plus the speed-ups.
+
+Build an Oasis, the whole season. Greenify sand that touches existing green land by sending a Recon Plane. Moving diagonally covers more ground for the stamina.
+- Phase 1, weeks 1-4: only land around captured cities. Strongholds, Trade Posts, temples, mini-games, and the Capitol cannot be greenified yet.
+- Phase 2, weeks 5-8: every region, from level 1 up through cities, strongholds, Trade Posts, temples, mini-games, and the level-7 Capitol. A level needs 80% greenification across the server before the next level unlocks. Commanders can greenify across all 8 warzones in the season group. Areas with Cannons and Missile Factories cannot be greenified.
+- A region counts toward warzone progress only at 80%. Pushing it past 80% does not add more progress.
+- Desert Artifacts are hidden at random this season. There is no artifact map. Season 3 had fixed spots and 10 per region. Season 7 counts per region: Lv1 has 8, then 9, 10, 11, and Lv5 has 12 (13 in a Lightning Temple). The page says the count goes up to 15 in a level-7 region. It does not print the level-6 and level-7 rows in the text that was read. If asked for the level-6 or level-7 count, say only that level 7 is described as 15 and do not invent level 6.
+- The first commander to reveal an artifact gets a Discovery Reward by mail. The first Recon Plane onto the artifact is a Golden Chest. A base, mine, or structure on the tile can hide it.
+- A weekly greenification ranking settles every Monday at 00:00 server time.
+
+Desert Treasure, the whole season. Same dig as Season 3. Break bricks in a Desert Vault with Archaeologist Hammers, one hammer per brick. Uncover every relic to claim the chest. New vaults unlock over time.
+- A visitor brings hammers every day.
+- From week 2 the War Merit Shop sells up to 20 hammers a week at 500 War Merit each. Unused weekly stock carries over. A Desert Compass is 2,000 War Merit, 1 per week. In Season 3 the compass revealed an extra alliance vault. The page does not say Season 7's compass does that. Do not state that it does.
+- Alliance vaults: each member breaks 1 block. Each uncovered relic pays a reward.
+
+Hero Promotion. No new hero this season. From week 3 (day 15) until the season ends, a commander can promote any earlier-season hero they have not promoted: Mason, Violet, Scarlett, Sarah, Venom, or Braz.
+- Requirements match earlier seasons: the SSR hero at 5 stars, and one UR Hero Badge. No level requirement. Use the first two weeks to get the hero to 5 stars.
+- Season 7 does not give a free UR Hero Badge. Badges left from earlier seasons can be used. The seasonal store sells at most 1 badge per season.
+- After promotion the hero drops from 5 stars to 3 stars, skills reset to level 1, hero level stays, and the four skills become the UR skills. Skill Medals come back by mail. Wall of Honor shards come back as that hero's SSR shards. Shards spent going from 0 to 5 stars are not returned. Getting from 3 stars back to 5 costs 1,600 SSR shards (the hero's own or SSR universal). A level-160 Wall of Honor returns enough shards to go straight back to 5 stars.
+- cpt-hedge.com says most promoted SSR heroes will not make a main squad by Season 7. It names Scarlett in a Tank squad with Adam, and Sarah in an Aircraft squad, as the two earlier exceptions, and says both mattered more in their own seasons. A promoted hero fits a 4th squad if that squad is unlocked.
+- Because medals and Wall of Honor shards are refunded, spending them before the promotion and again after scores the hero day (Thursday) twice.
+
+Alliance Contribution Ranking. Four tabs, each with daily, weekly, and season rankings.
+- Exploration: greenifying, uncovering ruins, helping allies, trapping and killing sandworms. Uncovering a ruin by greenifying is 100,000 points.
+- Siege: stronghold monsters and bosses, neutral cities, and Trade Posts.
+- Conquest: damage to enemy faction buildings and bases, Warlord Missiles, and the mummy army.
+- Enemy Kill: killing units from the enemy faction.
+
+Trade Posts. The trade-post guide says the Shadow Base profession skill gives an Advanced Teleporter. In another warzone, teleporting home leaves a Shadow Base you can return to. That Shadow Base can be attacked during the Trade War. The page does not give the profession level for Shadow Base.
+
+Global Expedition. The mode is described as the same as Season 6: PvE stages, manual or auto-battle, 1 point per cleared stage, milestones that pay named Awakening Shards first and then Universal Awakening Shards. Areas unlock during a phase, each with an Area Buff. Non-Core Tactics Card levels add Hero Attack and Defense. The Season 7 area buffs and the Season 7 reward table are not in the guide. Do not copy Season 6 numbers. Points stop when the phase ends. All three heroes are available every phase. Pick one and stay with it.
+`;
+
+export const SEASON7_COMMUNITY_AWAKENING = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): HERO AWAKENING DETAIL
+
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed. The official sections above say red stars unlock the Awakened Skill and do not give shard counts. This section is the later cpt-hedge.com account. Say it is unofficial.
+
+All three open on day 4. The player picks the order. The other two stay available all season. The Awakening Swap opens on day 29. Swap rules for Season 7 are not in the guide.
+
+Unlock, the same three requirements for each hero: 5 stars, Exclusive Weapon level 20 or above, and 50 of that hero's Awakening Shards.
+
+Awakening Boost is a 7-day login. The chests are Hero Awakening Shard Choice Chest II, and each chest is one shard for Carlie, McGregor, or Murphy. Days: day 1 gets 5, day 2 gets three 1K Diamond packs, day 3 gets 5, day 4 gets 24 of the 1-hour speed-ups, day 5 gets 5, day 6 gets 24 of the 1-hour speed-ups, day 7 gets 10. That is 25 choice chests. Put them all into the hero you finish first.
+The War Merit Shop sells an item with the same chest name. Those shop chests are Season 6 shards: Kimberly, DVA, and Tesla. Not Carlie, McGregor, or Murphy. Say that before anyone opens one.
+
+Other shards: Global Expedition, and Universal Awakening Shards. The S7: Legend Returns and S7: Weapons of Legends recruitment banners include new Exclusive Weapon shards. cpt-hedge.com says to keep some recruitment tickets for the season. It does not give the rates.
+
+Troop types: Carlie Aircraft, McGregor Missile, Murphy Tank.
+All three Awakened Skills are defensive. Each skill is used once per battle, and its cooldown is not reduced by skill-cooldown reduction. Each replaces that hero's Expertise skill (Super Sensing) and inherits its effects. The numbers below are at skill level 40. Stars raise the level cap: 1 star caps the skill at level 20, 5 stars at level 40. Upgraded with Skill Medals.
+
+Carlie, Dawnbound Pact, a Debuffs skill. At the start of battle, summons Support Pebble, reducing Physical Damage taken by all allies by 12.00% for 12 seconds. Cooldown 0.2 seconds.
+- 1 star: also summons Defense Pebble. While it is out, Carlie reduces the Physical Damage she takes by 20% for 12 seconds.
+- 2 stars: Support Pebble lasts 4 seconds longer.
+- 3 stars: summons Cooperative Pebble to follow an allied hero. It follows the highest-Attack Aircraft hero for 20 seconds, inherits Carlie's Attack, hits for 100% damage, and that hero is immune to Overwhelm while it is active. Faster attack speed makes it attack more often.
+- 4 stars: Support Pebble lasts another 4 seconds.
+- 5 stars: each Pebble summoned increases Attack Speed of your highest-Attack Aircraft hero by 10% for 10 seconds.
+cpt-hedge.com says most of her value is at 3 stars and above, so an Aircraft squad should plan shards for stars, not just the unlock. Finish one hero before starting the next.
+
+McGregor, Pinning Fire, an Energy Damage skill. Inflicts Tactics Taunt on the highest-Attack enemy hero and gains 25.00% Tactics Damage Reduction for 5 seconds. Cooldown 8 seconds. Tactics Taunt makes that enemy hero aim their Tactics skill at McGregor.
+- 1 star: after the skill, reduces Auto Attack Damage taken by 10% for 10 seconds.
+- 2 stars and 4 stars: each allied Missile hero further boosts the skill's Tactics Damage Reduction. The page does not give the percent per hero.
+- 3 stars: grants All Damage Reduction to low-HP allies. The page does not give the percent.
+- 5 stars: grants a Shield to low-HP allies. The page does not give the shield value.
+
+Murphy, Dawnbreak Bulwark, a Physical Protection skill. Grants all allies 15.00% Tactics Damage Reduction for 5 seconds. Cooldown 8 seconds.
+- 1 star: the highest-Attack allied hero gets 30% extra Tactics Damage Reduction.
+- 2 stars and 4 stars: each allied Tank hero further boosts the skill's Tactics Damage Reduction. The page does not give the percent per hero.
+- 3 stars: Murphy gets 30% extra Tactics Damage Reduction.
+- 5 stars: each allied Tank hero grants Murphy additional Resist stacks, up to 5 stacks.
+On unlock, the awakening screen shows Murphy +97,144 Hero HP, +701 Hero Attack, and +452 Hero Defense. Those grow with stars. The other two heroes' unlock stat lines are not in the pages that were read.
+
+Pick the troop type of the main squad, and prefer the hero whose Exclusive Weapon is already raised. cpt-hedge.com's advice is to finish one awakening before starting the next.
+`;
+
+export const SEASON7_COMMUNITY_REWARDS = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): REWARDS AND WAR MERIT
+
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed. Buying in the shop does not lower Faction War Rank or the War Merit rankings. Both use War Merit earned, not War Merit left.
+
+Mid-season settlement, end of day 28, the Capitol Conquest day. Tier is Alliance Gold Dust. Every member of the alliance gets that tier. Curse Research Lab level 5 is required.
+- Tier 1: 1.8M or more.
+- Tier 2: 1.5M to 1.8M.
+- Tier 3: 1.2M to 1.5M.
+- Tier 4: 800K to 1.2M.
+- Tier 5: 600K to 800K.
+Lower tiers exist below that. The page says every tier has the same reward types, including stamina, in larger amounts at higher tiers. It does not print the item list. City Clash in the first three weeks and the Golddust Conquest rounds on days 24 and 27 decide this tier.
+
+Final alliance rewards, after the last events of week 7. Each tier has an Alliance Leader Reward and 4 Tactician Rewards. The leader assigns the Tactician rewards. Tier is Gold Dust rank, or a Total War Merit rank if the alliance also holds enough Gold Dust.
+- Tier 1: Gold Dust rank 1. No War Merit alternate.
+- Tier 2: Gold Dust rank 2-3, or Total War Merit rank 1 with 2,400,000 Gold Dust.
+- Tier 3: Gold Dust rank 4-10, or War Merit rank 2-3 with 1,200,000 Gold Dust.
+- Tier 4: Gold Dust rank 11-20, or War Merit rank 4-10 with 600,000 Gold Dust.
+- Tier 5: Gold Dust rank 21-50, or War Merit rank 11-20 with 500,000 Gold Dust.
+- Tier 6: Gold Dust rank 51-80, or War Merit rank 21-50 with 400,000 Gold Dust.
+- Tier 7: Gold Dust rank 81-120, or War Merit rank 51-80 with 300,000 Gold Dust.
+- Tier 8: Gold Dust rank 121-999, or successfully use any Alliance Skill 1 time.
+The page shows pictures of the rank-1 chest and the rank-4-to-10 chest and does not transcribe the items. Do not invent them.
+
+Faction rewards: the faction ranked 1 in Faction Gold Dust gets the No.1 member reward, the other faction gets No.2. Same item types, larger amounts for the winner. The item list is not printed. Curse Research Lab level 20 is required.
+
+Faction War Rank starts at Golden Recruit. The first promotion takes 12,000 War Merit earned. The ladder named on the page: Golden Recruit, Golden Vanguard, Golden Warrior, Golden Elite, Golden Guard, Golden Commander, Golden General, Golden Supreme. Three ranks unlock extra shop items:
+- Golden Vanguard II, rank 5, 112,000 War Merit, from day 7.
+- Golden Warrior I, rank 10, 392,000 War Merit, from day 15.
+- Golden Elite III, rank 15, 704,420 War Merit, from days 29, 36, and 43.
+Golden Recruit buffs: +1% Hero Attack, Defense, and HP, +5% Critically Wounded Unit Ratio, and +10% Emergency Center Capacity. The next rank raises the hero buffs to +2%. Each rank has a daily stipend on the Faction War Rank page. After the season, settlement rewards are mailed from the War Rank at the final settlement. The page does not list every rank's War Merit cost or every rank's buff. If asked for a rank that is not in this list, say you do not know.
+
+Total War Merit rankings: individual and alliance. Individual rewards settle weekly for ranks 1 through 9,999. Diamonds run from 200 at rank 1 to 20 for ranks 1,001 to 9,999, plus healing speed-ups and other items. The full weekly table is not printed.
+
+Purge Action daily War Merit, days 1-9, highest zombie level, earliest kill wins a tie, solo only: rank 1 is 56,000, rank 2 is 52,000, rank 3 is 48,000, ranks 4-10 are 40,000, ranks 11-50 are 32,000, ranks 51-200 are 16,000, ranks 201-1,000 are 8,000, ranks 1,001-9,999 are 4,000. The tickets are Legend's Return and Survivor recruitment tickets. Rank 1 also gets a title and a Treasure Map. Ranks 2 and 3 get titles. The chest and diamond columns: rank 1 is 40 chests and 400 diamonds, rank 2 is 30 and 300, rank 3 is 26 and 200, ranks 4-10 are 22 and 160, ranks 11-50 are 20 and 120, ranks 51-200 are 18 and 100, and from rank 201 down the page lists 16 then 14 chests and 100 diamonds. Ticket pairs: 20+20, 16+16, 14+14, 12+12, 10+10, 8+8, 6+6, 4+4.
+
+War Merit Shop. Daily (Featured) items restock every day. Weekly (Fantastic) items restock weekly. Season items have one limit for the whole season and do not restock. Unused daily and weekly stock carries over. Prices are War Merit.
+High-priority buys named by cpt-hedge.com:
+- 10,000 Mithril, daily, price 100, limit 60 a day, season max 2,940 if bought from the start.
+- 10,000 Sacred Water, from week 3, weekly, price 100, limit 300, season max 1,500.
+- Tactics Card Pack (UR), price 12,500, limit 1, season refresh. Three of them across the season, behind the three Faction War Ranks above.
+- Training Certificates (week 7, day 43, Golden Elite III, price 300, limit 100), Armament Cores (week 6, day 36, Golden Elite III, price 500, limit 50), and Universal Exclusive Weapon Shards (week 7, day 43, Golden Elite III, price 1,500, limit 40).
+Other named items, not a full dump of every speed-up row:
+- Week 1 daily: Tactics Card Pack (R) price 250, limit 5, season max 245. 20 Protector Horns, price 100, limit 3, season max 147.
+- Week 1 weekly: Tactics Card Pack (SR) 3,000, limit 10, season max 70. Tactics Card Pack (SSR) 8,000, limit 3, season max 21. Hero Awakening Shard Choice Chest II, 1,500, limit 10, season max 70. Those chests are Season 6 shards.
+- Week 1 day 7, Golden Vanguard II, season limit: UR pack as above, Overlord Supply Chest 6,000 limit 10, 1-hour speed-up 900 limit 10, 5-minute training speed-up 25 limit 500, 5-minute healing speed-up 25 limit 500.
+- Week 2 weekly: Desert Compass 2,000 limit 1 season max 6. Archaeologist Hammer 500 limit 20 season max 120. Overlord Supply Chest 6,000 limit 5 season max 30. 5-minute construction speed-up 25 limit 200 season max 1,200. 5-minute research speed-up the same. Miniature Pyramid 1,000 limit 10 season max 60.
+- Week 3 weekly: Sacred Water as above. UR Hero Universal Shard 750 limit 10 season max 50. 150 Skill Medals, price 950, limit 50, season max 250. Trap Landmine Refill 1,000 limit 5 season max 25.
+- Week 3 day 15, Golden Warrior I: another UR pack, plus 5-minute training and healing speed-ups at 25 War Merit, limit 500, season refresh.
+- Week 5 day 29, Golden Elite III: another UR pack. Skill Medal and Overlord Skill Badge Choice Chest, price 150, limit 200. Training Certificate as above.
+- Week 6 day 36, Golden Elite III: Armament Core as above. Drone Parts, price 400, limit 100. Golden Scarab, price 1,000,000, limit 1. cpt-hedge.com says to buy the scarab only after the higher-priority items.
+- Week 7 day 43, season limit, available to everyone: Iron, Food, and Coin chests (SSR), each price 4,000, limit 999. Behind Golden Elite III: Drone Combat Boost EXP Card 1,000 limit 50, the exclusive-weapon shards above, and Hero's Return Recruitment Ticket 1,000 limit 50.
+5-minute speed-ups, 1-hour speed-ups, and the resource chests are the low-priority leftovers.
+Using Season Resource Supply also pays 300 War Merit per use. City Clash first capture of a level-3 Town pays 2,000. Those are earn lines, not shop prices.
+`;
+
+export const SEASON7_COMMUNITY_PROFESSIONS = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): PROFESSION SKILLS
+
+Reported by cpt-hedge.com guides. Unofficial. Never call it confirmed.
+The Season 7 Engineer and War Leader calculators show many skill names and do not print the effect text on the page. This module includes only skills whose effects a guide states. If asked for any other Season 7 profession skill, say you do not know its effect.
+
+- Double Greenification, profession level 35. Greenify area goes from 3 by 3 to 5 by 5.
+- Nature's Touch, profession level 60. Turns an 11 by 11 area green in one use and may uncover artifacts. Only on greenifiable land. Does not stack. Cooldown 47.5 hours.
+- Shadow Base. Gives an Advanced Teleporter. Teleporting home from another warzone leaves a Shadow Base you can return to. That Shadow Base can be attacked during the Trade War. The profession level is not stated.
+`;
+
+export const SEASON7_COMMUNITY_DESERT_STORM = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): DESERT STORM
+
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed. The desert-storm page still says these changes are not live yet, that they come from the official preview, and that details may change. Do not describe them as live.
+
+- More compact map. Shorter distances between key buildings.
+- Recon Plane rescues: some badly wounded units wait in the main city instead of the hospital. Teammates send Recon Planes to restore some of them. The rescuer earns Battle Points. If the main city is in the Safe Area, they slowly Auto Repair.
 - Faster garrison: extra march speed when garrisoning a friendly main city. Faster rally deployment and return.
 - Battlefield Achievements cover offense, garrisoning, rescuing, healing, and support.
-- Units restored per rescue, Battle Points per rescue, and achievement rewards: not reported.
-
-Season rewards tabs, from the in-game pre-season screens:
-- Rewards are split into Alliance and Faction rewards.
-- The Faction tab shows two tiers of Faction Member Rewards, based on how the Faction performs.
-- Alliance ranking conditions are shown as "Announced after the season begins." Reward items and amounts: not reported.
+- Units restored per rescue, Battle Points per rescue, how often a Recon Plane can be sent, and achievement rewards: not reported.
 `;
 
-// SUMMARY ASSEMBLER — injected into buildSystemPrompt() when player.season === 7
+// SUMMARY ASSEMBLER — current-season guide when player.season === 7
 export function getSeason7Summary(): string {
   return `## Season 7 Guide — Return to the Golden Realm
 
-Early info, updated as official details are released. Last updated Nov 9, 2026.
-You have the confirmed Season 7 facts below, taken from the official wiki and the official account. Sections marked REPORTED BY CPT-HEDGE (unofficial) come from cpt-hedge.com and are unofficial; when you use one, say it is reported by cpt-hedge.com and is unofficial, never confirmed. Use them for Season 7 questions. If a fact is not written here, or it is on the Not yet confirmed list, say you do not know. Do not guess. Do not invent dates, server groups, reward amounts, buildings, tech, or skill numbers. Where sources differ, say so.
+Last read Dec 3, 2026.
+You have the Season 7 facts below. Sections that are not marked REPORTED BY CPT-HEDGE (unofficial) are the October 2026 official posts. Sections marked REPORTED BY CPT-HEDGE (unofficial) come from cpt-hedge.com and are unofficial. When you use one, say it is reported by cpt-hedge.com and is unofficial, never confirmed. If a fact is not written here, or it is on the Not yet confirmed list, say you do not know. Do not guess. Where the October schedule and a later cpt-hedge.com page disagree, say both. Where two cpt-hedge.com pages disagree, say so. If the in-game calendar disagrees, the game wins.
 
 ${SEASON7_EARLY_NOTE}
 
@@ -469,6 +768,8 @@ ${SEASON7_OTHER_CONFIRMED}
 
 ${SEASON7_COMMUNITY_PRESEASON}
 
+${SEASON7_COMMUNITY_SCHEDULE}
+
 ${SEASON7_COMMUNITY_BOOSTS}
 
 ${SEASON7_COMMUNITY_RULES}
@@ -479,73 +780,53 @@ ${SEASON7_COMMUNITY_COMBAT_PLANS}
 
 ${SEASON7_COMMUNITY_MAP}
 
-${SEASON7_COMMUNITY_DESERT_STORM_AND_REWARDS}
+${SEASON7_COMMUNITY_EVENTS}
 
-— End of Season 7 guide data. Early info, updated as official details are released. Last updated Nov 9, 2026. —`;
+${SEASON7_COMMUNITY_AWAKENING}
+
+${SEASON7_COMMUNITY_REWARDS}
+
+${SEASON7_COMMUNITY_PROFESSIONS}
+
+${SEASON7_COMMUNITY_DESERT_STORM}
+
+— End of Season 7 guide data. Last read Dec 3, 2026. —`;
 }
 
 // Returns the Season 7 summary when season === 7, otherwise an empty string.
-// Not used by Buddy's prompt. The prompt appends getSeason7UpcomingBlock() for every player.
 export function getSeasonDataSummary7(season: number): string {
   return season === 7 ? getSeason7Summary() : '';
 }
 
-// Compact block appended to every commander's prompt. Current-season guide is separate.
+// Compact block for commanders who are not in Season 7.
+// A Season 7 commander's current-season guide is getSeason7Summary(). Do not also append this block.
 export function getSeason7UpcomingBlock(): string {
-  return `## Upcoming season (Season 7), early info
+  return `## Season 7 — Return to the Golden Realm (for commanders not in Season 7)
 
-Early info, updated as official details are released. Last updated Nov 9, 2026.
-This block is for every commander. It is not their current season. Do not replace the current-season guide above with it. Use it only for Season 7 questions.
-Official name: Season 7: Return to the Golden Realm (also Season VII: Return to the Golden Realm). Community alias: Return to the Golden Empire. Use the official name, and mention the alias if the player says it.
-No official start date or server list. Season days (D3, D28, and the rest) count from that server's season start. Do not turn them into a calendar date. If the in-game calendar disagrees, the game wins. The publisher says some of this is still in development and may change.
-If a fact is not in this block, say you do not know. Do not guess.
+Last read Dec 3, 2026. This block is not this commander's current season. Do not replace their season guide with it. Use it only for Season 7 questions.
+Official name: Season 7: Return to the Golden Realm (also Season VII). Community alias: Return to the Golden Empire. Goldust Conquest's community alias is Battle for the Golden Empire. Global Expedition's alias is World Expedition. Use the official names.
+If a fact is not in this block, say you do not know. Sections from cpt-hedge.com are unofficial. Say that when you use them. Never call them confirmed. If the in-game calendar disagrees, the game wins. Where the October 26, 2026 wiki schedule and cpt-hedge.com disagree, say both.
 
-NOT YET CONFIRMED — say you do not know: official start date; server rollout; reward items, amounts, and rank cutoffs (the only rule is week 8 rewards follow Alliance Goldust rankings); building and tech changes; pre-season length and tasks; names and numbers of the new Alliance Skills; Combat Plan names and numbers; awakening shard counts and any prerequisite beyond red stars and Global Expedition; base skin; map layout; migration groups and Faction matchmaking; troop type for Carlie, McGregor, or Murphy. cpt-hedge.com reports some of these (see REPORTED BY CPT-HEDGE (unofficial) below). Officially they are still unconfirmed, so label any answer from cpt-hedge.com as unofficial, never confirmed.
+NOT YET KNOWN: later server batches after 3-164 and their dates; faction matchmaking; Console mini-game rules; Desert Storm rescue numbers (that page still says the changes are not live); Summon Protector's effect; Desert Protector conversion rates and skill effects; Season 7 Global Expedition area buffs and shard payouts; Season 7 Awakening Swap rules beyond the open day; profession-skill effects other than the three named below; the item contents of the reward-tier pictures.
 
-Length: 8 weeks, WK1–WK8. WK8 is the Season Summary. Theme: return to the golden sands and pyramids. Official lines: warzones return to the golden sands; old rivalries reignite while new battlefield rules reshape the land; deep beneath the pyramids, something seems to be watching.
+REPORTED BY CPT-HEDGE (unofficial): servers 3-164 started the pre-season on November 9, 2026 and the season on November 23, 2026. Day 1 is a Monday. Eight weeks. Other servers later, no dates given. Theme: return to the golden sands. The Pharaoh returns through Captain Jones.
 
-BY WEEK
-WK1: Purge Action for 7 days (zombie first kills, Resistance, rankings). Stronghold Conquest starts, 14 days through WK2 (occupy digging sites; higher-level sites faster pay Ranking Rewards). War Merit Shop opens, WK1–WK8, refreshes weekly. Hero Awakening is highlighted.
-WK2: Stronghold Conquest continues. No separate week-2 event is named.
-WK3: Worm Slayer starts and runs through WK7 (kill sandworms for mission rewards). Faction Awards: choose a Faction and duel for the right to invade and fight for Goldust. Hero Awakening highlighted again.
-WK4–WK7: Goldust Conquest every Wednesday and Saturday; the two Factions switch attack and defense. Attackers declare war on the other Faction's Alliance Center. Days: D24, D27, D31, D34, D38, D41, D45, D48. Worm Slayer continues through WK7. Hero Awakening is highlighted in WK5. Capitol Conquest is D28, "Sunday of the fourth week."
-WK8: Season Summary. Rewards by Alliance Goldust rankings. The reward list is not published.
+The October schedule (WK1 Purge for 7 days, Temple Conquest only through level 4, Worm Slayer in weeks 3-7, summary only in week 8) is still the official early calendar. cpt-hedge.com's later first-batch calendar says Purge Action runs days 1-9, Temple Conquest opens Lv1-2 on day 15, Lv1-4 on day 22, Lv1-6 on day 29, and Lv1-7 on day 36, Sandworm Crisis is days 1-14 before Worm Slayer, and there is a mid-season Gold Dust settlement at the end of day 28 plus the week-8 final. Shared dates: cities Lv1-Lv6 on days 3, 6, 10, 13, 17, 20. Strongholds days 1-14. Return of the Dead on days 9, 12, 16, 19, 23, 26 (30 waves, 10,800 War Merit and 1,800 Diamonds if all 30 are held). Global Expedition phases days 4-17, 18-31, 32-49. Trade Posts levels 1-2 on days 14, 21, 28, 35, 42 and levels 3-4 on days 18, 25, 32, 39, 46. Capitol on day 28. Golddust Conquest on days 24, 27, 31, 34, 38, 41, 45, 48. Faction Duel on day 49.
 
-BY SEASON DAY
-City Clash (capture cities in this warzone): Lv1 D3, Lv2 D6, Lv3 D10, Lv4 D13, Lv5 D17, Lv6 D20.
-Global Expedition (community alias World Expedition): Phase 1 D4–17, Phase 2 D18–31, Phase 3 D32–49. All three heroes are available each round; pick one to focus. Train that hero, meet the requirements, and earn that hero's Awakening Shards. Official note: don't miss a single Global Expedition.
-Return of the Dead: defend the Alliance Center from mummy attacks on D9, D12, D16, D19, D23, D26. A reward for each successful defense.
-Trade Posts: levels 1–2 on D14, D21, D28, D35, D42. Levels 3–4 on D18, D25, D32, D39, D46.
-Temple Conquest, which grants Alliance Skills: D15 level 1; D22 levels 1–2; D29 levels 1–3; D36 levels 1–4.
-Faction Duel battle day is D49, to decide the fate of the Golden Realm. Global Expedition phase 3 also ends that day.
+Map, unofficial: square desert, level-7 Great Pyramid in the center with +10% march speed. 100 cities, 30 temples, 10 trade posts, 4 Consoles. Capture limits 8 cities, 8 strongholds, 3 temples. An alliance cannot hold a Sandworm Temple and an Inferno Temple together. Cities produce 100 to 600 Gold Dust per hour from level 1 to 6. Strongholds produce 300 to 600 Mithril per hour. Buffs on a city or stronghold turn on only when that area is 80% green. Temple skills: Starlit Wormhole, Sandworm Nest, Tempest Targeted Strike, Fountain Building Maintenance, Lightning Thunder Pulse, Inferno Flame Storm, Moonlight Lunar Inversion. Those names are not the three on the October official image (Tranquil Rewind, Thunder Feathers, Warlord Missile). Say the sources differ.
 
-HEROES
-Carlie, McGregor, and Murphy can all be awakened at the same time. The player chooses one focus. Red stars unlock the Awakened Skill. The schedule highlights weeks 1, 3, and 5; that highlight is not a limit. Named in the August 3, 2026 preview, which said order and timing would come later. The October 26, 2026 schedule is that announcement: all three at once.
+Base skin, unofficial: Meow-lody. Mummy Attack +5%, Summon Protector (effect unknown), Desert Gift when the base is liked. Warrior's Monument up to +5% S7 Gift Chest chance from rallies. Hospital Enhanced is +25% PvP unit death reduction. Murphy, Carlie, and McGregor each take 5% less damage from monsters.
 
-ALLIANCE SKILLS AND GOLDUST
-New skills join three returning ones. Timing and follow-up matter. The latest official image (revised October 27, 2026) lists Tranquil Rewind, Thunder Feathers, and Warlord Missile. Sources differ: other write-ups list Tesla Coil instead of Thunder Feathers. Say the sources differ. Do not treat Tesla Coil as the settled name. New skill names and effects are not published.
-Goldust Conquest (the schedule image spells GOLDDUST; community alias Battle for the Golden Empire) returns, now with the new Alliance Skills and Combat Plans.
+Heroes, unofficial: Carlie Aircraft (Dawnbound Pact), McGregor Missile (Pinning Fire), Murphy Tank (Dawnbreak Bulwark). All three open on day 4. Unlock is 5 stars, Exclusive Weapon level 20, and 50 shards. A 7-day login gives 25 choice chests for those three. The shop chest with the same name is Season 6 shards. No new UR promotion hero. From week 3 you can still promote Mason, Violet, Scarlett, Sarah, Venom, or Braz if you have not, using an older badge. Season 7 does not give a free badge. The seasonal store sells at most one.
 
-COMBAT PLANS (new)
-Choose a plan for your role and the alliance, and pair it with Tactics Cards. The same cards play differently under different plans. Development-focused options on non-combat days; combat-focused options on battle days. The announcement describes holding the line versus chaining offensive options, and does not name them. No plan names or numbers are published.
+Combat Lab, unofficial: headquarters 25, Power Cells, daily plans at 00:00 server time in Development, Support, and Offense. Compute Power, each plan once a day, one Support and one Offense active together. Targeted Swap from lab level 3. Stars at lab levels 1, 6, 10, 15, and 20. The full 1-star plan list with effects is in the Season 7 guide for commanders whose season is 7. This block does not repeat every plan. Named plans include Season Resource Supply, Sacred Water Supply, Temporary Resistance Boost, Sandworm Bomb, United Bastion, and Guardian Army. The October preview names Call for Help and Mummy Army are not in the later list.
 
-DESERT STORM
-More compact map, faster rallies and support, a rescue for wounded units, and battlefield achievements. Roles shown: lead the charge, garrison, move to the next objective, rescue or reinforce. No point values are published.
+Rewards, unofficial: mid-season Gold Dust tiers start at 1.8M for tier 1, and the Curse Research Lab must be level 5. Final tiers can also be reached with Total War Merit plus a Gold Dust floor. Tier 8 is also unlocked by using any Alliance Skill once. Faction ranking rewards need Curse Research Lab level 20. The building page calls that stat Virus Resistance. The season guides call it Curse Resistance.
 
-CURRENCY
-War Merit is the season currency on the official schedule. The shop's item list is not published.
-An October 21, 2026 notice added a Crystal Shop tab and a check-in for October 26–November 1 (server time). That notice is not a Season 7 feature. Do not describe it as part of Season 7.
+Professions, unofficial: Double Greenification at profession level 35 (5 by 5 greenify). Nature's Touch at profession level 60 (11 by 11, 47.5-hour cooldown). Other Season 7 profession effects are not in this block.
 
-REPORTED BY CPT-HEDGE (unofficial), Nov 9, 2026. Always say these facts are reported by cpt-hedge.com and are unofficial, never confirmed.
-Pre-season: 2 weeks; servers 3-164 started Nov 9, 2026; other servers later. Season start follows the pre-season; no exact date reported. 7-day Season Preview event, one stage a day.
-Boosts: Meow-lody base skin (Mummy Attack +5%, Summon Protector base skill, Desert Gift when liked). Warrior's Monument (S7 Gift Chest chance from Rallies, 1% up to 5%; from the paid survivor Taylor). Hospital Enhanced (PvP unit death reduction +25%). Murphy, Carlie, McGregor: Damage Taken from Monsters -5%.
-Rules: Gold Dust is produced in captured Cities; alliance Gold Dust at season end decides ranking. Desert Protectors: part of killed units return as Protectors, one-way march, gone at season end. Sandworms react to battle noise: Small ones stop bases sending troops, Large ones blast away bases outside Alliance Center range, Giant ones need Trap Landmines; Sandworm Scales go to the Desert Bazaar. Stay inside Alliance Center range.
-Resources and buildings: Sacred Water (Curse Research Lab, Curse Resistance), Mithril (Blessing Fountain), Protector's Field, Power Cells (Combat Lab, unlocks stronger Combat Plans). Leftovers become Profession EXP.
-Combat Plans: Development, Support, Attack. Previewed: Sandworm Bomb, Call for Help, Mummy Army. Also called Operational Strategy.
-Map: square desert map like Season 3, Lv7 Capitol, 100 cities, 30 temples in 7 types, 10 trade posts, 4 Consoles. Not the 8-warzone combined map.
-Troop types listed by cpt-hedge.com (unofficial): Carlie Aircraft, McGregor Missile, Murphy Tank.
-No numbers beyond these. If asked for one, say you do not know.
+Desert Storm, unofficial and still described as not live: a tighter map, Recon Plane rescues, faster garrison, and battlefield achievements. No rescue numbers.
 
-Sources: wiki.lastwar.com/en/show/620 (October 18, 2026; image revised October 27), the Season VII schedule at wiki.lastwar.com/en/show/623 (October 26, 2026), the August 3, 2026 progression preview (wiki 575), and the @lastwarsurvival post on October 22, 2026. Lines reported by cpt-hedge.com (unofficial): public guides on cpt-hedge.com (Oct 20 to Nov 9, 2026).
+Do not describe the October 21, 2026 Crystal Shop or the October 26-November 1 check-in as Season 7 features.
 `;
 }

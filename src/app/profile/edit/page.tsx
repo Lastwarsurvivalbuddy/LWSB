@@ -71,7 +71,7 @@ const TROOP_TIERS = [
   { value: 't11', label: 'T11' },
 ]
 
-const SEASONS = [0, 1, 2, 3, 4, 5, 6]
+const SEASONS = [0, 1, 2, 3, 4, 5, 6, 7]
 const HQ_SHORTCUTS = [5, 10, 15, 20, 25, 30, 35]
 
 const REMINDER_OPTIONS = [
@@ -315,7 +315,15 @@ export default function ProfileEditPage() {
       setSaveStatus('saved')
       setTimeout(() => setSaveStatus('idle'), 2500)
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : 'Failed to save. Try again.')
+      const fromBody = typeof err === 'object' && err !== null && 'message' in err
+        ? (err as { message?: unknown }).message
+        : undefined
+      const detail = err instanceof Error
+        ? err.message
+        : typeof fromBody === 'string' && fromBody
+          ? fromBody
+          : 'The save was rejected.'
+      setErrorMsg(`Could not save. Nothing was changed. ${detail}`)
       setSaveStatus('error')
     }
   }
