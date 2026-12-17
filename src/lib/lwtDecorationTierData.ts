@@ -63,15 +63,12 @@ UNIVERSAL DECOR COMPONENT SOURCES:
 - Honor Shop: 150 components/month at 200 honor points each
 - Campaign Store: 30 components/week at 200 courage medals each
 - Lucky Chests: 60–300 pieces (variable)
-- Decorate Your Dreams event: 300 components at 50 spins milestone · 500 components at 200 spins milestone
+- Decorate Your Dreams was removed from the game. Do not recommend it as a component source.
 
 HOW TO OBTAIN DECORATIONS:
 - Legendary Decoration Chest: Honor Shop for 50,000 Honor Points · Limited to 1/month
   Contains: Bell Tower, Eiffel Tower, Ferris Wheel, Gold Bomber, Gold Missile Vehicle, Gold Tank, Neon Sign (~14% each)
-- Decorate Your Dreams event (primary source): Use Wish Coins to spin
-  · Free 1 spin daily · Every 20th spin = guaranteed pre-selected decoration (pity)
-  · Milestone rewards: 5 spins=1 Legendary Chest · 20 spins=1 Decoration Selection Chest · 50 spins=300 components · 200 spins=500 components
-  · Wish Coins persist between events — save to guarantee 20-spin pity milestone
+- Decorate Your Dreams was removed from the game. Do not send players there for decorations or Universal Decor Components.
 - Black Market: Appears during Season Celebrations (post-season phases)
   · Tower of Victory available before Season 2 · Eternal Pyramid before Season 3
 - Seasonal events: Halloween (Pumpkin Panic, Jack-O'-Zombie) · Christmas (Colorful Christmas Tree) · Thanksgiving (Happy Turkey) · New Year (Win in 2025/2026)
@@ -380,7 +377,7 @@ export function getDecorationTierSummary(): string {
     '**Universal Decor Component Sources (~230/month free):**',
     '50/week VIP Shop · 150/month Honor Shop · 30/week Campaign Store · Events (300–500 at milestones)',
     '',
-    '**Acquisition:** Legendary Decoration Chest (Honor Shop 50k pts, 1/month) · Decorate Your Dreams event (20th spin pity) · Black Market (seasonal) · Seasonal events',
+    '**Acquisition:** Legendary Decoration Chest (Honor Shop 50k pts, 1/month) · Black Market (seasonal, only if it is open) · Seasonal events. Decorate Your Dreams was removed — do not recommend it.',
     '',
   ];
 

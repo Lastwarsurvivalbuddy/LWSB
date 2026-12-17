@@ -4,23 +4,16 @@
 // Source: /api/data/stores/packs + /api/data/stores/passes + /api/data/stores/currencies
 // Re-run sync script after game patches to refresh data.
 //
-// ⚠️ HAND-EDIT (July 24, 2026, session 163): Added "Daily Sale Ammo Pack" to FLAT_PACKS — the
-//   Bullseye Loot / Ammo Bonanza event store's only remaining ammo pack (500 bricks, 1x/day, 10 Ammo).
-//   Source: https://cpt-hedge.com/guides/stores/bullseye-loot (verified via Chrome, July 24, 2026).
-//   Bullseye Loot store is NOT in the sync feed today (/api/data/stores/packs omits the event store).
-//   Session-163 follow-up: run scripts/sync-hedge-data.mjs dry-run. If it still omits this pack,
-//   Flynn to ping Hedge re: event-store API coverage — otherwise this hand-add reverts on next sync.
-//
-// Last verified against cpt-hedge.com rendered store guide: May 5, 2026 (session 158, later pass)
+// Aligned to the public cpt-hedge.com store pages on 2026-12-17.
+// REPORTED BY CPT-HEDGE (unofficial).
 //   https://cpt-hedge.com/guides/stores/tiered-packs
 //   https://cpt-hedge.com/guides/stores/other-packs
 //   https://cpt-hedge.com/guides/stores/passes
-// Verified matches: 7 daily packs at Tier 1+2 only, Drone Combat Boost EXP full 5 tiers,
-// both Overlord one-time packs full 5 tiers, Mega Express Contract unchanged.
-// Delta from prior session: LW removed Special Training Pass and Custom Weekly Pass entirely
-// (both were on Hedge's /passes page pre-May-5, gone now). Tuesday's daily renamed to
-// "Armament Research Special." Drone Combat Boost EXP re-typed as "every-day" (was "weekly").
-// Battle Pass tier labels updated to "Advanced Battle Pass" / "Premium Battle Pass" per Hedge.
+//   https://cpt-hedge.com/guides/stores/bullseye-loot
+// Day-of-week packs are a single free tier. Drone Combat Boost EXP Pack is 2 tiers
+// (500 / 1,000). Overlord one-time packs stay at 5 tiers. Mega Express Contract unchanged.
+// Battle passes on the public passes page are unchanged and kept as-is.
+// Bullseye ammo pack is Loot Special Ammo Pack II (Silver Bricks).
 
 // lwtPackData.ts
 // Tiered daily packs, one-time packs, battle passes, brick-to-fiat currency table.
@@ -35,7 +28,8 @@ export interface TieredPack {
 }
 export interface FlatPack {
   id: string; name: string; availability: number | string;
-  priceInBricks: number; items: PackItem[];
+  priceInBricks: number; priceCurrency?: string; items: PackItem[];
+  _note?: string;
 }
 export interface PassTier { name: string; priceInBricks: number; items: PackItem[]; }
 export interface BattlePass { id: string; name: string; rotation: string; tiers: PassTier[]; }
@@ -51,7 +45,7 @@ export const TIERED_PACKS: TieredPack[] = [
     "availabilityType": "daily",
     "tiers": [
       {
-        "priceInBricks": 500,
+        "priceInBricks": 0,
         "items": [
           {
             "name": "Drone Parts",
@@ -66,23 +60,6 @@ export const TIERED_PACKS: TieredPack[] = [
             "amount": 1
           }
         ]
-      },
-      {
-        "priceInBricks": 1000,
-        "items": [
-          {
-            "name": "Drone Parts",
-            "amount": 30
-          },
-          {
-            "name": "Battle Data 10K",
-            "amount": 8
-          },
-          {
-            "name": "Skill Chip Chest (SSR)",
-            "amount": 1
-          }
-        ]
       }
     ]
   },
@@ -93,7 +70,7 @@ export const TIERED_PACKS: TieredPack[] = [
     "availabilityType": "daily",
     "tiers": [
       {
-        "priceInBricks": 500,
+        "priceInBricks": 0,
         "items": [
           {
             "name": "Armament Core",
@@ -108,23 +85,6 @@ export const TIERED_PACKS: TieredPack[] = [
             "amount": 5
           }
         ]
-      },
-      {
-        "priceInBricks": 1000,
-        "items": [
-          {
-            "name": "Armament Core",
-            "amount": 30
-          },
-          {
-            "name": "Armament Materials",
-            "amount": 50000
-          },
-          {
-            "name": "Resource Choice Chest (UR)",
-            "amount": 10
-          }
-        ]
       }
     ]
   },
@@ -135,7 +95,7 @@ export const TIERED_PACKS: TieredPack[] = [
     "availabilityType": "daily",
     "tiers": [
       {
-        "priceInBricks": 500,
+        "priceInBricks": 0,
         "items": [
           {
             "name": "1h Research Speed-up",
@@ -144,19 +104,6 @@ export const TIERED_PACKS: TieredPack[] = [
           {
             "name": "Coin Chest (UR)",
             "amount": 5
-          }
-        ]
-      },
-      {
-        "priceInBricks": 1000,
-        "items": [
-          {
-            "name": "1h Research Speed-up",
-            "amount": 50
-          },
-          {
-            "name": "Coin Chest (UR)",
-            "amount": 10
           }
         ]
       }
@@ -169,7 +116,7 @@ export const TIERED_PACKS: TieredPack[] = [
     "availabilityType": "daily",
     "tiers": [
       {
-        "priceInBricks": 500,
+        "priceInBricks": 0,
         "items": [
           {
             "name": "UR Hero Shard Choice Box",
@@ -178,19 +125,6 @@ export const TIERED_PACKS: TieredPack[] = [
           {
             "name": "Skill Medal",
             "amount": 500
-          }
-        ]
-      },
-      {
-        "priceInBricks": 1000,
-        "items": [
-          {
-            "name": "UR Hero Shard Choice Box",
-            "amount": 20
-          },
-          {
-            "name": "Skill Medal",
-            "amount": 1000
           }
         ]
       }
@@ -203,7 +137,7 @@ export const TIERED_PACKS: TieredPack[] = [
     "availabilityType": "daily",
     "tiers": [
       {
-        "priceInBricks": 500,
+        "priceInBricks": 0,
         "items": [
           {
             "name": "Training Certificate",
@@ -212,19 +146,6 @@ export const TIERED_PACKS: TieredPack[] = [
           {
             "name": "Training Guidebook",
             "amount": 3000
-          }
-        ]
-      },
-      {
-        "priceInBricks": 1000,
-        "items": [
-          {
-            "name": "Training Certificate",
-            "amount": 50
-          },
-          {
-            "name": "Training Guidebook",
-            "amount": 6000
           }
         ]
       }
@@ -237,7 +158,7 @@ export const TIERED_PACKS: TieredPack[] = [
     "availabilityType": "daily",
     "tiers": [
       {
-        "priceInBricks": 500,
+        "priceInBricks": 0,
         "items": [
           {
             "name": "5m Speed-up",
@@ -256,27 +177,6 @@ export const TIERED_PACKS: TieredPack[] = [
             "amount": 1
           }
         ]
-      },
-      {
-        "priceInBricks": 1000,
-        "items": [
-          {
-            "name": "5m Speed-up",
-            "amount": 400
-          },
-          {
-            "name": "Iron Chest (UR)",
-            "amount": 2
-          },
-          {
-            "name": "Food Chest (UR)",
-            "amount": 2
-          },
-          {
-            "name": "Coin Chest (UR)",
-            "amount": 2
-          }
-        ]
       }
     ]
   },
@@ -287,7 +187,7 @@ export const TIERED_PACKS: TieredPack[] = [
     "availabilityType": "daily",
     "tiers": [
       {
-        "priceInBricks": 500,
+        "priceInBricks": 0,
         "items": [
           {
             "name": "Upgrade Ore Lucky Chest",
@@ -296,19 +196,6 @@ export const TIERED_PACKS: TieredPack[] = [
           {
             "name": "Upgrade Ore",
             "amount": 1500
-          }
-        ]
-      },
-      {
-        "priceInBricks": 1000,
-        "items": [
-          {
-            "name": "Upgrade Ore Lucky Chest",
-            "amount": 2
-          },
-          {
-            "name": "Upgrade Ore",
-            "amount": 3000
           }
         ]
       }
@@ -329,39 +216,12 @@ export const TIERED_PACKS: TieredPack[] = [
           }
         ]
       },
-      {
+{
         "priceInBricks": 1000,
         "items": [
           {
             "name": "Drone Combat Boost EXP Card",
             "amount": 8
-          }
-        ]
-      },
-      {
-        "priceInBricks": 2000,
-        "items": [
-          {
-            "name": "Drone Combat Boost EXP Card",
-            "amount": 16
-          }
-        ]
-      },
-      {
-        "priceInBricks": 5000,
-        "items": [
-          {
-            "name": "Drone Combat Boost EXP Card",
-            "amount": 40
-          }
-        ]
-      },
-      {
-        "priceInBricks": 10000,
-        "items": [
-          {
-            "name": "Drone Combat Boost EXP Card",
-            "amount": 80
           }
         ]
       }
@@ -547,17 +407,18 @@ export const FLAT_PACKS: FlatPack[] = [
     ]
   },
   {
-    "id": "bullseye-daily-sale-ammo",
-    "name": "Daily Sale Ammo Pack",
-    "availability": 1,
-    "priceInBricks": 500,
+    "id": "loot-special-ammo-pack-ii",
+    "name": "Loot Special Ammo Pack II",
+    "availability": "5 per event",
+    "priceInBricks": 5000,
+    "priceCurrency": "Silver Bricks",
     "items": [
       {
         "name": "Ammo",
         "amount": 10
       }
     ],
-    "_note": "Bullseye Loot / Ammo Bonanza event store (store currency = Ammo). Event runs 5 days on the ~4-week Hot Deals rotation. Only remaining dedicated ammo pack; 1x/day. Colloquially the '500 Bricks Pack' in Hedge's event guide (named for its 500-brick price). Source: cpt-hedge.com/guides/stores/bullseye-loot (verified July 24, 2026)."
+    "_note": "Bullseye Loot ammo pack. 10 ammo for 5,000 Silver Bricks, up to 5 per event. REPORTED BY CPT-HEDGE (unofficial)."
   }
 ];
 
@@ -827,16 +688,21 @@ export const BRICK_CURRENCIES: BrickCurrency[] = [];
 
 // ─── SUMMARY FOR BUDDY SYSTEM PROMPT ─────────────────────────────────────────
 
+function formatBrickPrice(price, currency) {
+  if (price === 0) return 'Free';
+  return `${price} ${currency || 'bricks'}`;
+}
+
 export function getPackDataSummary(): string {
   const tiered = TIERED_PACKS.map(p => {
     const tierLines = p.tiers.map((t, i) =>
-      `  Tier ${i + 1} (${t.priceInBricks} bricks): ${t.items.map(it => `${it.amount}x ${it.name}`).join(', ')}`
+      `  Tier ${i + 1} (${formatBrickPrice(t.priceInBricks)}): ${t.items.map(it => `${it.amount}x ${it.name}`).join(', ')}`
     ).join('\n');
     return `[${p.name}] (${p.availability})\n${tierLines}`;
   }).join('\n\n');
 
   const flat = FLAT_PACKS.map(p =>
-    `[${p.name}] (avail: ${p.availability}) ${p.priceInBricks} bricks: ${p.items.map(it => `${it.amount}x ${it.name}`).join(', ')}`
+    `[${p.name}] (avail: ${p.availability}) ${formatBrickPrice(p.priceInBricks, p.priceCurrency)}: ${p.items.map(it => `${it.amount}x ${it.name}`).join(', ')}`
   ).join('\n');
 
   const passList = BATTLE_PASSES.map(p => {

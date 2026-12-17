@@ -206,14 +206,29 @@ export interface CrystalShopItem {
   quantity: number
   monthlyLimit: number
   costAmethyst: number
+  note?: string
 }
 
+/**
+ * Crystal Shop catalog from the public Crystal Shop page, 2026-12-17.
+ * REPORTED BY CPT-HEDGE (unofficial).
+ * Factory and Crystal Boss sections above were not re-pulled with this shop update.
+ */
 export const CRYSTAL_SHOP_ITEMS: CrystalShopItem[] = [
-  { item: 'Gold Brick', quantity: 500, monthlyLimit: 6, costAmethyst: 5000 },
-  { item: 'Silver Brick', quantity: 5000, monthlyLimit: 12, costAmethyst: 5000 },
-  { item: 'Weekly Pass [Take All] Voucher', quantity: 1, monthlyLimit: 1, costAmethyst: 20000 },
-  { item: 'Mobilization Coupon', quantity: 1, monthlyLimit: 20, costAmethyst: 500 },
+  { item: 'Gold Bricks', quantity: 500, monthlyLimit: 24, costAmethyst: 5000 },
+  { item: 'Weekly Pass [Take All] Voucher', quantity: 1, monthlyLimit: 2, costAmethyst: 20000 },
+  { item: 'Advanced Battle Pass Voucher I', quantity: 1, monthlyLimit: 4, costAmethyst: 5000 },
+  { item: 'Premium Battle Pass Voucher I', quantity: 1, monthlyLimit: 2, costAmethyst: 20000 },
+  { item: 'Silver Bricks', quantity: 5000, monthlyLimit: 50, costAmethyst: 5000 },
+  { item: 'Total Mobilization Pack Voucher', quantity: 1, monthlyLimit: 20, costAmethyst: 5000 },
   { item: '100 Diamonds', quantity: 1, monthlyLimit: 80, costAmethyst: 500 },
+  {
+    item: '1h Speed-up',
+    quantity: 1,
+    monthlyLimit: 100,
+    costAmethyst: 2000,
+    note: 'Requires Crystal Factory Lv.20',
+  },
 ]
 
 export const CRYSTAL_SHOP_META = {
@@ -226,9 +241,9 @@ export const SILVER_BRICK_CAVEAT = {
   redeemableIn: ['Bullseye Loot', 'Glittering Market', 'Bounty Hunter Hot Deal'],
   availableFrom: 'Season 1 onward',
   advice:
-    'Silver Brick only redeems for the newly added Silver Brick packs inside the Bullseye Loot, ' +
-    'Glittering Market, and Bounty Hunter Hot Deal events. If you do not plan on buying into ' +
-    'those packs, prioritize Gold Brick and the Weekly Pass Voucher instead.',
+    'Silver Bricks only redeem for Loot Special Ammo Pack II, Glitter Coin Value Pack II and III, ' +
+    'and Bounty Bullet Value Pack II and III. If you do not plan on buying those packs, prioritize ' +
+    'Gold Bricks and the Weekly Pass [Take All] Voucher instead.',
 } as const
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -366,7 +381,7 @@ export const CRYSTAL_EVENT_TIPS = [
   'Check the Extra Bonus panel before every Crystal Boss attack. The named heroes that grant +20% damage can vary, so confirm your roster matches before dispatching.',
   'Bring 5 heroes of the same troop type whenever your roster allows it. That is a flat +30% damage bonus on top of any hero-specific bonuses, and it applies to every attack.',
   'Use all 3 daily Crystal Boss attempts. They are free damage toward both weekly thresholds and season achievements, and unlike Rally attacks there is no coordination needed.',
-  'Only buy Silver Brick if you are already planning to spend on Bullseye Loot, Glittering Market, or Bounty Hunter Hot Deal packs. Outside those packs it has no use.',
+  'Only buy Silver Bricks if you are already planning to spend them on Loot Special Ammo Pack II, Glitter Coin Value Pack II or III, or Bounty Bullet Value Pack II or III. Outside those packs they have no use.',
   'Build the Crystal Factory the moment it unlocks — 60 Food, 60 Iron and 3 seconds means there is no reason to delay.',
   'Spend down Amethyst Crystal and Crystal Ore before the 60-day window closes. Unspent resources are lost when the event ends.',
 ] as const
@@ -428,7 +443,8 @@ export const CRYSTAL_EVENT_FAQ: CrystalEventFaq[] = [
  */
 export function getCrystalEventSummary(): string {
   const shop = CRYSTAL_SHOP_ITEMS.map(
-    (i) => `${i.item} (x${i.quantity.toLocaleString()}) — ${i.costAmethyst.toLocaleString()} Amethyst, ${i.monthlyLimit}/month`
+    (i) =>
+      `${i.item} (x${i.quantity.toLocaleString()}) — ${i.costAmethyst.toLocaleString()} Amethyst, ${i.monthlyLimit}/month${i.note ? ` (${i.note})` : ''}`
   ).join('; ')
 
   const weekly = CRYSTAL_BOSS_WEEKLY_REWARDS.map(
@@ -442,7 +458,7 @@ export function getCrystalEventSummary(): string {
     `Availability: Crystal Factory unlocks at Season 1 Pre-Season Day 1; Crystal Boss at Season 1 Day 1. Both need Base Lv.20+. These are SERVER-LIFECYCLE checkpoints, not calendar dates — any server past Season 1 (including S4/S5/S6) qualifies. Runs ${CRYSTAL_EVENT_WINDOW.durationDays} days once unlocked.`,
     `Crystal Factory: built from the Economy menu for ${CRYSTAL_FACTORY_BASICS.buildCost.food} Food + ${CRYSTAL_FACTORY_BASICS.buildCost.iron} Iron in ${CRYSTAL_FACTORY_BASICS.buildTimeSeconds}s. Lv.1 produces +4 Amethyst Crystal/3hr with a 48hr max production window; each level adds +4/3hr and +1hr of storage, up to +120/3hr at Lv.30. Produces offline.`,
     `Crystal Ore (upgrade currency): ONLY from Daily Missions and the 5 Daily Tasks progress chests (${chests} = ${CRYSTAL_ORE_DAILY_TOTAL.toLocaleString()}/day). Not boosted by the "One More" profession skill; resource-reduction skills and speed-ups do not apply. Lv.1→Lv.2 costs ${CRYSTAL_FACTORY_LV2_REQUIREMENT.crystalOre.toLocaleString()} Crystal Ore + HQ Lv.${CRYSTAL_FACTORY_LV2_REQUIREMENT.headquartersLevel}. A full chest day reaches factory Lv.4.`,
-    `Crystal Shop (inside the Crystal Factory, limits reset the 1st of each month): ${shop}. Silver Brick is NOT general currency — it only redeems in ${SILVER_BRICK_CAVEAT.redeemableIn.join(', ')}. Prioritize Gold Brick and the Weekly Pass Voucher otherwise.`,
+    `Crystal Shop (inside the Crystal Factory, limits reset the 1st of each month): ${shop}. Silver Bricks are NOT general currency — they only redeem in ${SILVER_BRICK_CAVEAT.redeemableIn.join(', ')}. Prioritize Gold Bricks and the Weekly Pass [Take All] Voucher otherwise. The Mobilization Coupon is no longer in the shop.`,
     `Crystal Boss: World Map ${CRYSTAL_BOSS_BASICS.schedule}, up ${CRYSTAL_BOSS_BASICS.uptimeHours}hrs each time. ${CRYSTAL_BOSS_RULES.challengesPerDay} challenges/day. Five phases cleared in order: ${CRYSTAL_BOSS_BASICS.phases.join(' → ')}. NO Rally, no recall, ignores troop counters. Disabled: ${CRYSTAL_BOSS_DISABLED_BUFFS.join(', ')}. Bonuses that DO apply: qualifying Defense Heroes +20% damage each (stacking, check the Extra Bonus panel daily), and 5 heroes of the same troop type for +30% Attack damage.`,
     `Weekly damage rewards use your single BEST hit of the week, not a cumulative total: ${weekly}. Resets weekly, collect with Claim All.`,
     `Achievements reset per Season, not weekly: Damage Dealt 1,000,000; Attack Count ${CRYSTAL_BOSS_ACHIEVEMENTS.tracks[1].tiers.join(' / ')}. Pays Choice Chests, Amethyst Crystal, and Upgrade Ore chests. At 3 attacks/day with the Boss up Mon–Sat, the 140-attack tier takes roughly ${CRYSTAL_BOSS_ATTACK_PACE.recalculatedDays} calendar days — inside the 60-day window, but do not start late.`,
