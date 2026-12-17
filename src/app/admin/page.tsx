@@ -1029,6 +1029,8 @@ export default function MissionControlPage() {
     setNewsDeleteActing(null)
   }
 
+  // First click on a column, including Tier, starts at desc so founding
+  // sits above alliance, elite, and pro on page 1.
   function handleSortCol(col: keyof UserRow) {
     setUsersPage(0)
     setUsersSort(prev => prev.col === col
