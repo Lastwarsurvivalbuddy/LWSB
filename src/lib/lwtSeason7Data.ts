@@ -106,10 +106,10 @@ Still unknown. If asked, say you do not know. Do not fill the gap from another s
 - Desert Storm rescue numbers (units restored, Battle Points, how often a Recon Plane can be sent) and what Battlefield Achievements pay. The desert-storm page still says those changes are not live yet.
 - The Summon Protector base-skill effect.
 - The Desert Protector conversion percent. Conversion is automatic with no ally help, and the skill unlocks are in the Desert Protectors section. The guide does not print what percent of fallen units convert.
-- Season 7 Global Expedition area buffs and the Season 7 shard payout table. cpt-hedge.com says those are not confirmed and points at the Season 6 guide for how the mode worked last season. Do not copy Season 6 numbers onto Season 7.
+- Season 7 Global Expedition area buffs other than round S7-1 Area 1, and the Season 7 shard payout table. The Nov 30 guide prints only that one buff and says the rest will be added as areas unlock. It points at the Season 6 guide for the older reward track. Do not copy Season 6 shard numbers onto Season 7.
 - Season 7 Awakening Swap rules beyond the open day. cpt-hedge.com says it opens on day 29 and points at the Season 6 swap guide for how it worked last season.
 - A calendar date for a season day on any server outside the first batch.
-- Any profession-skill effect that is not written in the profession section below. The Season 7 profession calculators show skill names without effects on the page.
+- Any profession-skill effect that is not written in the profession section below.
 `;
 
 export const SEASON7_NAMING = `
@@ -284,7 +284,7 @@ Returning skills named on the official wiki 620 image (file revision dated 2026-
 
 SOURCES DIFFER on one of those names. The latest official image lists Thunder Feathers. Other write-ups list Tesla Coil in that slot instead. Tell the player the sources do not agree. The latest official image says Thunder Feathers, together with Tranquil Rewind and Warlord Missile. Do not state Tesla Coil as the settled official name, and do not pretend the disagreement is not there.
 
-The names and effects of the new skills are not published. If asked what the new skills do, or for any percentage, say you do not know.
+The October official image names only those three returning skills. The seven temple skills reported later by cpt-hedge.com (Wormhole, Sandworm Nest, Targeted Strike, Building Maintenance, Thunder Pulse, Flame Storm, Lunar Inversion) are in REPORTED BY CPT-HEDGE (unofficial): Map. Those names are not the three on the October image. Say the sources differ. Do not invent a percentage the map section does not print.
 `;
 
 export const SEASON7_COMBAT_PLANS = `
@@ -449,7 +449,8 @@ Sandworms
 - They react to the noise of frequent battles. The worm guide calls that shock waves: alliance fights fill a shock-wave bar, and the commander who triggers the last shock wave attracts a sandworm. After it is defeated, that commander gets a bonus discovery reward by mail. Leaving the alliance stops shock-wave buildup.
 - Small Sandworm: encircles bases near the noise. Those bases cannot send troops for a while. Rally marches already on the way can continue. A teleport escapes, but the sandworm flees and its rewards are lost. cpt-hedge.com says it is usually better to have the alliance kill it.
 - Large Sandworm: appears as the event goes on. It blasts away the base that made the noise, unless the base is inside Alliance Center range.
-- Giant Sandworm: ignores normal sounds. It can be found with a Trap Landmine. The War Merit Shop sells a Trap Landmine Refill from week 3 (1,000 War Merit, weekly limit 5, season max 25). Where the first landmines come from is not stated.
+- Giant Sandworm: ignores normal sounds. It can be found with a Trap Landmine, which unlocks on day 15. The War Merit Shop sells a Trap Landmine Refill from week 3 (1,000 War Merit, weekly limit 5, season max 25). Where the first landmines come from is not stated.
+- The Dec 8 vs-Season-3 guide says sandworm chests give War Merit with a daily limit per type, and the first kill of the day gives 1,000 War Merit.
 - Defeating Sandworms gives Sandworm Scales, exchanged at the Desert Bazaar.
 - Sandworm Crisis is days 1-14. Two daily missions: deal damage to sandworms once (200 War Merit) and participate in a kill once (200 War Merit). The ultimate guide says that is 400 War Merit a day. One-time goals pay 300, then 500 War Merit at later milestones (damage counts, kill counts, total damage 100M and 500M, single-attack damage 1M and 5M). Worm Slayer is weeks 3-7.
 `;
@@ -457,7 +458,7 @@ Sandworms
 export const SEASON7_COMMUNITY_RESOURCES = `
 SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): RESOURCES AND BUILDINGS
 
-Reported by cpt-hedge.com. Unofficial. Never call it confirmed. Two pages on the same site disagree on two buildings. Say so. Do not pick a winner.
+Reported by cpt-hedge.com. Unofficial. Never call it confirmed. The Dec 17, 2026 building pages and the Dec 6–8 guides agree that Blessing Fountains produce Sacred Water and are upgraded with Mithril. They still disagree on the Protector's Field cost (pre-season text says Sacred Water and Mithril; the building page says Food, Mithril, and Stone) and on the Curse Research Lab stat name (guides say Curse Resistance; the building-page column says Virus Resistance). Say so when those two come up. Do not pick a winner on the name or the Protector's Field cost.
 
 Resources
 - Sacred Water: builds and upgrades season buildings, mainly the Curse Research Lab.
@@ -466,23 +467,19 @@ Resources
 - Gold Dust is the ranking resource, produced by cities. It is not a construction resource.
 - Unused Sacred Water, Mithril, and Power Cells convert into Profession EXP at season end. Season buildings are dismantled at season end. Desert Protectors also disappear.
 
-Curse Research Lab (Sacred Water). The building page says it unlocks at headquarters level 10 and has levels 1-30. The season guides call its stat Curse Resistance. The building page's column header says Virus Resistance. Same building, two names on cpt-hedge.com. Say the sources on that site use both names. Numbers in that column: level 1 is 250, level 5 is 1,500, level 20 is 9,000, level 30 is 15,000. Do not invent the levels in between.
+Curse Research Lab (Sacred Water). Unlocks at headquarters level 10. Levels 1-30. The season guides call its stat Curse Resistance. The building page's column header says Virus Resistance. Same column. The full Sacred Water cost and that column are in the buildings section.
 - Level 5 is required for the mid-season settlement rewards.
 - Level 20 is required for the faction ranking rewards.
 - The Weekly Pass adds +250 Curse Resistance and an extra Blessing Fountain.
 - Desert Bosses are heavily cursed. Stronghold boss resistance reported by the stronghold guide: Lv1 5,000, Lv2 8,750, Lv3 10,000, Lv4 12,000, Lv5 14,250, Lv6 15,250. Boss levels on those strongholds: 80, 90, 100, 110, 120, 130. Match resistance before the attack. cpt-hedge.com points at its Virus Resistance calculator with Season 7 selected for the damage loss. This module does not include that calculator's formula. If asked for the damage-loss percent, say you do not know.
 
-Blessing Fountain. The season guides say it improves Sacred Water production and is upgraded with Mithril. The building page header says it produces Mithril. Say those two cpt-hedge.com pages disagree. The building page also says there are four Blessing Fountains, each unlocked once the previous one reaches level 10, plus one more from the Weekly Pass, levels 1-30. Its level-1 row lists an hourly output of 720 and a max production time of 1 day. It does not say whether that output is Sacred Water or Mithril.
+Blessing Fountain. The Dec 17 building page says it produces Sacred Water and is upgraded with Mithril. Four fountains, each unlocked when the previous one reaches level 10, plus one more from the Weekly Pass. Levels 1-30. Hourly output is 720 Sacred Water times the fountain's level (720 at level 1, 7,200 at level 10, 21,600 at level 30). Max production time on every listed row is 1 day. The Day 1 guide says bring every fountain to level 10 before pushing any of them past 10, and collect stored production after the upgrade, not before. Per-level Mithril costs are in the buildings section.
 
 Protector's Field. The pre-season rules text says it costs Sacred Water and Mithril. The building page says Food, Mithril, and Stone, unlocks at headquarters level 10, levels 1-30. Say the two pages disagree on the cost. The Dec 10, 2026 Desert Protectors guide states the capacity and the boosts as percents: 850 at level 1 through 2,600 at level 30, and from level 11 +1% Protector HP, Attack, and Defense per level up to +20% at level 30. The full table is in the Desert Protectors section. The Altar is removed.
 
 Combat Lab. See Combat Plans. Headquarters level 25. Upgraded with Power Cells. Levels 1-20. The building page's level-20 row: Power Cell cost 150 for that level, Compute Power storage 480, daily recovery 210, daily usage cap 250, 5-star plans.
 
-Troop bases, each levels 1-30, upgraded with Sacred Water, and each requires Curse Research Lab level 30:
-- Tank Base: boosts tank heroes' damage during Season 7.
-- Air Force Base: boosts aircraft heroes' damage during Season 7.
-- Missile Vehicle Base: boosts missile vehicle heroes' damage during Season 7.
-Per-level costs for these three are on the building pages and are not copied here. If asked for a specific level's cost, say you do not have that row.
+Troop bases, each levels 1-30, upgraded with Sacred Water, and each requires Curse Research Lab level 30. The Tank, Air Force, and Missile Vehicle pages use the same cost and time rows. The boost column is labeled Boost Tank Hero Damage, Boost Aircraft Hero Damage, or Boost Missile Vehicle Hero Damage. The page does not say whether that number is a percent. Do not call it a percent. Level 1 is 0.5 and level 30 is 15, stepping by 0.5. The shared cost table is in the buildings section.
 
 The season notes recommend prioritizing Season Specializations within the profession early.
 `;
@@ -501,40 +498,44 @@ How it works, from the Combat Lab guide:
 - Each plan can be used once per day. You cannot reactivate a plan while its previous effect is still running. Effects that span days stay active until they expire.
 - One Support plan and one Offense plan can be active at the same time. A new plan of the same type replaces the previous one.
 - From Combat Lab level 3, Targeted Swap replaces one unused plan with any unlocked plan that did not appear today, once per day.
-- Star levels follow the lab: 1 star at level 1, 2 stars at level 6, 3 at level 10, 4 at level 15, 5 at level 20. Higher stars make the effect stronger. The effects below are the 1-star effects.
+- Star levels follow the lab, and every unlocked plan uses that star. Power Cells in total, if the only source is the 50 from the daily visitor: 1 star at lab level 1 (25 cells, day 1), 2 stars at level 6 (256, around day 6), 3 stars at level 10 (561, around day 12), 4 stars at level 15 (1,097, around day 22), 5 stars at level 20 (1,772, around day 36). A missed visitor day pushes the next star back.
+- Most plans add a quarter of the 1-star value per star, so 5 stars is double 1 star. Duration and the number of uses do not change. Every plan pays 300 War Merit at any star, doubled on War Merit Surge days. Four plans do not scale: Temporary Resistance Boost (always +250), Precision Strike, Transposition, and Guardian Army. Where the guide prints a step that is not an even quarter, the five star values are listed below.
 
-Plans, lab level, and 1-star effect:
-- Lv1 Season Resource Supply: instantly get 30,000 Mithril.
-- Lv1 Sacred Water Supply: for 60 minutes, each victory in the next 5 battles against Mummies gives 6,000 extra Sacred Water.
-- Lv1 Temporary Resistance Boost: for 60 minutes, all squads gain 250 temporary Resistance.
-- Lv1 Protector Supplies: get 50 Protector Horns.
-- Lv3 Bounty Squad: for 60 minutes, the next victorious rally against a Doom Elite gives 200 extra Diamonds to every participant who fights, up to 5 times per player per day.
-- Lv6 Defense Counterstrike: for 3 minutes, your own base defense troops gain 15% Morale. Not allied garrisons.
-- Lv6 Garrisoned Troops: for 5 minutes, the selected squad gains 20% Morale in its next 3 battles while garrisoning allied bases, neutral buildings, or alliance buildings.
-- Lv7 Intercity Trade Supplies: 1 truck dispatch and 5 Trade Contracts.
-- Lv7 Training Speed-up Supplies: 20 of the 1-hour training speed-ups.
-- Lv8 Radar Supplies: 10 Radar Task attempts.
-- Lv9 Building / Research Speed-up Supplies: 20 of the 1-hour building or research speed-ups.
-- Lv10 Arms Race Point Supplies: add 30,000 points to the current Arms Race phase.
-- Lv11 Preemptive Strike: for 5 minutes, the next 3 attacks on neutral buildings or Alliance Centers get +20% counter effect against enemy squads within 30% of your power.
-- Lv11 Combat First Aid: for 10 minutes, the selected squad's Death Rate is reduced by 10% in its first 5 battles against players.
-- Lv12 Targeted Blast: for 5 minutes, defeating 5 player squads in a row in a single march on a base or Alliance Center deals 1,000 bonus durability damage, up to 3 times, not in rallies.
-- Lv12 Trench Warfare: for 10 minutes, in the next 3 victorious defense battles at a neutral building or Alliance Center, 30% of injured, wounded, and killed units revive immediately.
-- Lv13 Precision Strike: for 10 minutes, the next 5 attacks on neutral buildings or Alliance Centers prioritize enemy squads up to 30% weaker than yours.
-- Lv13 Demolition Expert: for 10 minutes, deal 1,000 extra durability damage each time you demolish Ruins, and gain 0.5% Hero Attack for 5 minutes with allies who teleport onto the cleared territory.
-- Lv14 Prisoner Camp: for 5 minutes, 30% of enemy level-9-or-higher units (and Guardians) killed in the next 3 attacks become captives, shared with 5 nearby allies, up to 1,000 per player per day.
-- Lv14 Siege Specialist: for 5 minutes, durability damage increases by 500, and enemy bases below 4,000 durability are instantly blasted away.
-- Lv14 Secret Task Supplies: 2 Secret Mobile Squad task attempts and 4 Secret Orders.
-- Lv16 United Bastion: for 3 minutes, each allied squad garrisoned in your base restores 10 base durability every second, up to 5 squads.
-- Lv16 Golden Sandworm's Bounty: after claiming 10 Radar rewards in a day, summon a Golden Sandworm near the base. 85% chance of a Small Sandworm you can solo for 400 Diamonds. 15% chance of a Large Sandworm that needs a rally and drops a chest that can be claimed 10 times for 400 Diamonds each, up to 5 claims per player per day.
-- Lv17 Sandworm Bomb: plant it on your own base or an alliance base within 6 tiles. If it is not disarmed within 3 minutes, it deals 1,000 durability damage to every enemy base within 3 tiles. The enemy disarms it only by blasting away or teleporting the base it sits on. Bases hit in the last 10 minutes are unaffected by a new bomb.
-- Lv18 Bugle Call: for 5 minutes, defeating 5 player squads in a row while attacking a neutral building or Alliance Center gives you and all attacking allies +1% Morale for 5 minutes.
-- Lv18 Temporary Protector Boost: for 5 minutes, the next 3 uses of Guardian troops get +5% Morale.
-- Lv19 Transposition: send a base-swap request to an alliance member. If accepted within 120 seconds, the bases swap.
-- Lv19 Emergency Recovery: heal 3,000 wounded troops in the hospital.
-- Lv20 Guardian Army: for 5 minutes, a squad that falls while attacking a building forms a Guardian Army that merges with allies and launches a rally after 30 seconds.
+Plans, lab level, and stars 1 through 5. Dec 1, 2026 Combat Lab guide. Protector Supplies unlocks at lab level 4, not level 1.
+- Lv1 Season Resource Supply: 30,000 / 37,500 / 45,000 / 52,500 / 60,000 Mithril.
+- Lv1 Sacred Water Supply: for 60 minutes, the next 5 Mummy victories each give 6,000 / 7,500 / 9,000 / 10,500 / 12,000 extra Sacred Water. Five wins are 30,000 at 1 star and 60,000 at 5 stars.
+- Lv1 Temporary Resistance Boost: for 60 minutes, all squads gain 250 temporary Resistance. No scaling.
+- Lv3 Bounty Squad: for 60 minutes, the next victorious Doom Elite rally gives +200 / +250 / +300 / +350 / +400 Diamonds to every participant who fights, up to 5 times per player per day.
+- Lv4 Protector Supplies: 50 / 60 / 75 / 85 / 100 Protector Horns.
+- Lv6 Defense Counterstrike: for 3 minutes, your own base defense troops gain 15% / 18.75% / 22.5% / 26.25% / 30% Morale. Not allied garrisons.
+- Lv6 Garrisoned Troops: for 5 minutes, the selected squad gains 20% / 25% / 30% / 35% / 40% Morale in its next 3 garrison battles against squads within 30% of your power.
+- Lv7 Intercity Trade Supplies: trucks and Trade Contracts are 1 and 5 / 1 and 6 / 2 and 8 / 2 and 9 / 2 and 10.
+- Lv7 Training Speed-up Supplies: 20 / 25 / 30 / 35 / 40 of the 1-hour training speed-ups.
+- Lv8 Radar Supplies: 10 / 12 / 15 / 18 / 20 Radar Task attempts.
+- Lv9 Building / Research Speed-up Supplies: 20 / 25 / 30 / 35 / 40 of the 1-hour building or research speed-ups. The star table lists those two tracks separately with the same counts.
+- Lv10 Arms Race Point Supplies: 30,000 / 37,500 / 45,000 / 52,500 / 60,000 points on the current phase.
+- Lv11 Preemptive Strike: for 5 minutes, the next 3 attacks on neutral buildings or Alliance Centers get +20% / +25% / +30% / +35% / +40% counter effect against enemy squads within 30% of your power.
+- Lv11 Combat First Aid: for 10 minutes, the selected squad's Death Rate is reduced by 10% / 12.5% / 15% / 17.5% / 20% in its first 5 battles against players.
+- Lv12 Targeted Blast: for 5 minutes, defeating 5 player squads in a row in a single march on a base or Alliance Center deals 1,000 / 1,250 / 1,500 / 1,750 / 2,000 bonus durability damage, up to 3 times, not in rallies.
+- Lv12 Trench Warfare: for 10 minutes, in the next 3 victorious defense battles at a neutral building or Alliance Center, 30% / 38% / 45% / 53% / 60% of injured, wounded, and killed units revive immediately.
+- Lv12 Oasis Raid: instantly greenify an 11 by 11 desert area where artifacts can be found, only on land that can be greenified, and get 4 / 5 / 6 / 7 / 8 items of 50 Stamina.
+- Lv13 Precision Strike: for 10 minutes, the next 5 attacks on neutral buildings or Alliance Centers prioritize enemy squads up to 30% weaker than yours. No scaling.
+- Lv13 Demolition Expert: for 10 minutes, extra ruin durability damage is 1,000 / 1,250 / 1,500 / 1,750 / 2,000, and allies who teleport onto the cleared territory gain 0.5% / 1% / 1.5% / 2% / 2.5% Hero Attack for 5 minutes.
+- Lv13 Bug Hunt: instantly kill 1 Large or Giant Sandworm and get 4 / 5 / 6 / 7 / 8 UR Resource Choice Chests.
+- Lv14 Prisoner Camp: for 15 minutes, 10% / 13% / 15% / 18% / 20% of enemy level-9-or-higher units and Protectors killed in the next 5 attacks become captives. Daily cap 500 / 625 / 750 / 875 / 1,000 per player. You keep 30% and the rest is split over 5 nearby allies. A battle has to yield at least 30 captives or it does not spend an attempt. Captives match the highest unit level the receiving player can train.
+- Lv14 Siege Specialist: for 5 minutes, +500 durability damage and enemy bases below 4,000 durability are blasted away at every star. Morale on the first 3 attacks against burning bases is 5% / 6.25% / 7.5% / 8.75% / 10%.
+- Lv14 Secret Task Supplies: tasks and Secret Orders are 2 and 4 / 2 and 5 / 3 and 6 / 3 and 7 / 4 and 8.
+- Lv16 United Bastion: for 3 minutes, each allied squad garrisoned in your base restores 10 / 12 / 15 / 17 / 20 durability per second, up to 5 squads. Five squads at 5 stars restore 100 per second.
+- Lv16 Golden Sandworm's Bounty: after 10 Radar rewards that day, summon a Golden Sandworm. 85% chance of a Small Sandworm you solo, 15% chance of a Large Sandworm that needs a rally. The chest can be claimed 20 times. Up to 5 Golden Sandworm chest claims per player per day. Solo Diamonds and Diamonds per chest claim: 400 and 200 / 500 and 250 / 600 and 300 / 700 and 350 / 800 and 400.
+- Lv17 Sandworm Bomb: plant it on your own base or an alliance base within 6 tiles. If it is not disarmed within 3 minutes, it deals 1,000 / 1,250 / 1,500 / 1,750 / 2,000 durability damage to every enemy base within 3 tiles. Disarm only by blasting away or teleporting that base. Bases hit in the last 10 minutes are unaffected by a new bomb.
+- Lv17 Diamond Bounty: 400-1,000 / 500-1,250 / 600-1,500 / 700-1,750 / 800-2,000 Diamonds. Above 800 at 1 star, or 1,600 at 5 stars, you also get a Lucky Gift of 2,000 to 4,000 Diamonds to share.
+- Lv18 Bugle Call: for 5 minutes, defeating 5 player squads in a row while attacking a neutral building or Alliance Center gives you and all attacking allies +1% / +1.25% / +1.5% / +1.75% / +2% Morale for 5 minutes.
+- Lv18 Temporary Protector Boost: for 5 minutes, the next 3 uses of Guardian troops get +5% / +6.25% / +7.5% / +8.75% / +10% Morale.
+- Lv19 Transposition: send a base-swap request to an alliance member. If accepted within 120 seconds, the bases swap. No scaling.
+- Lv19 Emergency Recovery: heal 3,000 / 3,750 / 4,500 / 5,250 / 6,000 wounded troops in the hospital.
+- Lv20 Guardian Army: for 5 minutes, a squad that falls while attacking a building forms a Guardian Army that merges with allies and launches a rally after 30 seconds. No scaling.
 
-Role notes from the same guide: Development plans (resource supplies, Bounty Squad, speed-ups, Radar, Arms Race) for growth. Temporary Resistance Boost before a new Purge Action zombie level or a tough Desert Boss. Garrisoned Troops and Trench Warfare for Return of the Dead and for defending an Alliance Center in Golddust Conquest. United Bastion and Defense Counterstrike when your own base is attacked. Emergency Recovery after a big fight. Preemptive Strike, Precision Strike, and Bugle Call for City Clash and Capitol Conquest. Targeted Blast, Siege Specialist, Sandworm Bomb, and Guardian Army for enemy bases and Alliance Centers in Golddust Conquest. Combat First Aid to cut unit deaths in PvP sieges.
+Role notes from the same guide: Development plans (resource supplies, Bounty Squad, speed-ups, Radar, Arms Race, Oasis Raid, Bug Hunt, Diamond Bounty) for growth. Temporary Resistance Boost before a new Purge Action zombie level or a tough Desert Boss. Garrisoned Troops and Trench Warfare for Return of the Dead and for defending an Alliance Center in Golddust Conquest. United Bastion and Defense Counterstrike when your own base is attacked. Emergency Recovery after a big fight. Preemptive Strike, Precision Strike, and Bugle Call for City Clash and Capitol Conquest. Targeted Blast, Siege Specialist, Sandworm Bomb, and Guardian Army for enemy bases and Alliance Centers in Golddust Conquest. Combat First Aid to cut unit deaths in PvP sieges.
 `;
 
 export const SEASON7_COMMUNITY_MAP = `
@@ -597,7 +598,15 @@ Build an Oasis, the whole season. Greenify sand that touches existing green land
 - Phase 1, weeks 1-4: only land around captured cities. Strongholds, Trade Posts, temples, mini-games, and the Capitol cannot be greenified yet.
 - Phase 2, weeks 5-8: every region, from level 1 up through cities, strongholds, Trade Posts, temples, mini-games, and the level-7 Capitol. A level needs 80% greenification across the server before the next level unlocks. Commanders can greenify across all 8 warzones in the season group. Areas with Cannons and Missile Factories cannot be greenified.
 - A region counts toward warzone progress only at 80%. Pushing it past 80% does not add more progress.
-- Desert Artifacts are hidden at random this season. There is no artifact map. Season 3 had fixed spots and 10 per region. Season 7 counts per region: Lv1 has 8, then 9, 10, 11, and Lv5 has 12 (13 in a Lightning Temple). The page says the count goes up to 15 in a level-7 region. It does not print the level-6 and level-7 rows in the text that was read. If asked for the level-6 or level-7 count, say only that level 7 is described as 15 and do not invent level 6.
+- Desert Artifacts are hidden at random this season. There is no artifact map. Season 3 had fixed spots and 10 per region. Dec 1 Build an Oasis guide, artifacts per region, then city/temple/other regions, stronghold regions, and the total:
+  Lv1: 8. 48 regions (384) and 48 stronghold regions (384). Total 768.
+  Lv2: 9. 34 (306) and 40 (360). Total 666.
+  Lv3: 10. 22 (220) and 32 (320). Total 540.
+  Lv4: 11. 22 (242) and 24 (264). Total 506.
+  Lv5: 12, or 13 in a Lightning Temple. 10 (122) and 16 (192). Total 314.
+  Lv6: 13, or 12 in an Inferno Temple. 6 (76) and 8 (104). Total 180.
+  Lv7: 15. 3 regions (45), the two Moonlight Temples and the Great Pyramid. No stronghold row. Total 45.
+  Grand total: 145 city/temple/other regions (1,395 artifacts), 168 stronghold regions (1,624), 3,019 artifacts. Cannon and Missile Factory areas around the Great Pyramid cannot be greenified, so their artifacts are left out. Strongholds can only be greenified from phase 2 (week 5).
 - The first commander to reveal an artifact gets a Discovery Reward by mail. The first Recon Plane onto the artifact is a Golden Chest. A base, mine, or structure on the tile can hide it.
 - A weekly greenification ranking settles every Monday at 00:00 server time.
 
@@ -621,7 +630,8 @@ Alliance Contribution Ranking. Four tabs, each with daily, weekly, and season ra
 
 Trade Posts. The trade-post guide says the Shadow Base profession skill gives an Advanced Teleporter. In another warzone, teleporting home leaves a Shadow Base you can return to. That Shadow Base can be attacked during the Trade War. The page does not give the profession level for Shadow Base.
 
-Global Expedition. The mode is described as the same as Season 6: PvE stages, manual or auto-battle, 1 point per cleared stage, milestones that pay named Awakening Shards first and then Universal Awakening Shards. Areas unlock during a phase, each with an Area Buff. Non-Core Tactics Card levels add Hero Attack and Defense. The Season 7 area buffs and the Season 7 reward table are not in the guide. Do not copy Season 6 numbers. Points stop when the phase ends. All three heroes are available every phase. Pick one and stay with it.
+Global Expedition. In-game rounds are Global Expedition S7-1, S7-2, and S7-3. World Expedition is another translation of the same mode. Three rounds: days 4-17, 18-31, and 32-49. Each round is 14 days. Points stop when the round ends. 1 point per cleared stage, Challenge or Auto Challenge. Four areas unlock on days 1, 3, 5, and 7 of the round and stay open until the round ends. All three heroes (Carlie, McGregor, Murphy) are available every round. Pick one and stay with it. Non-Core Tactics Card upgrade level adds the expedition bonus. Auto Challenge keeps going until a loss. The guide's example cleared 760 stages in one Auto Challenge from stage 1 of Area 1 in the first round.
+Area buffs change every round. The only buff printed so far is S7-1 Area 1: for the first 10 seconds, all heroes on both sides get +10% Attack. When that ends, all heroes take energy damage equal to 30% of the HP they have lost. The guide says the other area buffs will be added as those areas unlock. Do not invent them. The Season 7 shard payout table is not in the guide. Do not copy Season 6 shard numbers.
 `;
 
 export const SEASON7_COMMUNITY_AWAKENING = `
@@ -774,6 +784,76 @@ Other named items, not a full dump of every speed-up row:
 - Week 7 day 43, season limit, available to everyone: Iron, Food, and Coin chests (SSR), each price 4,000, limit 999. Behind Golden Elite III: Drone Combat Boost EXP Card 1,000 limit 50, the exclusive-weapon shards above, and Hero's Return Recruitment Ticket 1,000 limit 50.
 5-minute speed-ups, 1-hour speed-ups, and the resource chests are the low-priority leftovers.
 Using Season Resource Supply also pays 300 War Merit per use. City Clash first capture of a level-3 Town pays 2,000. Those are earn lines, not shop prices.
+`;
+
+export const SEASON7_COMMUNITY_DAY1 = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): DAY 1
+
+Dec 6, 2026 Day 1 guide. Unofficial. Never call it confirmed.
+
+Before the countdown ends: do not spend Hero's Return Recruitment Tickets, because S7: Legend Returns can also pay Mithril and Sacred Water. Do not kill a Doom Walker before the season starts. The season usually starts 5 to 30 minutes after the daily reset, and a kill in that window spends the day's first kill without the season Mithril. Do not schedule Alliance Events until the season has started. Stock stamina for Doom Walker, first-time zombie kills, and Purge Action.
+
+Day 1 order:
+- The season-start mail contains free passes for both Battle Pass tiers. Claim and activate them before anything else.
+- Doom Walker (Wandering Mummy Warlord) pays 300,000 Mithril for the first kill of the day, the same at every level. Rally the lowest level. Repeat every day.
+- Use Hero's Return tickets on Day 1 in S7: Legend Returns. Mithril and Sacred Water are among the pulls.
+- The daily visitor gives 50 Power Cells, the only Combat Lab upgrade resource named here. Missed visitors queue. From week 2 the visitor also brings 20 Archaeologist Hammers.
+- First seasonal skill: Building Inspiration I. Seasonal points are refunded at season end.
+- If spending, Day 1 Mithril packs are in Hot Sale Packs. Each tier once. About $5 is 40,000 Mithril, 500 Diamonds, 100 of the 5-minute speed-ups, and 500 VIP points. About $10 is 80,000 Mithril, 1,000 Diamonds, 200 speed-ups, 1,000 VIP. About $20 is 160,000 Mithril, 2,000 Diamonds, 400 speed-ups, 2,000 VIP. About $50 is 400,000 Mithril, 5,000 Diamonds, 1,000 speed-ups, 5,000 VIP. Mithril scales with price. No tier is a better rate.
+- Blessing Fountains produce 720 Sacred Water per hour per level and cost Mithril. Unlock the next fountain at level 10. Take every fountain, including the Weekly Pass fountain, to level 10 before pushing any past 10. Upgrade first, then collect the stored production.
+- Curse Research Lab: level 5 for the mid-season settlement, level 20 for faction ranking rewards.
+- Day 1 Combat Plans: Season Resource Supply (30,000 Mithril and 300 War Merit) and Sacred Water Supply. Plans refresh at 00:00 server time. Unused daily usage does not carry over.
+- First-time zombie kills pay Mithril, Sacred Water, and War Merit. Purge Action is days 1-9. The Day 1 page says up to 56,000 War Merit a day for the top 10. The Purge Action rank table in the rewards section is the detailed split. Use that table when the ranks differ.
+- War Merit Shop: 10,000 Mithril for 100 War Merit, up to 60 a day. Spending does not lower Faction War Rank.
+- Alliance Center is built on day 2. Stay with the alliance. First cities are day 3.
+`;
+
+export const SEASON7_COMMUNITY_VS_S3 = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): VERSUS SEASON 3
+
+Dec 8, 2026 comparison. Unofficial. Never call it confirmed. Day 1 is a Monday in both seasons. Both last 8 weeks.
+
+Same: square map, Great Pyramid level 7, city names and spots (Village, Altar, Town, Temple of the Sun, Ancient Tombs, Square of Judgement), strongholds from level 1 at the edge to level 6 at the center, Curse Resistance from Sacred Water, Blessing Fountains from Mithril, Return of the Dead on days 9, 12, 16, 19, 23, and 26, Gold Dust Conquest Wednesday and Saturday in weeks 4-7, Capitol on day 28, Faction Duel on day 49, Desert Treasure vaults, and Meow-lody if the commander still owns it.
+
+Different:
+- Trade Posts: 20 on all four diagonals in Season 3, 10 on one diagonal in Season 7 (4 level 1, 2 each of levels 2-4). Season 3 contests were every day at 12:00 except Wednesday and Saturday from week 3. Season 7 opens level 1-2 on days 14, 21, 28, 35, and 42, and level 3-4 on days 18, 25, 32, 39, and 46. Governor perks drop the higher Desert Protector limit and add Camel Caravans. Golden Egg, exclusive items, and the alliance discount remain.
+- Temples: none in Season 3. Season 7 has 30 temples of 7 types. Hold 3, on top of 8 cities and 8 strongholds.
+- Personal progress: profession skills plus the Combat Lab. Power Cells come from the daily visitor (50). Each plan also pays 300 War Merit. Season 3 personal currency was Sandworm Scales at the Desert Bazaar. Season 7 adds War Merit and Faction War Ranks.
+- Settlements: Season 3 was end of season only. Season 7 adds a mid-season Gold Dust settlement at the end of day 28. Curse Research Lab level 5 is required. Level 20 for faction ranking rewards is the same as Season 3.
+- Heroes: Season 3 Exclusive Weapons were Marshall, Schuyler, and McGregor, with Hero Swap from week 2 to week 7. Season 7 is Hero Awakening for Carlie, McGregor, and Murphy, and Awakening Swap from day 29. No Exclusive Weapons this season. Promotion in Season 3 was Scarlett. Season 7 can promote Mason, Violet, Scarlett, Sarah, Venom, or Braz, and it does not give a free badge.
+- Doom Walker first kill: Season 3 grew with level, about 207,000 Mithril at level 190. Season 7 is 300,000 Mithril at any level. Rally the lowest.
+- Blessing Fountain unlock: previous fountain at level 15 in Season 3, level 10 in Season 7.
+- Mithril packs: Season 3 was week 1 only, each pack about double the last. Season 7 is four tiers from about $5 to $50, once each, same Mithril per dollar.
+- Weekly Pass: Season 3 was extra Sacred Water and a Curse Resistance bonus. Season 7 is an extra Blessing Fountain and +250 Curse Resistance.
+- Sandworms: Season 3 could devour a base, and Giant Sandworms knocked bases back outside the territory. Season 7 Small Sandworms entangle, Large Sandworms blast a base away unless it is inside Alliance Center range, and Giant Sandworms need Trap Landmines from day 15. Chests pay War Merit. First kill of the day is 1,000 War Merit. Sandworm Crisis is days 1-14 (Season 3 was 1-13). Worm Slayer replaces Worm Expert in weeks 3-7.
+- Artifacts: fixed spots and 10 per region in Season 3. Random, 8 to 15 by region level in Season 7, plus a weekly greenification ranking every Monday.
+- Alliance Center power: 600M in Season 3, 1.5B in Season 7. Mithril Plant drops from 34,560 to 27,000 Mithril per hour. Exploratory Well is gone. War Merit Warehouse is new at level 10.
+- Purge Action: days 1-7 in Season 3, days 1-9 in Season 7. Digging Stronghold Clash and Sandworm Crisis run through day 14 instead of day 13. Desert Treasure is the whole season, not from week 2 only. Temple Conquest days are 15, 22, 29, and 36.
+`;
+
+export const SEASON7_COMMUNITY_BUILDINGS = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): BUILDING COSTS
+
+Dec 17, 2026 building pages. Unofficial. Never call it confirmed. Costs are the base rows, before a commander's reduction bonus. The Curse Research Lab column is labeled Virus Resistance on the building page and Curse Resistance in the season guides.
+
+Curse Research Lab. Unlocks at headquarters 10. Sacred Water, time, and the resistance column.
+Lv1: 700, 4 seconds, 250. Lv2: 11,200, 12:30, 500. Lv3: 22,400, 18:45, 750. Lv4: 44,800, 28:08, 1,000. Lv5: 89,600, 42:12, 1,500. Lv6: 125,400, 1:03:17, 2,000. Lv7: 163,100, 1:34:56, 2,500. Lv8: 195,700, 2:22:23, 3,000. Lv9: 234,800, 3:33:35, 3,500. Lv10: 281,800, 5:20:22, 4,000.
+Lv11: 338,100, 5:52:24, 4,500. Lv12: 405,800, 6:27:39, 5,000. Lv13: 486,900, 7:06:25, 5,500. Lv14: 584,300, 7:49:03, 6,000. Lv15: 701,200, 8:35:57, 6,500. Lv16: 771,300, 9:27:33, 7,000. Lv17: 848,400, 10:24:18, 7,500. Lv18: 933,300, 11:26:44, 8,000. Lv19: 1,030,000, 12:35:24, 8,500. Lv20: 1,130,000, 13:50:57, 9,000.
+Lv21: 1,240,000, 15:14:02, 9,500. Lv22: 1,370,000, 16:45:26, 10,000. Lv23: 1,500,000, 18:25:59, 10,500. Lv24: 1,650,000, 20:16:35, 11,000. Lv25: 1,820,000, 22:18:14, 11,500. Lv26: 2,000,000, 1 day 0:32:04, 12,000. Lv27: 2,200,000, 1 day 2:59:16, 12,750. Lv28: 2,310,000, 1 day 5:41:11, 13,500. Lv29: 2,430,000, 1 day 8:39:19, 14,250. Lv30: 2,550,000, 1 day 11:55:14, 15,000.
+
+Blessing Fountain. Produces Sacred Water. Upgraded with Mithril. Output per hour is 720 times the level. Max stored time is 1 day on every row. Mithril and time for that level:
+Lv1: 700, 2 seconds. Lv2: 2,800, 6:15. Lv3: 11,200, 9:23. Lv4: 44,800, 14:04. Lv5: 67,200, 21:06. Lv6: 100,800, 31:39. Lv7: 110,900, 47:28. Lv8: 122,000, 1:11:12. Lv9: 134,200, 1:46:48. Lv10: 147,600, 2:40:11.
+Lv11: 155,000, 2:56:12. Lv12: 162,700, 3:13:50. Lv13: 170,800, 3:33:13. Lv14: 179,400, 3:54:32. Lv15: 188,400, 4:17:59. Lv16: 197,800, 4:43:47. Lv17: 207,700, 5:12:09. Lv18: 218,000, 5:43:22. Lv19: 228,900, 6:17:42. Lv20: 240,400, 6:55:29.
+Lv21: 252,400, 7:37:01. Lv22: 265,000, 8:22:43. Lv23: 278,300, 9:13:00. Lv24: 292,200, 10:08:18. Lv25: 306,800, 11:09:07. Lv26: 322,200, 12:16:02. Lv27: 338,300, 13:29:38. Lv28: 355,200, 14:50:36. Lv29: 372,900, 16:19:40. Lv30: 391,600, 17:57:37.
+
+Tank Base, Air Force Base, and Missile Vehicle Base share one cost table. Each needs Curse Research Lab level 30 and Sacred Water. The boost number steps by 0.5 from 0.5 at level 1 to 15 at level 30. The page does not label that number as a percent. Sacred Water and time:
+Lv1: 593,110, 6 seconds. Lv2: 622,750, 18:45. Lv3: 652,410, 28:08. Lv4: 682,070, 42:12. Lv5: 711,730, 1:03:17. Lv6: 741,380, 1:34:56. Lv7: 771,030, 2:22:23. Lv8: 800,690, 3:33:35. Lv9: 830,340, 5:20:22. Lv10: 860,000, 8:00:33.
+Lv11: 889,660, 8:48:36. Lv12: 919,310, 9:41:28. Lv13: 948,970, 10:39:37. Lv14: 978,620, 11:43:34. Lv15: 1,010,000, 12:53:56. Lv16: 1,040,000, 14:11:19. Lv17: 1,070,000, 15:36:27. Lv18: 1,100,000, 17:10:06. Lv19: 1,130,000, 18:53:06. Lv20: 1,160,000, 20:46:25.
+Lv21: 1,190,000, 22:51:03. Lv22: 1,220,000, 1 day 1:08:09. Lv23: 1,250,000, 1 day 3:38:58. Lv24: 1,280,000, 1 day 6:24:52. Lv25: 1,300,000, 1 day 9:27:21. Lv26: 1,330,000, 1 day 12:48:05. Lv27: 1,360,000, 1 day 16:28:54. Lv28: 1,390,000, 1 day 20:31:47. Lv29: 1,420,000, 2 days 0:58:58. Lv30: 1,450,000, 2 days 5:52:51.
+
+Protector's Field. The building page costs Food, Mithril, and Stone and unlocks at headquarters 10. The pre-season text says Sacred Water and Mithril. Say both. Capacity and the percent boosts are in the Desert Protectors section. Building-page costs:
+Levels 1-10 cost Food and Stone, no Mithril. Lv1: 10,500 and 10,500, 6 seconds. Lv2: 42,000. Lv3: 84,000. Lv4: 168,000. Lv5: 336,000. Lv6: 470,400. Lv7: 611,500. Lv8: 733,800. Lv9: 880,600. Lv10: 1,060,000 Food and the same Stone. Times match the troop-base times from level 2 through level 10 (18:45 up to 8:00:33).
+Levels 11-30 cost Mithril only. Lv11: 3,080,000. Then 3,280,000, 3,490,000, 3,690,000, 3,900,000, 4,100,000, 4,310,000, 4,510,000, 4,720,000, 4,920,000 for levels 12-20. Lv21: 5,130,000. Then 5,330,000, 5,540,000, 5,740,000, 5,950,000, 6,150,000, 6,360,000, 6,560,000, 6,770,000, and Lv30 is 6,970,000. Times from level 11 match the troop-base times (8:48:36 at level 11 through 2 days 5:52:51 at level 30).
 `;
 
 export const SEASON7_COMMUNITY_TACTICS = `
@@ -950,6 +1030,12 @@ ${SEASON7_COMMUNITY_RULES}
 
 ${SEASON7_COMMUNITY_RESOURCES}
 
+${SEASON7_COMMUNITY_BUILDINGS}
+
+${SEASON7_COMMUNITY_DAY1}
+
+${SEASON7_COMMUNITY_VS_S3}
+
 ${SEASON7_COMMUNITY_COMBAT_PLANS}
 
 ${SEASON7_COMMUNITY_MAP}
@@ -987,7 +1073,7 @@ Last read Dec 17, 2026. This block is not this commander's current season. Do no
 Official name: Season 7: Return to the Golden Realm (also Season VII). Community alias: Return to the Golden Empire. Goldust Conquest's community alias is Battle for the Golden Empire. Global Expedition's alias is World Expedition. Use the official names.
 If a fact is not in this block, say you do not know. Sections from cpt-hedge.com are unofficial. Say that when you use them. Never call them confirmed. If the in-game calendar disagrees, the game wins. Where the October 26, 2026 wiki schedule and cpt-hedge.com disagree, say both.
 
-NOT YET KNOWN: later server batches after 3-164 and their dates; faction matchmaking; Console mini-game rules; Desert Storm rescue numbers (that page still says the changes are not live); Summon Protector's effect; the Desert Protector conversion percent (skills and the Protector's Field table are in the section below); Season 7 Global Expedition area buffs and shard payouts; Season 7 Awakening Swap rules beyond the open day; the item contents of the reward-tier pictures.
+NOT YET KNOWN: later server batches after 3-164 and their dates; faction matchmaking; Console mini-game rules; Desert Storm rescue numbers (that page still says the changes are not live); Summon Protector's effect; the Desert Protector conversion percent (skills and the Protector's Field table are in the section below); Global Expedition area buffs other than S7-1 Area 1, and the Season 7 shard payout table; Season 7 Awakening Swap rules beyond the open day; the item contents of the reward-tier pictures.
 
 REPORTED BY CPT-HEDGE (unofficial): servers 3-164 started the pre-season on November 9, 2026 and the season on November 23, 2026. Day 1 is a Monday. Eight weeks. Other servers later, no dates given. Theme: return to the golden sands. The Pharaoh returns through Captain Jones.
 
@@ -999,7 +1085,7 @@ Base skin, unofficial: Meow-lody. Mummy Attack +5%, Summon Protector (effect unk
 
 Heroes, unofficial: Carlie Aircraft (Dawnbound Pact), McGregor Missile (Pinning Fire), Murphy Tank (Dawnbreak Bulwark). All three open on day 4. Unlock is 5 stars, Exclusive Weapon level 20, and 50 shards. A 7-day login gives 25 choice chests for those three. The shop chest with the same name is Season 6 shards. No new UR promotion hero. From week 3 you can still promote Mason, Violet, Scarlett, Sarah, Venom, or Braz if you have not, using an older badge. Season 7 does not give a free badge. The seasonal store sells at most one.
 
-Combat Lab, unofficial: headquarters 25, Power Cells, daily plans at 00:00 server time in Development, Support, and Offense. Compute Power, each plan once a day, one Support and one Offense active together. Targeted Swap from lab level 3. Stars at lab levels 1, 6, 10, 15, and 20. The full 1-star plan list with effects is in the Season 7 guide for commanders whose season is 7. This block does not repeat every plan. Named plans include Season Resource Supply, Sacred Water Supply, Temporary Resistance Boost, Sandworm Bomb, United Bastion, and Guardian Army. The October preview names Call for Help and Mummy Army are not in the later list.
+Combat Lab, unofficial: headquarters 25, Power Cells, daily plans at 00:00 server time in Development, Support, and Offense. Compute Power, each plan once a day, one Support and one Offense active together. Targeted Swap from lab level 3. Stars at lab levels 1, 6, 10, 15, and 20. Protector Supplies unlocks at lab level 4. The Dec 1 guide also adds Oasis Raid, Bug Hunt, and Diamond Bounty. The full plan list with star values is in the combat plans section below. The October preview names Call for Help and Mummy Army are not in the later list. Day 1, the Season 3 comparison, and the building cost tables are in the sections below.
 
 Rewards, unofficial: mid-season Gold Dust tiers start at 1.8M for tier 1, and the Curse Research Lab must be level 5. Final tiers can also be reached with Total War Merit plus a Gold Dust floor. Tier 8 is also unlocked by using any Alliance Skill once. Faction ranking rewards need Curse Research Lab level 20. The building page calls that stat Virus Resistance. The season guides call it Curse Resistance.
 
@@ -1007,7 +1093,15 @@ Professions, unofficial: 21 seasonal skills, profession cap 100, 41 points to ma
 
 Desert Storm, unofficial and still described as not live: a tighter map, Recon Plane rescues, faster garrison, and battlefield achievements. No rescue numbers.
 
-Tactics Cards, Desert Protectors, the Alliance Center, Faction War Ranks, and all 21 profession skills below are REPORTED BY CPT-HEDGE (unofficial). Say that when you use them. The Faction War Rank table, daily stipend, and settlement packages are in the rewards section.
+Tactics Cards, Desert Protectors, the Alliance Center, Faction War Ranks, profession skills, the Day 1 checklist, the Season 3 comparison, building costs, and Combat Plans below are REPORTED BY CPT-HEDGE (unofficial). Say that when you use them. The Faction War Rank table, daily stipend, and settlement packages are in the rewards section.
+
+${SEASON7_COMMUNITY_DAY1}
+
+${SEASON7_COMMUNITY_VS_S3}
+
+${SEASON7_COMMUNITY_BUILDINGS}
+
+${SEASON7_COMMUNITY_COMBAT_PLANS}
 
 ${SEASON7_COMMUNITY_REWARDS}
 

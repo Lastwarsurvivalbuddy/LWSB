@@ -33,6 +33,10 @@ const requiredInGuide = [
   'Building Inspiration I',
   'Protector Rally',
   'Mithril Plant',
+  '300,000 Mithril',
+  'Oasis Raid',
+  'S7-1 Area 1',
+  'Lv6: 13',
 ];
 for (const needle of requiredInGuide) {
   if (!guide.includes(needle)) {
@@ -56,7 +60,7 @@ if (!forSeason6.season7Upcoming.includes('November 23, 2026')) {
 if (!forSeason6.season7Upcoming.includes('Meow-lody')) {
   throw new Error('Season 7 block for other seasons is missing the base skin');
 }
-for (const needle of ['Counter Boost', 'Golden Scout I', '3,165,000', 'Power of Adaptation', 'Building Inspiration I']) {
+for (const needle of ['Counter Boost', 'Golden Scout I', '3,165,000', 'Power of Adaptation', 'Building Inspiration I', '300,000 Mithril', 'Oasis Raid']) {
   if (!forSeason6.season7Upcoming.includes(needle)) {
     throw new Error(`Season 7 block for other seasons is missing: ${needle}`);
   }
