@@ -80,4 +80,71 @@ describe('admin user query', () => {
     assert.equal(asc[0], 'b')
     assert.equal(asc.at(-1), 'c')
   })
+
+  it('sorts tier desc with every paid tier ahead of free on page 1', () => {
+    const page = queryAdminUsers(tierSortRows(), { sort: 'tier', dir: 'desc', page: 0, pageSize: 50 })
+    assert.deepEqual(page.users.slice(0, 4).map(user => user.tier.trim().toLowerCase()), ['founding', 'alliance', 'elite', 'pro'])
+    assert.ok(page.users.slice(4).every(user => isFreeTier(user.tier)))
+    const last = queryAdminUsers(tierSortRows(), { sort: 'tier', dir: 'desc', page: 1, pageSize: 50 })
+    assert.ok(last.users.length > 0)
+    assert.ok(last.users.every(user => isFreeTier(user.tier)))
+  })
+
+  it('sorts tier asc with paid tiers reversed and free still below them on page 1', () => {
+    const page = queryAdminUsers(tierSortRows(), { sort: 'tier', dir: 'asc', page: 0, pageSize: 50 })
+    assert.deepEqual(page.users.slice(0, 4).map(user => user.tier.trim().toLowerCase()), ['pro', 'elite', 'alliance', 'founding'])
+    assert.ok(page.users.slice(4).every(user => isFreeTier(user.tier)))
+    assert.equal(page.users[0].tier.trim().toLowerCase(), 'pro')
+  })
+
+  it('keeps one paid tier together: non-comped, then newest join, then id', () => {
+    const founding: AdminUserRow[] = [
+      row({ id: 'z-paid', tier: 'founding', comped: false, joined: '2026-03-01T00:00:00.000Z' }),
+      row({ id: 'a-comp', tier: 'founding', comped: true, joined: '2026-12-01T00:00:00.000Z' }),
+      row({ id: 'm-new', tier: 'founding', comped: false, joined: '2026-11-01T00:00:00.000Z' }),
+      row({ id: 'm-old', tier: 'founding', comped: false, joined: '2026-01-01T00:00:00.000Z' }),
+      row({ id: 'b-same', tier: 'founding', comped: false, joined: '2026-11-01T00:00:00.000Z' }),
+      row({ id: 'no-join', tier: 'founding', comped: false, joined: null }),
+      row({ id: 'free-new', tier: 'free', joined: '2026-12-15T00:00:00.000Z' }),
+    ]
+    const expected = ['b-same', 'm-new', 'z-paid', 'm-old', 'no-join', 'a-comp', 'free-new']
+    assert.deepEqual(queryAdminUsers(founding, { sort: 'tier', dir: 'desc' }).users.map(user => user.id), expected)
+    assert.deepEqual(queryAdminUsers(founding, { sort: 'tier', dir: 'asc' }).users.map(user => user.id), expected)
+  })
+
+  it('puts an unrecognized tier between pro and free, and treats a blank tier as free', () => {
+    const mixed = [
+      row({ id: 'free', tier: 'free' }),
+      row({ id: 'blank', tier: '' }),
+      row({ id: 'pro', tier: 'pro' }),
+      row({ id: 'vip', tier: 'vip' }),
+      row({ id: 'founding', tier: 'founding' }),
+    ]
+    assert.deepEqual(
+      queryAdminUsers(mixed, { sort: 'tier', dir: 'desc' }).users.map(user => user.id),
+      ['founding', 'pro', 'vip', 'blank', 'free'],
+    )
+    assert.deepEqual(
+      queryAdminUsers(mixed, { sort: 'tier', dir: 'asc' }).users.map(user => user.id),
+      ['vip', 'pro', 'founding', 'blank', 'free'],
+    )
+  })
 })
+
+function isFreeTier(tier: string | null | undefined): boolean {
+  const key = (tier ?? '').trim().toLowerCase()
+  return key === '' || key === 'free'
+}
+
+function tierSortRows(): AdminUserRow[] {
+  const paid: AdminUserRow[] = [
+    row({ id: 'founding', tier: 'Founding' }),
+    row({ id: 'alliance', tier: 'ALLIANCE' }),
+    row({ id: 'elite', tier: ' elite ' }),
+    row({ id: 'pro', tier: 'Pro' }),
+  ]
+  const free = Array.from({ length: 60 }, (_, i) =>
+    row({ id: `free-${String(i).padStart(2, '0')}`, tier: 'free', joined: '2025-01-01T00:00:00.000Z' }),
+  )
+  return [...free, ...paid, row({ id: 'blank-tier', tier: '' })]
+}
