@@ -35,7 +35,7 @@ export async function PATCH(req: NextRequest) {
     .from('affiliates')
     .select('id, status')
     .eq('user_id', user.id)
-    .single()
+    .maybeSingle()
 
   if (affErr || !affiliate) {
     return NextResponse.json({ error: 'Affiliate record not found' }, { status: 404 })

@@ -147,8 +147,8 @@ const features = [
     steps: [
       'Tap Commander Card from the dashboard.',
       'Your card generates automatically from your profile.',
-      'Tap Export to save as an image.',
-      'Share it anywhere.',
+      'Tap Download PNG or Download JPG to save the card as an image.',
+      'Tap Copy LWSB Link to share it.',
     ],
     tip: 'Keep your profile updated — your card reflects your current stats.',
     quota: 'Available to all users.',

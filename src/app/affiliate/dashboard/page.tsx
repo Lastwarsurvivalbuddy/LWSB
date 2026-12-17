@@ -59,7 +59,7 @@ export default function AffiliateDashboardPage() {
   useEffect(() => {
     const load = async () => {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) { router.push('/login'); return; }
+      if (!session) { router.push('/signin'); return; }
       setToken(session.access_token);
 
       const res = await fetch('/api/affiliate/dashboard', {

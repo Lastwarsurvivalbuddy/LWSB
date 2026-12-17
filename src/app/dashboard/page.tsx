@@ -201,6 +201,10 @@ export default function Dashboard() {
   const [isAdmin, setIsAdmin] = useState(false)
   const [adminBadge, setAdminBadge] = useState(0)
   const [affiliateStatus, setAffiliateStatus] = useState<'approved' | 'pending' | 'none'>('none')
+  const [billing, setBilling] = useState<{ stripeCustomerId: string | null; comped: boolean }>({
+    stripeCustomerId: null,
+    comped: false,
+  })
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [manageSubLoading, setManageSubLoading] = useState(false)
   const [manageSubError, setManageSubError] = useState<string | null>(null)
@@ -326,16 +330,30 @@ export default function Dashboard() {
         } catch { /* Non-fatal */ }
 
         // ── Affiliate status — direct DB read, no API call ──
+        // maybeSingle: most accounts have no affiliate row. .single() is a 406 (PGRST116).
         try {
           const { data: affData } = await supabase
             .from('affiliates')
             .select('status')
             .eq('user_id', session.user.id)
-            .single()
+            .maybeSingle()
           if (affData?.status === 'approved') setAffiliateStatus('approved')
           else if (affData?.status === 'pending') setAffiliateStatus('pending')
           else setAffiliateStatus('none')
         } catch { /* Non-fatal — default stays 'none' */ }
+
+        // ── Billing profile — hide portal when there is no Stripe customer ──
+        try {
+          const { data: sub } = await supabase
+            .from('subscriptions')
+            .select('stripe_customer_id, comped_at, revoked_at')
+            .eq('user_id', session.user.id)
+            .maybeSingle()
+          setBilling({
+            stripeCustomerId: sub?.stripe_customer_id ?? null,
+            comped: Boolean(sub?.comped_at) && !sub?.revoked_at,
+          })
+        } catch { /* Non-fatal — treat as no Stripe customer */ }
 
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : 'Failed to load profile')
@@ -384,7 +402,7 @@ export default function Dashboard() {
         headers: { Authorization: `Bearer ${accessToken}` },
       })
       if (res.status === 404) {
-        setManageSubError('No billing record found. Contact support if this seems wrong.')
+        setManageSubError('Billing portal is not available for this account.')
         return
       }
       if (!res.ok) {
@@ -603,25 +621,31 @@ export default function Dashboard() {
                   Go Founding
                 </button>
               )}
-              <button
-                onClick={handleManageSub}
-                disabled={manageSubLoading}
-                className="text-[11px] font-bold text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {manageSubLoading ? (
-                  <>
-                    <span className="w-3 h-3 border border-zinc-500 border-t-transparent rounded-full animate-spin" />
-                    Opening...
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12">
-                      <path d="M1 3.5h10M1 6.5h6M1 9.5h4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-                    </svg>
-                    Manage billing
-                  </>
-                )}
-              </button>
+              {billing.stripeCustomerId ? (
+                <button
+                  onClick={handleManageSub}
+                  disabled={manageSubLoading}
+                  className="text-[11px] font-bold text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {manageSubLoading ? (
+                    <>
+                      <span className="w-3 h-3 border border-zinc-500 border-t-transparent rounded-full animate-spin" />
+                      Opening...
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12">
+                        <path d="M1 3.5h10M1 6.5h6M1 9.5h4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+                      </svg>
+                      Manage billing
+                    </>
+                  )}
+                </button>
+              ) : billing.comped ? (
+                <span className="text-[11px] font-bold text-zinc-300">Comped Access</span>
+              ) : isFounding ? (
+                <span className="text-[11px] font-bold text-purple-300">Founding · Lifetime Access</span>
+              ) : null}
             </div>
           </div>
         )}

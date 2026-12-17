@@ -379,7 +379,7 @@ async function recordAffiliateConversion(
       .select('id')
       .eq('referral_code', refCode)
       .eq('status', 'approved')
-      .single()
+      .maybeSingle()
 
     if (!affiliate) {
       console.warn(`Affiliate conversion: no approved affiliate found for ref_code ${refCode}`)

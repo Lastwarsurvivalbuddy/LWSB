@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
       .from('affiliates')
       .select('*')
       .eq('user_id', user.id)
-      .single()
+      .maybeSingle()
 
     if (affError || !affiliate) {
       return NextResponse.json({ error: 'No affiliate record found.' }, { status: 404 })

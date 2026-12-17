@@ -4,7 +4,7 @@
 // Battle HQ V1 — Public invite page.
 //
 // Handles the five user states from spec §5.1:
-//   A. Logged out                         → branded landing + signup/login
+//   A. Logged out                         → branded landing + signup/signin
 //   B. Logged in, not a member            → join preview
 //   C. Logged in, active member           → full HQ view + plans list
 //   D. Logged in, revoked                 → generic revoked page (privacy)
