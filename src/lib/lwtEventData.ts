@@ -486,5 +486,28 @@ Post-November 2025: VS Day alignment with Arms Race is now standardized across a
 Day 5 remains the best day — 3 Arms Race phases overlap + 4x training multiplier.
 Never rush duel actions at reset — wait for the right Arms Race phase window.
 Hero Advancement speedups do NOT score Alliance Duel VS — use them during Arms Race Hero phase only.
+
+### Bounty Blitz — REPORTED BY CPT-HEDGE (unofficial)
+Published Dec 10, 2026. A 6-day Hot Deals task event that runs in the same week as Bounty Hunter. It has its own tab next to Bounty Hunter. Tasks reset every day. Each task can be completed once per day. Unclaimed rewards are mailed the next day, and anything still unclaimed when the event ends is mailed too. Claim them yourself on the last day — mail that arrives after Bounty Hunter ends cannot be used until the next Bounty Hunter. Bounty Vouchers stay after the event.
+
+Daily tasks:
+- Execute Secret Task 1 time: 10 Bounty Bullets, 800 Silver Bricks
+- Defeat any Doom Elite 1 time: 10 Bounty Bullets, 800 Silver Bricks
+- Make 5 Alliance donations: 10 Bounty Bullets, 800 Silver Bricks
+- Complete 1 Radar Task: 10 Bounty Bullets, 800 Silver Bricks
+- Train 100 Units: 20 Bounty Bullets, 900 Silver Bricks
+- Dispatch Trade Truck 1 time: 20 Bounty Bullets, 900 Silver Bricks
+Total per day: 80 Bounty Bullets and 5,000 Silver Bricks. Full event: 480 Bounty Bullets and 30,000 Silver Bricks.
+
+Spend Silver Bricks in this order. On average 1 Bounty Bullet is about 1 Bounty Voucher, and luck moves that.
+- Bounty Bullet Value Pack II: 5,000 Silver Bricks, 6 per event, about 80 vouchers (80 bullets) per 5,000. Best value. All 6 cost exactly 30,000 Silver Bricks, which is the full Bounty Blitz payout. 5,000 Silver Bricks a day is one pack a day.
+- Wandering Merchant vouchers: 60 Bounty Vouchers for 5,000 Silver Bricks, 1 purchase per offer. Use leftover Silver Bricks here (for example from the Crystal Shop) before Pack III.
+- Bounty Bullet Value Pack III: 10,000 Silver Bricks, 6 per event, about 50 vouchers (100 bullets) per 5,000. Only after the cheaper options.
+
+Wandering Merchant (inside Bounty Hunter, changed with this event):
+- Can appear several times per day. Each offer stays about 3 days.
+- Each offer has 3 parts: 60 Bounty Vouchers for 5,000 Silver Bricks (1 purchase), a random free item claimable 2 times, and a random Diamond item buyable 2 times.
+- Previously vouchers were sold for Bricks and the free and Diamond items could be claimed once.
+- Always claim both free items. Buy the Diamond item only when it is something you need. Shoot the golden flying zombies first — they drop more vouchers on average.
 `;
 }

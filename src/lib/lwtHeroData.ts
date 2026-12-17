@@ -6,7 +6,8 @@
 //   to include L1/L10/L20/L30 skill detail + mechanic + verdict per Hedge. All 15 EWs present, correct
 //   season/week assignments. Schuyler + McGregor flagged exclusiveWeapon: true (had S3 EWs that weren't
 //   reflected). Marshall notes expanded to match depth of Lucius/DVA/Kimberly/Murphy. Williams notes
-//   corrected (had Murphy's L30 numbers by mistake). Lucius EW timing corrected to S4 W3. Late-game
+//   corrected (had Murphy's L30 numbers by mistake). Lucius EW week is S4 week 1, Adam week 3,
+//   Williams week 6 (matches the Season 4 schedule). Late-game
 //   rule text refined to drop specific-week callouts (avoids future rot when EW schedules shift).
 //   EW data is Powered by cpt-hedge.com.
 
@@ -31,7 +32,7 @@ export const HEROES: HeroEntry[] = [
     playstyle: ['fighter', 'commander'],
     hqUnlock: 20,
     priority: 'core',
-    notes: 'Top-tier frontline Aircraft tank. Non-negotiable Slot 1 in any Aircraft formation. Knight\'s Spirit gives team-wide energy damage reduction — specifically hardens the squad against Kimberly/Tesla/Stetmann energy-heavy Tank squads. Silver Armor reduces damage for front-row allies. Without Lucius, Aircraft squads collapse in the opening seconds. Also flexes into Missile hybrid (Missile + Lucius) as an all-rounded defensive presence. EW becomes available S4 W3 — Knight\'s Spirit II (L10) gives the squad +20.89% Energy Damage Reduction plus a squad-wide shield equal to 3% of Lucius\'s max HP for 8s. Shield Breaker (L30) turns every shield break into +6% Attack Speed for 5s, stacking to +18%. Works on any formation type. EW is the highest-priority weapon in the game.',
+    notes: 'Top-tier frontline Aircraft tank. Non-negotiable Slot 1 in any Aircraft formation. Knight\'s Spirit gives team-wide energy damage reduction — specifically hardens the squad against Kimberly/Tesla/Stetmann energy-heavy Tank squads. Silver Armor reduces damage for front-row allies. Without Lucius, Aircraft squads collapse in the opening seconds. Also flexes into Missile hybrid (Missile + Lucius) as an all-rounded defensive presence. EW becomes available S4 week 1 (day 4) — Knight\'s Spirit II (L10) gives the squad +20.89% Energy Damage Reduction plus a squad-wide shield equal to 3% of Lucius\'s max HP for 8s. Shield Breaker (L30) turns every shield break into +6% Attack Speed for 5s, stacking to +18%. Works on any formation type. EW is the highest-priority weapon in the game.',
     skillFocus: 'Knight\'s Spirit (team energy resistance) first → Silver Armor (front row protection) second',
     exclusiveWeapon: true,
   },
@@ -198,6 +199,16 @@ export const HEROES: HeroEntry[] = [
     priority: 'medium',
     notes: 'S5 (Wild West) UR Promotion upgrade. Before S5 promotion: situational, underperforms vs burst dealers. After S5 UR upgrade: significantly more viable, enables 5-man Missile squad as a serious composition. Poison-based damage works well in drawn-out fights. Pairs with Fiona EW in S5 Missile squad to finally reliably burst down Aircraft squads. Plan around S5 timing.',
     skillFocus: 'Skill 1 (ATK/poison) first',
+    exclusiveWeapon: false,
+  },
+  {
+    name: 'Braz',
+    rarity: 'UR',
+    type: 'combat',
+    playstyle: ['fighter', 'commander'],
+    priority: 'medium',
+    notes: 'REPORTED BY CPT-HEDGE (unofficial). Season 6 SSR→UR promotion. The name is Braz, a Blaster hero who deals Physical Damage. There is no hero named Blaz in that guide. Promotion opens week 3 of Season 6 and stays open until the season ends. Requirements: SSR Braz at 5 stars (no level requirement) and 1 UR Hero Badge from Season Goals at 500,000 total War Merit. After promotion, stars reset to 3, skills reset to level 1, hero level is kept, the SSR Wall of Honor disappears, Skill Medals return by mail, Wall of Honor shards return as hero-specific SSR shards, and shards spent going from 0 to 5 stars are not returned. Returning from 3 to 5 stars costs 1,600 SSR shards. SSR and SSR Universal shards both work on the UR version. UR skills: Rocket Blast (auto) deals Physical Damage equal to 446.96% of Attack to 1 enemy. Ancestral Wrath (tactics) deals Physical Damage equal to 366.52% of Attack to all enemies and reduces their attack speed by 30% for 8 seconds. Promotion Synergy (passive) boosts Braz\'s Physical Damage by 15%, plus 6% for each promoted hero on the squad, up to 5 times (+30%, so +45% with a full squad of promoted heroes). Super Sensing (expertise) is +20% HP, Attack, and Defense and +10% skill cooldown speed. SSR skills it replaces: Rocket Spread 150.25% Physical Damage (1.55s cooldown), Intense Bombing 5 rockets at 150.50% each (9s cooldown), Zombie Killer +28.30% damage to Monsters, Special Tactics +10% HP/Attack/Defense. Hedge\'s verdict: promote. UR is the upgrade for Faction Clash and PvP. SSR Zombie Killer is the stronger Monster-farming passive, and that is the trade-off.',
+    skillFocus: 'Ancestral Wrath (AoE attack-speed debuff) first after promotion → Promotion Synergy second',
     exclusiveWeapon: false,
   },
   {
@@ -550,7 +561,7 @@ export const EXCLUSIVE_WEAPONS: ExclusiveWeaponEntry[] = [
     hero: 'Williams',
     heroType: 'tank',
     season: 4,
-    week: 1,
+    week: 6,
     priority: 6,
     unlockRequirement: 'Williams at 5 stars + 50 Williams Exclusive Weapon Shards. Battle Pass provides 70 shards = unlock + L2.',
     l1Name: 'Stun Bomb II',
@@ -569,7 +580,7 @@ export const EXCLUSIVE_WEAPONS: ExclusiveWeaponEntry[] = [
     hero: 'Lucius',
     heroType: 'aircraft',
     season: 4,
-    week: 3,
+    week: 1,
     priority: 1,
     unlockRequirement: 'Lucius at 5 stars + 50 Lucius Exclusive Weapon Shards. Battle Pass provides 70 shards = unlock + L2.',
     l1Name: 'Lightning Triple Strike II',
@@ -588,7 +599,7 @@ export const EXCLUSIVE_WEAPONS: ExclusiveWeaponEntry[] = [
     hero: 'Adam',
     heroType: 'missile',
     season: 4,
-    week: 6,
+    week: 3,
     priority: 5,
     unlockRequirement: 'Adam at 5 stars + 50 Adam Exclusive Weapon Shards. Battle Pass provides 70 shards = unlock + L2.',
     l1Name: 'Spike Armor II',

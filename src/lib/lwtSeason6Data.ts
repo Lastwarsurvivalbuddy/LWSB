@@ -138,7 +138,7 @@ NEW SYSTEMS IN S6:
 
 9. TACTICS CARDS — S6 CHANGES (significant)
    - 4+1 (Hybrid Squad) card REMOVED — mixed-squad meta gone; pure single-type squads become standard
-   - 3 new Universal cards (PvP + Global Expedition only): Aftermath Burst (Missile), Dimensional Crit (Tank), Frontal Suppression (Aircraft)
+   - 3 new Universal cards (PvP only — they do not apply in Global Expedition or PvE): Aftermath Burst (Missile), Dimensional Crit (Tank), Frontal Suppression (Aircraft)
    - Card max level raised to 12 (was 7), +3 possible from UR "Tactics Card Level Up" → cap 15
    - Counter Reversal more important than ever. (See Tactics Cards section.)
 
@@ -996,10 +996,10 @@ SEASON 6 — TACTICS CARDS (Powered by cpt-hedge.com)
 
 THE BIG CHANGE: The Hybrid Squad (4+1) card is REMOVED in S6. S4/S5 mixed-squad meta is gone (Tank+Adam, Air+Murphy, Quickstride+Mixed, Garrison+Mixed, PvE Zombie Killer all need rethinking). Pure single-type squads are the new standard.
 
-THREE NEW UNIVERSAL CARDS (PvP + Global Expedition only — NOT PvE):
-1. AFTERMATH BURST (Missile): all Missile Heroes +18.75% damage-over-time at battle start (Lv.1), +6.25%/level. ONLY affects DoT skills, not regular damage. Among Missiles, benefits Swift's burn + Fiona's radiation.
-2. DIMENSIONAL CRIT (Tank): the Tank Hero with HIGHEST ATTACK gains +2.70% Crit Rate (Lv.1), +0.9%/level. Targets one hero (highest-attack tank — often Kim or Stetmann; EW level + gear decides; Kim's Awakened skills may shift this).
-3. FRONTAL SUPPRESSION (Aircraft): 3 Aircraft Heroes on the BACK ROW gain +1.50% Attack Speed (Lv.1), +0.9%/level. Back-row placement matters. DVA tradeoff: front (safe) vs back (gets the buff).
+THREE NEW UNIVERSAL CARDS (PvP battles only — they do NOT apply in Global Expedition or PvE). Updated from the cpt-hedge.com Season 6 Tactics Cards guide as fetched Dec 17, 2026 (the Aug 28, 2026 card revision). REPORTED BY CPT-HEDGE (unofficial).
+1. AFTERMATH BURST (Missile): all Missile Heroes gain +18.75% damage over time (+6.25% per level) AND +0.72% Attack Boost at the start of battle (Lv.1). The DoT portion only affects damage-over-time skills, not regular damage. Among Missiles, that part benefits Swift's burn and Fiona's radiation. The Attack Boost applies to all Missile Heroes regardless of skill.
+2. DIMENSIONAL CRIT (Tank): the Tank Hero with the HIGHEST ATTACK gains +2.70% Crit Rate at the start of battle (Lv.1), +0.9% per level. Targets one hero (often Kimberly or Stetmann; Exclusive Weapon level and gear decide; Kimberly's Awakened skills may shift which hero has the highest Attack). There is no card that buffs every Tank hero.
+3. FRONTAL SUPPRESSION (Aircraft): ALL Aircraft Heroes gain +1.50% Attack Speed (+0.9% per level) AND +1.50% auto-attack damage at the start of battle (Lv.1). Row does not matter. Formation placement does not change who gets this buff.
 
 CARD LEVELS RAISED: max now 12 (was 7), with up to +3 from the UR "Tactics Card Level Up" attribute → cap 15.
 
@@ -1018,7 +1018,7 @@ COUNTER REVERSAL becomes critical in S6 — pure squads are more exposed to type
 
 EARLY-SEASON STARTING SETUPS (Hedge baseline):
 - MISSILE / Aftermath Burst: Aftermath Burst, Counter Reversal, Quickstride-Attribute Boost, Quickstride-Contaminated Land · Core: Quickstride-Morale Boost, Quickstride-Quick March (or Battlestreak-Morale Boost)
-- TANK / Dimensional Crit: Frontal Suppression*, Counter Reversal, Quickstride-Attribute Boost, Quickstride-Contaminated Land · Core: Quickstride-Morale Boost, Quickstride-Quick March (or Garrison-Defensive Regroup) — *Hedge's guide lists "Frontal Suppression" here; appears to be a Hedge-side typo (logic suggests Dimensional Crit). Verify before treating as authoritative.
+- TANK / Dimensional Crit: Dimensional Crit, Counter Reversal, Quickstride-Attribute Boost, Quickstride-Contaminated Land · Core: Quickstride-Morale Boost, Quickstride-Quick March (or Garrison-Defensive Regroup)
 - AIRCRAFT / Frontal Suppression: Frontal Suppression, Counter Reversal, Quickstride-Attribute Boost, Quickstride-Contaminated Land · Core: Quickstride-Morale Boost, Quickstride-Quick March (or Garrison-Defensive Regroup)
 - GARRISON DEFENSE (any type): type-matched Universal, Counter Reversal, Garrison-Duration, Garrison-Attribute Boost · Core: Garrison-Defensive Regroup (active), Garrison-Morale Boost
 
@@ -1176,7 +1176,7 @@ UPGRADING: Skill Medals, max level 40 (see Hedge Skill Medal Calculator).
 
 VERDICT (Hedge): "If DVA is part of your main squad, yes — a worthwhile upgrade... gets significantly better the more Aircraft heroes you field." Ace Boost rewards full air squads.
 
-POSITIONING (with the new Frontal Suppression card): keep DVA FRONT (safer) vs BACK (gets the +Attack Speed card buff). For full-Aircraft Starred Ace maximization, back-row Attack Speed compounds with Ace Boost stacks.
+POSITIONING: the updated Frontal Suppression card buffs every Aircraft hero, front or back, so DVA does not have to sit in the back row to receive it. For full-Aircraft Starred Ace maximization, back-row Attack Speed still compounds with Ace Boost stacks.
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1231,15 +1231,39 @@ VERDICT (Hedge): a strong upgrade for squads built around Tesla + Missile heroes
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_BRAZ_UR_PROMOTION = `
-SEASON 6 — BRAZ UR PROMOTION (Powered by cpt-hedge.com)
+SEASON 6 — BRAZ UR PROMOTION — REPORTED BY CPT-HEDGE (unofficial)
 
-NOT an Awakening — Braz gets a UR-tier Promotion (distinct system). Relevant for S6 because Braz is a strong seasonal pick.
+NOT an Awakening. Braz gets an SSR→UR promotion. It is a different system from Hero Awakening (Kimberly, DVA, Tesla). No Awakening Shards. No Exclusive Weapon level 20 requirement. The hero's name is Braz. The Season 6 promotion guide does not use the name Blaz.
 
-WHAT IT IS: promotes Braz to UR rarity, raising base stats + improving his kit. Separate from the Awakening system (no Awakening Shards; no EW Lv.20 prereq).
+WHEN: week 3 of Season 6, and the window stays open until the season ends.
+WHO: Braz is a Blaster hero who deals Physical Damage.
 
-CONTEXT: covered here because players ask about Braz alongside the S6 Awakening heroes (Kim/DVA/Tesla). Braz's promotion path uses standard UR promotion materials, not seasonal Awakening Shards.
+REQUIREMENTS:
+- SSR Braz at 5 stars. No level requirement.
+- 1 UR Hero Badge, from the Season Goals reward track at 500,000 total War Merit.
 
-For full Braz build/material detail, refer players to the dedicated Hedge Braz guide — this entry exists to disambiguate "Braz Promotion" (UR rarity upgrade) from "Hero Awakening" (Kim/DVA/Tesla seasonal system). They are NOT the same mechanic.
+AFTER PROMOTION:
+- Stars reset to 3. Skills reset to level 1. Hero level is kept.
+- The SSR Wall of Honor disappears.
+- Skill Medals spent on skill upgrades return by mail.
+- Shards spent on the Wall of Honor return as hero-specific SSR shards by mail.
+- Shards spent ascending from 0 to 5 stars are not returned.
+- Getting from 3 stars back to 5 costs 1,600 SSR shards (double the SSR cost).
+- Both original Braz SSR shards and SSR Universal Shards work on the UR version.
+
+UR SKILLS (replace all four SSR skills):
+- Rocket Blast (auto): Physical Damage equal to 446.96% of Attack to 1 enemy.
+- Ancestral Wrath (tactics): Physical Damage equal to 366.52% of Attack to all enemies, and -30% attack speed for 8 seconds. The 2-star bonus adds another 10% attack speed reduction on top of that 30%.
+- Promotion Synergy (passive): +15% Physical Damage, plus 6% for each promoted hero on the squad, up to 5 times (+30% additional). A full squad of 5 promoted heroes is +45% Physical Damage.
+- Super Sensing (expertise): +20% HP, Attack, and Defense, and +10% skill cooldown speed.
+
+SSR SKILLS IT REPLACES:
+- Rocket Spread (auto): Physical Damage equal to 150.25% of Attack. Cooldown 1.55s.
+- Intense Bombing (tactics): 5 rockets at random targets, each 150.50% of Attack. Cooldown 9s.
+- Zombie Killer (passive): +28.30% damage to Monsters.
+- Special Tactics (expertise): +10% HP, Attack, and Defense.
+
+VERDICT (Hedge): promote. UR is the upgrade for Faction Clash and PvP. The SSR Zombie Killer passive is stronger only if Braz is used mainly to farm Monsters.
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1430,7 +1454,7 @@ Q: Hero Awakening — which heroes, what order, and can I unlock Day 1?
 A: Kimberly (Week 1), DVA (Week 3), Tesla (Week 5 — contested vs Week 6). Each needs the hero at 5★, its EW at Lv.20+, and 50 named Awakening Shards. Day-1 unlock is NOT possible anymore (paid shard packs removed). Shards come free from the Hero Awakening Trial (up to 10) + Global Expedition. All three give a Damage Reduction ladder of 2.50% → 5.00% across 0-5 Awakening Stars; exact HP/Atk/Def values aren't published by Hedge.
 
 Q: What changed with Tactics Cards?
-A: The Hybrid (4+1) card is REMOVED — pure single-type squads are the standard. Three new Universal cards (Aftermath Burst / Dimensional Crit / Frontal Suppression, PvP + Global Expedition only). Card max level raised to 12 (+3 from a UR attribute → 15). Counter Reversal matters more than ever.
+A: The Hybrid (4+1) card is REMOVED — pure single-type squads are the standard. Three new Universal cards are PvP only and do not apply in Global Expedition: Aftermath Burst (all Missile heroes +18.75% damage over time at Lv.1, +6.25% per level, plus +0.72% Attack Boost), Dimensional Crit (highest-Attack Tank hero +2.70% Crit Rate at Lv.1, +0.9% per level), Frontal Suppression (all Aircraft heroes +1.50% Attack Speed and +1.50% auto-attack damage at Lv.1, +0.9% Attack Speed per level, any row). Card max level raised to 12 (+3 from a UR attribute → 15). Counter Reversal matters more than ever. REPORTED BY CPT-HEDGE (unofficial).
 
 Q: How do alliance settlement rewards work?
 A: 8 tiers at season end, by Influence Points ranking — with War Merit category performance (Total/Destruction/Kill/Garrison/Fortify + an IP threshold) as alternative paths for Tiers 2-7. Tier 8 is a guaranteed floor: use any Alliance Skill twice. You get the highest tier you qualify for. Rewards split by role (Leader/Tactician/Core/Elite/Valued, up to 100 members).

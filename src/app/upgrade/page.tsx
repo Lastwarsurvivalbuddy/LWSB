@@ -24,7 +24,7 @@ const TIERS = [
       'Full Buddy AI with profile context',
       'Pack Scanner',
       'Daily Briefing + Action Plan',
-      'Desert Storm War Room',
+      'War Room — Desert Storm, Warzone Duel, Canyon Storm',
       'Cancel anytime',
     ],
   },
@@ -47,7 +47,7 @@ const TIERS = [
       'Full Buddy AI with profile context',
       'Pack Scanner',
       'Daily Briefing + Action Plan',
-      'Desert Storm War Room',
+      'War Room — Desert Storm, Warzone Duel, Canyon Storm',
       'Priority access to new features',
       'Cancel anytime',
     ],
@@ -63,7 +63,7 @@ const TIERS = [
     battle_reports_label: '16/mo',
     color: 'purple',
     badge: 'LIMITED — 500 SPOTS',
-    description: 'Lock in lifetime access before launch.',
+    description: 'Pay once for lifetime Founding access.',
     features: [
       '300 questions per month — for life',
       '25 screenshot analyses per month',
@@ -71,7 +71,7 @@ const TIERS = [
       'Full Buddy AI with profile context',
       'Pack Scanner',
       'Daily Briefing + Action Plan',
-      'Desert Storm War Room',
+      'War Room — Desert Storm, Warzone Duel, Canyon Storm',
       'Lifetime access — pay once, never again',
       'Founding Member badge',
       'Battle HQ — private alliance command center (Founding-exclusive)',
@@ -300,13 +300,13 @@ export default function UpgradePage() {
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <h2 className="text-base font-bold text-white">Desert Storm War Room</h2>
+                <h2 className="text-base font-bold text-white">War Room</h2>
                 <span className="text-[10px] font-bold bg-green-900/50 border border-green-800/50 text-green-300 px-2 py-0.5 rounded-full tracking-wider">
                   FREE — ALL TIERS
                 </span>
               </div>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                Build your Desert Storm battle plan in seconds. Assign roles — Roamers, East/West flanks, Hospital guards, Silo team. Generate a shareable strategy card with a compass and post it straight to alliance chat. Every card has your alliance name and LastWarSurvivalBuddy.com on it.
+                Plan Desert Storm, Warzone Duel, and Canyon Storm before the fight. For Desert Storm, assign roles — Roamers, East/West flanks, Hospital guards, Silo team — and generate a shareable strategy card. Warzone Duel and Canyon Storm each include their mechanics, structure priorities, and tactical callouts. Post the plan straight to alliance chat. Every card has your alliance name and LastWarSurvivalBuddy.com on it.
               </p>
             </div>
           </div>

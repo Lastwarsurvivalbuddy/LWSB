@@ -4,6 +4,9 @@
 
 import { buildSeasonPromptSections } from '../src/lib/seasonPrompt';
 import { SEASON_LABELS, type Season } from '../src/lib/profileTypes';
+import { EXCLUSIVE_WEAPONS } from '../src/lib/lwtHeroData';
+import { HERO_TIERS } from '../src/lib/lwtHeroTierData';
+import { getEventDataSummary } from '../src/lib/lwtEventData';
 
 const season7: Season = 7;
 if (SEASON_LABELS[season7] !== 'Season 7 — Return to the Golden Realm') {
@@ -23,6 +26,13 @@ const requiredInGuide = [
   '1.8M or more',
   'Double Greenification',
   'Starlit Temple',
+  'Counter Boost',
+  '3,165,000',
+  'Golden Scout I',
+  'Power of Adaptation',
+  'Building Inspiration I',
+  'Protector Rally',
+  'Mithril Plant',
 ];
 for (const needle of requiredInGuide) {
   if (!guide.includes(needle)) {
@@ -45,6 +55,46 @@ if (!forSeason6.season7Upcoming.includes('November 23, 2026')) {
 }
 if (!forSeason6.season7Upcoming.includes('Meow-lody')) {
   throw new Error('Season 7 block for other seasons is missing the base skin');
+}
+for (const needle of ['Counter Boost', 'Golden Scout I', '3,165,000', 'Power of Adaptation', 'Building Inspiration I']) {
+  if (!forSeason6.season7Upcoming.includes(needle)) {
+    throw new Error(`Season 7 block for other seasons is missing: ${needle}`);
+  }
+}
+if (!forSeason6.seasonGuide.includes('+0.72% Attack Boost')) {
+  throw new Error('Season 6 tactics cards are missing the Aftermath Burst attack boost');
+}
+if (!forSeason6.seasonGuide.includes('ALL Aircraft Heroes')) {
+  throw new Error('Season 6 Frontal Suppression was not updated to all Aircraft heroes');
+}
+if (forSeason6.seasonGuide.includes('PvP + Global Expedition')) {
+  throw new Error('Season 6 still says the new Universal cards apply in Global Expedition');
+}
+if (!forSeason6.seasonGuide.includes('PvP battles only')) {
+  throw new Error('Season 6 tactics cards do not say they are PvP only');
+}
+
+const s4Weeks = Object.fromEntries(
+  EXCLUSIVE_WEAPONS.filter((w) => w.season === 4).map((w) => [w.hero, w.week])
+);
+if (s4Weeks.Lucius !== 1 || s4Weeks.Adam !== 3 || s4Weeks.Williams !== 6) {
+  throw new Error(`S4 exclusive weapon weeks are wrong: ${JSON.stringify(s4Weeks)}`);
+}
+
+const tierNames = HERO_TIERS.flatMap((tier) => tier.heroes.map((hero) => hero.name));
+if (tierNames.includes('Blaz')) {
+  throw new Error('Hero tier list still names Blaz');
+}
+if (!tierNames.includes('Braz')) {
+  throw new Error('Hero tier list is missing Braz');
+}
+
+const events = getEventDataSummary();
+if (!events.includes('80 Bounty Bullets') || !events.includes('5,000 Silver Bricks')) {
+  throw new Error('Bounty Blitz daily rewards are missing from event data');
+}
+if (!events.includes('REPORTED BY CPT-HEDGE (unofficial)')) {
+  throw new Error('Bounty Blitz is not labeled as reported by cpt-hedge');
 }
 
 const combinedForQuestion = `${forSeason6.seasonGuide}\n${forSeason6.season7Upcoming}`;

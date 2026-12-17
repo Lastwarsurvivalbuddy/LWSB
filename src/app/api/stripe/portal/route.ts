@@ -27,13 +27,25 @@ export async function POST(req: NextRequest) {
     // Look up the user's Stripe customer ID
     const { data: subscription } = await supabaseAdmin
       .from('subscriptions')
-      .select('stripe_customer_id, tier')
+      .select('stripe_customer_id, tier, comped_at, revoked_at')
       .eq('user_id', user.id)
-      .single()
+      .maybeSingle()
 
     if (!subscription?.stripe_customer_id) {
+      const comped = Boolean(subscription?.comped_at) && !subscription?.revoked_at
+      const founding = subscription?.tier === 'founding'
+      const access = comped
+        ? 'Comped Access'
+        : founding
+          ? 'Founding · Lifetime Access'
+          : null
       return NextResponse.json(
-        { error: 'No Stripe customer found. Make a purchase first to manage your subscription.' },
+        {
+          error: access
+            ? `This account has ${access} and no billing profile to manage.`
+            : 'No billing profile to manage.',
+          access,
+        },
         { status: 404 }
       )
     }

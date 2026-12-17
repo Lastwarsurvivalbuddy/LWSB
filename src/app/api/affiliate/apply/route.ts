@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       .from('affiliates')
       .select('id, status')
       .eq('contact_email', contact_email)
-      .single();
+      .maybeSingle();
 
     if (existing) {
       return NextResponse.json(
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
         .from('affiliates')
         .select('id')
         .eq('referral_code', referral_code)
-        .single();
+        .maybeSingle();
       if (!collision) break;
       referral_code = generateReferralCode(ign);
       attempts++;

@@ -5,7 +5,10 @@
 // For every other season, Buddy appends getSeason7UpcomingBlock() so a Season 7
 // question still has this module. That block is not their current season.
 //
-// Last read from cpt-hedge.com: Dec 3, 2026.
+// Last read from cpt-hedge.com: Dec 17, 2026.
+// Dec 6–10, 2026 guides added from the Dec 17, 2026 public snapshot:
+//   tactics cards, desert protectors, alliance center, profession skills,
+//   faction war ranks. Label those facts REPORTED BY CPT-HEDGE (unofficial).
 //
 // Two kinds of source, kept apart:
 //   1. Official FirstFun posts (the sections that are not titled REPORTED BY CPT-HEDGE).
@@ -45,6 +48,12 @@
 //      • https://cpt-hedge.com/maps/season-7/interactive
 //      • https://cpt-hedge.com/calculators/profession-skills/engineer/season-7
 //      • https://cpt-hedge.com/calculators/profession-skills/warleader/season-7
+//      Read Dec 17, 2026 (published Dec 6–10, 2026):
+//      • https://cpt-hedge.com/guides/season-7-tactics-cards (Dec 10)
+//      • https://cpt-hedge.com/guides/season-7-desert-protectors (Dec 10)
+//      • https://cpt-hedge.com/guides/season-7-alliance-center (Dec 8)
+//      • https://cpt-hedge.com/guides/season-7-profession-skills (Dec 6)
+//      • https://cpt-hedge.com/guides/season-7-faction-war-ranks (Dec 6)
 //   Earlier reads, still the source of the pre-season boost text: the same preseason,
 //   first-look, map, and desert-storm pages as of Nov 9, 2026.
 //   Do not move a fact reported by cpt-hedge.com into a confirmed section.
@@ -69,7 +78,7 @@
 export const SEASON7_EARLY_NOTE = `
 SEASON 7 — EARLY INFO
 
-Last read Dec 3, 2026. The publisher's October posts say some schedule content was still in development and may change. cpt-hedge.com says its Season 7 ultimate guide is based on the first batch of servers and that the in-game version is always leading.
+Last read Dec 17, 2026. The publisher's October posts say some schedule content was still in development and may change. cpt-hedge.com says its Season 7 ultimate guide is based on the first batch of servers and that the in-game version is always leading.
 
 HOW TO ANSWER A SEASON 7 QUESTION:
 - Use only the facts in this module.
@@ -96,7 +105,7 @@ Still unknown. If asked, say you do not know. Do not fill the gap from another s
 - Whether the four Consoles run the Season 6 Console Contest. cpt-hedge.com says that is likely and not yet confirmed.
 - Desert Storm rescue numbers (units restored, Battle Points, how often a Recon Plane can be sent) and what Battlefield Achievements pay. The desert-storm page still says those changes are not live yet.
 - The Summon Protector base-skill effect.
-- Desert Protector conversion rates, and the Protector skills unlocked by how many you own.
+- The Desert Protector conversion percent. Conversion is automatic with no ally help, and the skill unlocks are in the Desert Protectors section. The guide does not print what percent of fallen units convert.
 - Season 7 Global Expedition area buffs and the Season 7 shard payout table. cpt-hedge.com says those are not confirmed and points at the Season 6 guide for how the mode worked last season. Do not copy Season 6 numbers onto Season 7.
 - Season 7 Awakening Swap rules beyond the open day. cpt-hedge.com says it opens on day 29 and points at the Season 6 swap guide for how it worked last season.
 - A calendar date for a season day on any server outside the first batch.
@@ -426,13 +435,15 @@ Gold Dust
 - Capturing Cities turns sand into greenery (Build an Oasis). See that section.
 
 Alliance Center
-- Gives bonuses to commanders and their allies, and protects bases from Large Sandworms. Lone commanders are more vulnerable. Advice from the season notes: keep the base inside Alliance Center range.
+- REPORTED BY CPT-HEDGE (unofficial), Dec 8, 2026 guide. Built on day 2. Requires 20 members and 1.5B alliance power (Season 3 was 600M). R4 or R5 places it. Members garrison the build spot.
+- Levels 1–20 follow Gold Dust held. There is no upgrade button. It starts at level 1. Level drops if Gold Dust is lost. Level 20 needs 3,165,000 Gold Dust. Production is 120 Gold Dust per level (2,400 at level 20). Durability 200,000. Garrison limit 100, including side buildings and Relocation Spots. Territory buffs: +250 durability damage and +10% march speed. Bases inside the territory cannot be blasted away by Large Sandworms. Lone commanders are more vulnerable. Keep the base inside Alliance Center range.
+- Side buildings, one level each: level 5 Mithril Plant (27,000 Mithril per hour), level 10 War Merit Warehouse (90 War Merit per hour), level 15 Sacred Water Hut (8,640 Sacred Water per hour), level 20 Obelisk (6 Protector Horns per hour). The full Gold Dust table is in the Alliance Center section.
 
 Desert Protectors
-- After units are killed, a portion is automatically converted into Desert Protectors. The Protector Horn item gives Desert Protectors instantly. The ultimate guide says this happens under the Pharaoh's Obelisk.
-- The number owned decides which Protector skills unlock. The skill names and the conversion rate are not reported.
-- Once they march, they do not return to the base. They vanish at season end.
-- The Protector's Field building raises the maximum number you can hold.
+- REPORTED BY CPT-HEDGE (unofficial), Dec 10, 2026 guide. When troops die, a portion converts into Desert Protectors automatically. No ally help. The Pyramid decoration does not add conversion. The conversion percent is not published. Converted Protectors wait in the bubble above the Protector's Field. Tap the bubble to move them into the Field, up to its capacity. Protector Horns still grant Protectors instantly.
+- Skills follow Protectors stationed in the base, and each tier keeps the skills below it. 500: Power of Adaptation, squads carrying Protectors get +250 Curse Resistance for the Protectors. 750: Giant Protector, +25% Protector Attack. 1,000: Blue Flame Spell, winning an attack on a base with Protectors sets it on fire with blue flames that cannot be put out. 1,250: Protector Rally, 1-minute rallies for squads carrying Protectors, with 3x march speed. Sending a large batch out can drop the base below a tier.
+- Protector's Field has 30 levels. Capacity is 850 at level 1 and 2,600 at level 30. From level 11 it also gives +1% Protector HP, Attack, and Defense per level, up to +20% at level 30. The Altar is removed. Those boosts replace it, and they cap at +20% instead of the Season 3 Altar's +25%. Level 5 (1,250) is enough for every skill. The full level table is in the Desert Protectors section.
+- Once they march, they are used up in the fight. They vanish at season end.
 
 Sandworms
 - They react to the noise of frequent battles. The worm guide calls that shock waves: alliance fights fill a shock-wave bar, and the commander who triggers the last shock wave attracts a sandworm. After it is defeated, that commander gets a bonus discovery reward by mail. Leaving the alliance stops shock-wave buildup.
@@ -463,7 +474,7 @@ Curse Research Lab (Sacred Water). The building page says it unlocks at headquar
 
 Blessing Fountain. The season guides say it improves Sacred Water production and is upgraded with Mithril. The building page header says it produces Mithril. Say those two cpt-hedge.com pages disagree. The building page also says there are four Blessing Fountains, each unlocked once the previous one reaches level 10, plus one more from the Weekly Pass, levels 1-30. Its level-1 row lists an hourly output of 720 and a max production time of 1 day. It does not say whether that output is Sacred Water or Mithril.
 
-Protector's Field. The pre-season rules text says it costs Sacred Water and Mithril. The building page says Food, Mithril, and Stone, unlocks at headquarters level 10, levels 1-30. Say the two pages disagree on the cost. The building page's Protector Limit column is 850 at level 1 and 2,600 at level 30. Its Protector HP, Attack, and Defense boost columns are 0 through level 10, then 1 at level 11 and 20 at level 30. The page does not say whether those boosts are percent. Do not call them percent.
+Protector's Field. The pre-season rules text says it costs Sacred Water and Mithril. The building page says Food, Mithril, and Stone, unlocks at headquarters level 10, levels 1-30. Say the two pages disagree on the cost. The Dec 10, 2026 Desert Protectors guide states the capacity and the boosts as percents: 850 at level 1 through 2,600 at level 30, and from level 11 +1% Protector HP, Attack, and Defense per level up to +20% at level 30. The full table is in the Desert Protectors section. The Altar is removed.
 
 Combat Lab. See Combat Plans. Headquarters level 25. Upgraded with Power Cells. Levels 1-20. The building page's level-20 row: Power Cell cost 150 for that level, Compute Power storage 480, daily recovery 210, daily usage cap 250, 5-star plans.
 
@@ -680,11 +691,66 @@ The page shows pictures of the rank-1 chest and the rank-4-to-10 chest and does 
 
 Faction rewards: the faction ranked 1 in Faction Gold Dust gets the No.1 member reward, the other faction gets No.2. Same item types, larger amounts for the winner. The item list is not printed. Curse Research Lab level 20 is required.
 
-Faction War Rank starts at Golden Recruit. The first promotion takes 12,000 War Merit earned. The ladder named on the page: Golden Recruit, Golden Vanguard, Golden Warrior, Golden Elite, Golden Guard, Golden Commander, Golden General, Golden Supreme. Three ranks unlock extra shop items:
-- Golden Vanguard II, rank 5, 112,000 War Merit, from day 7.
-- Golden Warrior I, rank 10, 392,000 War Merit, from day 15.
-- Golden Elite III, rank 15, 704,420 War Merit, from days 29, 36, and 43.
-Golden Recruit buffs: +1% Hero Attack, Defense, and HP, +5% Critically Wounded Unit Ratio, and +10% Emergency Center Capacity. The next rank raises the hero buffs to +2%. Each rank has a daily stipend on the Faction War Rank page. After the season, settlement rewards are mailed from the War Rank at the final settlement. The page does not list every rank's War Merit cost or every rank's buff. If asked for a rank that is not in this list, say you do not know.
+Faction War Rank — REPORTED BY CPT-HEDGE (unofficial), Dec 6, 2026 guide. 19 Golden ranks, from day 1. Ranks use War Merit earned, not the balance left, so shop spending does not lower rank. Hero Stat Boost raises Attack, Defense, and HP together. The first 15 ranks are War Merit thresholds. Golden Guard through Golden Supreme also require Golden Elite III (704,420) and a Total War Merit ranking place. Three ranks unlock extra War Merit Shop items: Golden Vanguard II, Golden Warrior I, and Golden Elite III. The shop guide's day gates for those unlocks (day 7, day 15, and days 29/36/43) are in the shop lines below.
+
+Rank | Hero stats | Critically wounded ratio | Emergency Center capacity | Curse Resistance | Requirement | Shop unlock
+Golden Recruit | 1% | 5% | 10% | — | start | 
+Golden Scout I | 2% | 5% | 10% | — | 12,000 War Merit | 
+Golden Scout II | 3% | 5% | 10% | — | 30,000 | 
+Golden Vanguard I | 4% | 5% | 10% | 250 | 60,000 | 
+Golden Vanguard II | 5% | 5% | 10% | 250 | 112,000 | yes
+Golden Vanguard III | 6% | 5% | 10% | 250 | 166,000 | 
+Golden Guardian I | 7% | 5% | 20% | 500 | 221,000 | 
+Golden Guardian II | 8% | 5% | 20% | 500 | 277,000 | 
+Golden Guardian III | 9% | 5% | 20% | 500 | 334,000 | 
+Golden Warrior I | 10% | 5% | 20% | 500 | 392,000 | yes
+Golden Warrior II | 11% | 5% | 20% | 500 | 452,000 | 
+Golden Warrior III | 12% | 5% | 20% | 500 | 513,000 | 
+Golden Elite I | 13% | 10% | 30% | 500 | 575,000 | 
+Golden Elite II | 14% | 10% | 30% | 500 | 638,000 | 
+Golden Elite III | 15% | 10% | 30% | 500 | 704,420 | yes
+Golden Guard | 15% | 10% | 50% | 500 | top 100 Total War Merit | 
+Golden Commander | 15% | 10% | 50% | 500 | top 60 | 
+Golden General | 15% | 10% | 50% | 500 | top 30 | 
+Golden Supreme | 15% | 10% | 50% | 500 | top 10 | 
+
+Daily stipend, once per day. Columns are Drone Parts, Alliance Points (500), Resource Chest (SR), Diamonds (50), 5-minute speed-ups.
+Golden Recruit 2 / 4 / 2 / 1 / 10
+Golden Scout I 2 / 4 / 2 / 1 / 12
+Golden Scout II 3 / 4 / 3 / 1 / 14
+Golden Vanguard I 3 / 5 / 3 / 1 / 16
+Golden Vanguard II 4 / 5 / 4 / 1 / 18
+Golden Vanguard III 4 / 5 / 4 / 1 / 20
+Golden Guardian I 5 / 6 / 5 / 2 / 22
+Golden Guardian II 5 / 6 / 5 / 2 / 24
+Golden Guardian III 6 / 6 / 6 / 2 / 26
+Golden Warrior I 6 / 7 / 6 / 2 / 28
+Golden Warrior II 7 / 7 / 7 / 2 / 30
+Golden Warrior III 7 / 7 / 7 / 2 / 32
+Golden Elite I 8 / 8 / 8 / 3 / 34
+Golden Elite II 8 / 8 / 8 / 3 / 36
+Golden Elite III 9 / 8 / 9 / 3 / 38
+Golden Guard 9 / 9 / 9 / 3 / 40
+Golden Commander 10 / 9 / 10 / 4 / 42
+Golden General 10 / 9 / 10 / 4 / 44
+Golden Supreme 12 / 10 / 12 / 5 / 50
+
+Season settlement is mailed from the War Rank at the final settlement. You get that rank's package only, not a stack of lower ranks. Columns are 1-hour speed-ups, 1-hour research speed-ups, Coin Chests (SR), Gear Blueprints (MR).
+Golden Recruit 8 / 8 / 10 / none
+Golden Scout I 8 / 8 / 12 / none
+Golden Scout II 8 / 8 / 14 / none
+Golden Vanguard I 8 / 8 / 16 / none
+Golden Vanguard II 8 / 8 / 18 / none
+Golden Vanguard III 8 / 8 / 20 / none
+Golden Guardian I 12 / 12 / 22 / none
+Golden Guardian II 12 / 12 / 24 / none
+Golden Guardian III 12 / 12 / 26 / none
+Golden Warrior I 12 / 12 / 28 / none
+Golden Warrior II 12 / 12 / 30 / none
+Golden Warrior III 12 / 12 / 32 / none
+Golden Elite I through Golden Supreme: 15 / 15, then Coin Chests 34, 36, 38, 40, 40, 40, 40 for Elite I, Elite II, Elite III, Guard, Commander, General, Supreme, and 10 Gear Blueprints (MR) from Golden Elite I upward.
+Cosmetics in that same settlement: Golden Guard and Golden Commander get a title. Golden General gets a title and an avatar frame. Golden Supreme gets a title, an avatar frame, and a nameplate.
+575,000 War Merit (Golden Elite I) is the gear-blueprint milestone.
 
 Total War Merit rankings: individual and alliance. Individual rewards settle weekly for ranks 1 through 9,999. Diamonds run from 200 at rank 1 to 20 for ranks 1,001 to 9,999, plus healing speed-ups and other items. The full weekly table is not printed.
 
@@ -710,15 +776,123 @@ Other named items, not a full dump of every speed-up row:
 Using Season Resource Supply also pays 300 War Merit per use. City Clash first capture of a level-3 Town pays 2,000. Those are earn lines, not shop prices.
 `;
 
+export const SEASON7_COMMUNITY_TACTICS = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): TACTICS CARDS
+
+Dec 10, 2026 guide. Unofficial. Never call it confirmed. Regular cards, Core Cards, the random attribute pool, and card levels are unchanged from Season 6. The Hybrid Squad (4+1) card is still gone. Counter Reversal is still available. The three Season 6 Universal cards are replaced.
+
+All three effects apply at the start of battle and last the whole fight.
+- Counter Boost, Universal, Missile. Replaces Aftermath Burst. 2 front-row Missile Heroes gain +2.8% counterattack damage at level 1, +1% per level (3.8% at level 2). Put the Missile heroes you want buffed in the two front-row slots.
+- Physical Defense, Universal, Aircraft. Replaces Frontal Suppression. 2 front-row Aircraft Heroes take 1.5% less Physical Damage at level 1, +0.5% per level (2% at level 2). Unlike Season 6 Frontal Suppression, row matters.
+- Tactics Defense, Universal, Tank. Replaces Dimensional Crit. All Tank Heroes take 1.5% less Tactics Damage at level 1, +0.5% per level. This is the only one of the three that buffs every hero of its type, any row. A Lv.1+1 card (UR Tactics Card Level Up) shows the level 2 value of 2%. A plain level 1 card starts at 1.5%.
+
+Random attributes, same pool as the Season 6 Universal cards: Tactics Card Level Up (UR, +1 level), PvP Defending Hero Defense / Attack / HP (SSR, 2.50%–3.00%), Reduces Damage Taken when countered (SSR, 0.50%), regular attributes (R, various, including Boost Load Capacity). An attribute can roll twice. Look for 3 attributes, preferably SSR or better.
+
+SSR battle cards enhance to level 12 with tactical fragments. Resource cards stay at level 1. Up to 3 extra levels from UR Tactics Card Level Up, cap 15. Dismantle yields 500 fragments for SSR, 200 for SR, 100 for R. First-kill zombie rewards also give fragments. Fragment costs, and the running total: 1→2 is 500 (500), 2→3 is 1,000 (1,500), 3→4 is 1,500 (3,000), 4→5 is 2,000 (5,000), 5→6 is 2,500 (7,500), 6→7 is 3,000 (10,500), 7→8 is 4,000 (14,500), 8→9 is 5,000 (19,500), 9→10 is 10,000 (29,500), 10→11 is 15,000 (44,500), 11→12 is 20,000 (64,500).
+
+Global Expedition uses the highest recorded total upgrade level of Non-Core Cards for its Tactics Card bonus. Core Cards still use profession experience, max level 10, 30,000,000 profession EXP per UR Core Card.
+
+Starting setups swap only the type card: Missile uses Counter Boost, Aircraft uses Physical Defense, Tank uses Tactics Defense. Each also runs Counter Reversal, Quickstride Attribute Boost, and Quickstride Contaminated Land. Core cards: Quickstride Morale Boost, plus Quickstride Quick March or Battlestreak Morale Boost for Missile, and Quickstride Quick March or Garrison Defensive Regroup for Aircraft and Tank. Garrison defense (any type): the matching type card, Counter Reversal, Garrison Duration, Garrison Attribute Boost, and core Garrison Defensive Regroup plus Garrison Morale Boost.
+
+Tactics Card Packs (R, SR, SSR, UR) are in the Season 7 War Merit Shop. UR packs unlock at Faction War Ranks. Spending War Merit does not lower Faction War Rank.
+`;
+
+export const SEASON7_COMMUNITY_PROTECTORS = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): DESERT PROTECTORS
+
+Dec 10, 2026 guide. Unofficial. Never call it confirmed. The conversion percent is not published. Do not invent it.
+
+What changed from Season 3: conversion no longer needs allies. The Pyramid decoration does not add conversion. Power of Adaptation at 500 is +250 Curse Resistance only (Season 3 also had +25% Protector Attack on that tier). 750 is Giant Protector (+25% Protector Attack) instead of Death Shockwave. 1,000 is still Blue Flame Spell. 1,250 is still Protector Rally. Protector's Field is 30 levels, capacity 850–2,600, with stat boosts. The Altar is removed (Season 3 Altar was up to +25% Protector HP, Attack, and Defense).
+
+Skills, by Protectors stationed in the base. Higher tiers keep the lower skills.
+- 500 Power of Adaptation: squads carrying Protectors get +250 Curse Resistance for the Protectors.
+- 750 Giant Protector: +25% Protector Attack.
+- 1,000 Blue Flame Spell: winning an attack on a base with Protectors sets it on fire with blue flames that cannot be put out. Same as Season 3.
+- 1,250 Protector Rally: 1-minute rallies for squads carrying Protectors, with 3x march speed. Same as Season 3.
+Fragile Spell and Shrinking Spell return as profession skills, not as Protector-count skills.
+
+Protector's Field capacity and Protector HP/Attack/Defense. Levels 1–10 have no stat boost. From level 11 the boost is +1% per level.
+Lv1 850. Lv2 950. Lv3 1,050. Lv4 1,150. Lv5 1,250. Lv6 1,350. Lv7 1,450. Lv8 1,500. Lv9 1,550. Lv10 1,600.
+Lv11 1,650 +1%. Lv12 1,700 +2%. Lv13 1,750 +3%. Lv14 1,800 +4%. Lv15 1,850 +5%. Lv16 1,900 +6%. Lv17 1,950 +7%. Lv18 2,000 +8%. Lv19 2,050 +9%. Lv20 2,100 +10%.
+Lv21 2,150 +11%. Lv22 2,200 +12%. Lv23 2,250 +13%. Lv24 2,300 +14%. Lv25 2,350 +15%. Lv26 2,400 +16%. Lv27 2,450 +17%. Lv28 2,500 +18%. Lv29 2,550 +19%. Lv30 2,600 +20%.
+Level 5 is enough for Protector Rally. Level 10 leaves room to send a batch out and stay above 1,250.
+
+Protector Horns: Protector Supplies Combat Plan gives 50 at 1 star up to 100 at 5 stars. War Merit Shop sells 20 Horns for 100 War Merit, up to 3 times per day. The Obelisk (Alliance Center level 20) produces 6 Protector Horns per hour. Protector's Oath gives up to 100 Protectors instantly every 71.5 hours.
+
+Save them for Digging Strongholds and Desert Bosses (Curse Resistance), Giant Sandworms, and City Clash, Temple Conquest, Gold Dust Conquest, and the Faction Duel.
+`;
+
+export const SEASON7_COMMUNITY_ALLIANCE_CENTER = `
+SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): ALLIANCE CENTER
+
+Dec 8, 2026 guide. Unofficial. Never call it confirmed.
+
+Built from day 2. Requirements: 20 members and 1.5B alliance power (Season 3 was 20 members and 600M). R4 or R5 places it. Members garrison the build spot.
+
+Stats: levels 1–20 from the Gold Dust stockpile, no upgrade button. Production 120 Gold Dust per level (2,400 at level 20). Durability 200,000. Garrison limit 100 players, and the same limit on each side building and a Relocation Spot. Territory buffs for members inside the territory: +250 durability damage and +10% march speed. Bases in the territory cannot be blasted away by Large Sandworms. Small Sandworms can still entangle a base. All Gold Dust the alliance earns is held by the Alliance Center. Destroyed alliance buildings cost part of that Gold Dust, and the level can fall.
+
+Gold Dust held to reach each level, the step from the previous level, production, and the unlock:
+Lv1: 0 (the level when built), production 120.
+Lv2: 15,000 (+15,000), 240.
+Lv3: 45,000 (+30,000), 360.
+Lv4: 90,000 (+45,000), 480.
+Lv5: 150,000 (+60,000), 600, unlocks the Mithril Plant.
+Lv6: 225,000 (+75,000), 720.
+Lv7: 315,000 (+90,000), 840.
+Lv8: 425,000 (+110,000), 960.
+Lv9: 555,000 (+130,000), 1,080.
+Lv10: 705,000 (+150,000), 1,200, unlocks the War Merit Warehouse.
+Lv11: 905,000 (+200,000), 1,320.
+Lv12: 1,115,000 (+210,000), 1,440.
+Lv13: 1,335,000 (+220,000), 1,560.
+Lv14: 1,565,000 (+230,000), 1,680.
+Lv15: 1,805,000 (+240,000), 1,800, unlocks the Sacred Water Hut.
+Lv16: 2,055,000 (+250,000), 1,920.
+Lv17: 2,315,000 (+260,000), 2,040.
+Lv18: 2,585,000 (+270,000), 2,160.
+Lv19: 2,865,000 (+280,000), 2,280.
+Lv20: 3,165,000 (+300,000), 2,400, unlocks the Obelisk.
+The first 10 levels need 705,000 Gold Dust. The last 10 need another 2,460,000. Losing Gold Dust can drop a level and lock the side building until the stockpile climbs back. A Relocation Spot costs 1,000 Gold Dust and can drop you under a threshold the same way.
+
+Side buildings, one level each. They pay in smaller steps every 10 minutes. The hourly totals:
+- Mithril Plant, Alliance Center level 5: 27,000 Mithril per hour (Season 3 was 34,560).
+- War Merit Warehouse, level 10: 90 War Merit per hour. New in Season 7. It replaces Season 3's Exploratory Well (600 Oil per hour), which is gone.
+- Sacred Water Hut, level 15: 8,640 Sacred Water per hour (same as Season 3).
+- Obelisk, level 20: 6 Protector Horns per hour (same as Season 3).
+
+Relocation: R4 or R5 places a Relocation Spot for 1,000 Gold Dust. Members garrison it (up to 100). When it finishes, moving the Alliance Center onto it is free. Cooldown 4 hours. Up to 6 moves a day. Relocation Spot durability starts at 10,000 and goes up to 30,000. If the spot is destroyed while it is being built, the Alliance Center stays put. You also cannot move if the Alliance Center is damaged, during Gold Dust Conquest preparation or war, or during the Return of the Dead attack stage (moving then counts as a failed defense).
+`;
+
 export const SEASON7_COMMUNITY_PROFESSIONS = `
 SEASON 7 — REPORTED BY CPT-HEDGE (unofficial): PROFESSION SKILLS
 
-Reported by cpt-hedge.com guides. Unofficial. Never call it confirmed.
-The Season 7 Engineer and War Leader calculators show many skill names and do not print the effect text on the page. This module includes only skills whose effects a guide states. If asked for any other Season 7 profession skill, say you do not know its effect.
+Dec 6, 2026 guide. Unofficial. Never call it confirmed. 21 seasonal skills. Profession level cap is 100. Seasonal skills reset at season end and the points spent on them are refunded. Maxing every seasonal skill costs 41 points as an Engineer and 42 as a Warleader. Season Goals no longer give extra skill points. Start as Engineer unless a Warleader partner is already arranged. From week 3, frontline fighters can switch with a Profession Skill Reset Book or a Profession Change Certificate. Season Goals give 2 Reset Books and 1 Change Certificate.
 
-- Double Greenification, profession level 35. Greenify area goes from 3 by 3 to 5 by 5.
-- Nature's Touch, profession level 60. Turns an 11 by 11 area green in one use and may uncover artifacts. Only on greenifiable land. Does not stack. Cooldown 47.5 hours.
-- Shadow Base. Gives an Advanced Teleporter. Teleporting home from another warzone leaves a Shadow Base you can return to. That Shadow Base can be attacked during the Trade War. The profession level is not stated.
+Three skills are date-locked even if the profession level is already high enough: Trap Landmine from day 15, Double Greenification from day 17, Nature's Touch from day 29. Field Combat Guard is Engineer only. Emergency Capacity Boost and Shadow Base are Warleader only.
+
+- Combat Experience, level 1, max 3. Profession EXP from killing World Map monsters: +20% / +40% / +60%.
+- Building Inspiration I, level 5, max 3. Profession EXP from upgrading Season Buildings: +5% / +10% / +15%.
+- Double Exchange, level 10, max 3. Exchange two season resources at a 1:2 ratio, cooldown 47.5 hours. Level 1 is 5,000 into 10,000. Level 2 is 15,000 into 30,000. Level 3 is 25,000 into 50,000.
+- Contaminated Land Teleport, level 15, max 1. One free Contaminated Land Teleport every 47.5 hours, up to 1 stored.
+- Professional Insights, level 25, max 5. Instantly gain a percent of the current level's Profession EXP, cooldown 23.5 hours. 2% (max 20,000), 4% (max 40,000), 6% (max 60,000), 8% (max 80,000), 10% (max 100,000).
+- Sand's Protection, level 30, max 5. While inside Alliance Center range, defending heroes in your base gain +1% Defense per point, up to +5%.
+- Double Greenification, level 35, max 1, from day 17. Greenification covers 5 by 5 instead of 3 by 3.
+- Fragile Spell, level 40, max 1. When Desert Protectors defeat an enemy base, reduce that base's max durability by 1,000, up to 5,000.
+- Shrinking Spell, level 45, max 1. Requires Fragile Spell. When Desert Protectors defeat an enemy base, its visual size drops 15%, stacking up to 5 times. No combat effect.
+- Protector's Oath, level 50, max 3. Instantly obtain highest-level Desert Protectors, cooldown 71.5 hours. 30, then 60, then 100.
+- Sandstorm, level 55, max 1. A 10-minute sandstorm in a 9 by 9 area, -20% troop march speed, and the area becomes desert. Cooldown 47.5 hours.
+- Nature's Touch, level 60, max 1, from day 29. Turn an 11 by 11 area into green land. May uncover artifacts. Only on greenifiable land. Does not stack. Cooldown 47.5 hours.
+- Trap Landmine, level 65, max 1, from day 15. Deploy on vacant land to force underground creatures above ground. Lasts 10 minutes. Cooldown 11.5 hours. Up to 3 stored. Extra refills are in the War Merit Shop.
+- Indomitable Will, level 70, max 3. When Desert Protectors die during a march, 3% / 6% / 10% regroup at the base.
+- Explosive Enhancement, level 75, max 3. Guardian Attack +1% / +2% / +3%.
+- Sandworm Trap, level 80, max 1. Deploy in your home warzone. A triggered target is entangled. Commanders from the same warzone and faction are immune. Lasts 24 hours. Cooldown 71.5 hours.
+- Trade Discount, level 85, max 1. 10% discount at Trade Posts.
+- Summon Mummies, level 90, max 1. Target an unshielded enemy commander. A mummy boss appears near your base and marches on them for 30 minutes. Cooldown 71.5 hours.
+- Field Combat Guard, Engineer only, level 95, max 3. Damage taken from World Map monsters -3% / -6% / -10%.
+- Emergency Capacity Boost, Warleader only, level 95, max 3. Emergency Center base capacity for Critically Wounded Units +200 / +400 / +600.
+- Shadow Base, Warleader only, level 100, max 1. Activate for 1 Advanced Teleporter. Teleporting home from another warzone leaves a Shadow Base you can return to. The Shadow Base has a duration and durability and can be attacked during Trade War, Gold Dust Conquest, and Capitol War. Cooldown 71.5 hours.
+
+cpt-hedge.com's point order, still unofficial: always take Building Inspiration I (max 3) and Double Greenification (1, from day 17). High priority: Professional Insights, Protector's Oath, Trap Landmine (from day 15), Trade Discount, Sandworm Trap, Summon Mummies, and Shadow Base for a Warleader. Skip Combat Experience and Shrinking Spell unless nothing else is left.
 `;
 
 export const SEASON7_COMMUNITY_DESERT_STORM = `
@@ -737,7 +911,7 @@ Reported by cpt-hedge.com. Unofficial. Never call it confirmed. The desert-storm
 export function getSeason7Summary(): string {
   return `## Season 7 Guide — Return to the Golden Realm
 
-Last read Dec 3, 2026.
+Last read Dec 17, 2026.
 You have the Season 7 facts below. Sections that are not marked REPORTED BY CPT-HEDGE (unofficial) are the October 2026 official posts. Sections marked REPORTED BY CPT-HEDGE (unofficial) come from cpt-hedge.com and are unofficial. When you use one, say it is reported by cpt-hedge.com and is unofficial, never confirmed. If a fact is not written here, or it is on the Not yet confirmed list, say you do not know. Do not guess. Where the October schedule and a later cpt-hedge.com page disagree, say both. Where two cpt-hedge.com pages disagree, say so. If the in-game calendar disagrees, the game wins.
 
 ${SEASON7_EARLY_NOTE}
@@ -786,11 +960,17 @@ ${SEASON7_COMMUNITY_AWAKENING}
 
 ${SEASON7_COMMUNITY_REWARDS}
 
+${SEASON7_COMMUNITY_TACTICS}
+
+${SEASON7_COMMUNITY_PROTECTORS}
+
+${SEASON7_COMMUNITY_ALLIANCE_CENTER}
+
 ${SEASON7_COMMUNITY_PROFESSIONS}
 
 ${SEASON7_COMMUNITY_DESERT_STORM}
 
-— End of Season 7 guide data. Last read Dec 3, 2026. —`;
+— End of Season 7 guide data. Last read Dec 17, 2026. —`;
 }
 
 // Returns the Season 7 summary when season === 7, otherwise an empty string.
@@ -803,11 +983,11 @@ export function getSeasonDataSummary7(season: number): string {
 export function getSeason7UpcomingBlock(): string {
   return `## Season 7 — Return to the Golden Realm (for commanders not in Season 7)
 
-Last read Dec 3, 2026. This block is not this commander's current season. Do not replace their season guide with it. Use it only for Season 7 questions.
+Last read Dec 17, 2026. This block is not this commander's current season. Do not replace their season guide with it. Use it only for Season 7 questions.
 Official name: Season 7: Return to the Golden Realm (also Season VII). Community alias: Return to the Golden Empire. Goldust Conquest's community alias is Battle for the Golden Empire. Global Expedition's alias is World Expedition. Use the official names.
 If a fact is not in this block, say you do not know. Sections from cpt-hedge.com are unofficial. Say that when you use them. Never call them confirmed. If the in-game calendar disagrees, the game wins. Where the October 26, 2026 wiki schedule and cpt-hedge.com disagree, say both.
 
-NOT YET KNOWN: later server batches after 3-164 and their dates; faction matchmaking; Console mini-game rules; Desert Storm rescue numbers (that page still says the changes are not live); Summon Protector's effect; Desert Protector conversion rates and skill effects; Season 7 Global Expedition area buffs and shard payouts; Season 7 Awakening Swap rules beyond the open day; profession-skill effects other than the three named below; the item contents of the reward-tier pictures.
+NOT YET KNOWN: later server batches after 3-164 and their dates; faction matchmaking; Console mini-game rules; Desert Storm rescue numbers (that page still says the changes are not live); Summon Protector's effect; the Desert Protector conversion percent (skills and the Protector's Field table are in the section below); Season 7 Global Expedition area buffs and shard payouts; Season 7 Awakening Swap rules beyond the open day; the item contents of the reward-tier pictures.
 
 REPORTED BY CPT-HEDGE (unofficial): servers 3-164 started the pre-season on November 9, 2026 and the season on November 23, 2026. Day 1 is a Monday. Eight weeks. Other servers later, no dates given. Theme: return to the golden sands. The Pharaoh returns through Captain Jones.
 
@@ -823,9 +1003,21 @@ Combat Lab, unofficial: headquarters 25, Power Cells, daily plans at 00:00 serve
 
 Rewards, unofficial: mid-season Gold Dust tiers start at 1.8M for tier 1, and the Curse Research Lab must be level 5. Final tiers can also be reached with Total War Merit plus a Gold Dust floor. Tier 8 is also unlocked by using any Alliance Skill once. Faction ranking rewards need Curse Research Lab level 20. The building page calls that stat Virus Resistance. The season guides call it Curse Resistance.
 
-Professions, unofficial: Double Greenification at profession level 35 (5 by 5 greenify). Nature's Touch at profession level 60 (11 by 11, 47.5-hour cooldown). Other Season 7 profession effects are not in this block.
+Professions, unofficial: 21 seasonal skills, profession cap 100, 41 points to max as Engineer and 42 as Warleader. The full list with effects is in the profession section below. Double Greenification is profession level 35 (5 by 5, from day 17). Nature's Touch is profession level 60 (11 by 11, 47.5-hour cooldown, from day 29). Shadow Base is Warleader only at level 100.
 
 Desert Storm, unofficial and still described as not live: a tighter map, Recon Plane rescues, faster garrison, and battlefield achievements. No rescue numbers.
+
+Tactics Cards, Desert Protectors, the Alliance Center, Faction War Ranks, and all 21 profession skills below are REPORTED BY CPT-HEDGE (unofficial). Say that when you use them. The Faction War Rank table, daily stipend, and settlement packages are in the rewards section.
+
+${SEASON7_COMMUNITY_REWARDS}
+
+${SEASON7_COMMUNITY_TACTICS}
+
+${SEASON7_COMMUNITY_PROTECTORS}
+
+${SEASON7_COMMUNITY_ALLIANCE_CENTER}
+
+${SEASON7_COMMUNITY_PROFESSIONS}
 
 Do not describe the October 21, 2026 Crystal Shop or the October 26-November 1 check-in as Season 7 features.
 `;
