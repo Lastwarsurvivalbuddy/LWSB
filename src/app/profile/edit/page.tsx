@@ -14,6 +14,13 @@ import {
   type PowerBucket,
   type KillTier,
 } from '@/lib/profileTypes'
+import {
+  calendarDateFromTimestamp,
+  liveServerFields,
+  pickerSeason,
+  resolveServerCalendar,
+  startDateFromServerDay,
+} from '@/lib/serverCalendar'
 
 // Alliance Rank — R1–R5 or null. Completely separate from rank_bucket
 // (which is server leaderboard rank based on hero power).
@@ -80,25 +87,6 @@ const REMINDER_OPTIONS = [
   { value: 'off', label: 'Off', sub: 'No reminders' },
 ]
 
-/** Given a server day number, back-calculate what date the server started. */
-function calcServerStartDate(serverDay: number): string {
-  const d = new Date()
-  d.setDate(d.getDate() - (serverDay - 1))
-  return d.toISOString().split('T')[0]
-}
-
-/** Given a stored server_start_date string, compute today's server day. */
-function computeServerDay(serverStartDate: string): number {
-  const start = new Date(serverStartDate)
-  const today = new Date()
-  // Zero out time portion to get clean day diff
-  start.setHours(0, 0, 0, 0)
-  today.setHours(0, 0, 0, 0)
-  const diffMs = today.getTime() - start.getTime()
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
-  return diffDays + 1
-}
-
 const NAME_REGEX = /^[a-zA-Z0-9_ ]{3,20}$/
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'error'
 
@@ -133,6 +121,7 @@ export default function ProfileEditPage() {
 
   // Snapshot of last-saved form — used to compute isDirty
   const savedSnapshot = useRef<ProfileForm | null>(null)
+  const seasonSyncServer = useRef<string | null>(null)
   const isDirty =
     savedSnapshot.current !== null &&
     JSON.stringify(form) !== JSON.stringify(savedSnapshot.current)
@@ -193,14 +182,17 @@ export default function ProfileEditPage() {
 
       if (error) throw error
 
-      // Compute today's server day from server_start_date if available,
-      // otherwise fall back to stored server_day integer.
-      let serverDayValue = ''
-      if (data.server_start_date) {
-        serverDayValue = computeServerDay(data.server_start_date).toString()
-      } else if (data.server_day) {
-        serverDayValue = data.server_day.toString()
-      }
+      // Known servers show a calculated day, so the stored integer is only
+      // the manual fallback for a server that is not on the table.
+      const loadedCalendar = liveServerFields({
+        server_number: data.server_number,
+        server_day: data.server_day,
+        server_start_date: data.server_start_date,
+        computed_server_day: data.computed_server_day,
+      })
+      const serverDayValue = loadedCalendar.known
+        ? (data.server_day ? String(data.server_day) : '')
+        : (loadedCalendar.serverDay ? String(loadedCalendar.serverDay) : '')
 
       // Alliance rank — validate against allowed values, else treat as null
       const loadedRank: AllianceRank | '' =
@@ -230,6 +222,7 @@ export default function ProfileEditPage() {
       }
       setForm(loaded)
       savedSnapshot.current = loaded
+      seasonSyncServer.current = loaded.server_number
       setOriginalName(data.commander_name || '')
     } catch {
       setErrorMsg('Failed to load profile.')
@@ -274,13 +267,25 @@ export default function ProfileEditPage() {
         return
       }
 
-      const serverDay = form.server_day ? parseInt(form.server_day) : null
+      const serverNumber = form.server_number ? parseInt(form.server_number) : null
+      const calendar = resolveServerCalendar(serverNumber)
+      const manualDay = form.server_day ? parseInt(form.server_day) : null
+      const serverDay = calendar.known && calendar.serverDay != null ? calendar.serverDay : manualDay
+      const serverStartDate = calendar.known && calendar.openMs != null
+        ? calendarDateFromTimestamp(calendar.openMs)
+        : serverDay
+          ? startDateFromServerDay(serverDay)
+          : null
+      const serverChanged = (savedSnapshot.current?.server_number ?? '') !== form.server_number
+      const syncedSeason = serverChanged ? pickerSeason(calendar.seasonNumber) : null
+      const seasonToSave = syncedSeason != null ? syncedSeason : (form.season ?? 0)
+      const savedForm = syncedSeason != null ? { ...form, season: syncedSeason } : form
 
       const updates: Record<string, unknown> = {
         commander_name: form.commander_name,
-        server_number: form.server_number ? parseInt(form.server_number) : null,
+        server_number: serverNumber,
         server_day: serverDay,
-        season: form.season ?? 0,
+        season: seasonToSave,
         hq_level: form.hq_level ? parseInt(form.hq_level) : null,
         spend_style: form.spend_style || null,
         playstyle: form.playstyle || null,
@@ -291,9 +296,7 @@ export default function ProfileEditPage() {
         power_bucket: form.power_bucket || null,
         kill_tier: form.kill_tier || null,
         update_reminder_frequency: form.update_reminder_frequency,
-        // Always recompute server_start_date from the entered day so future
-        // loads will show the correct incremented value.
-        server_start_date: serverDay ? calcServerStartDate(serverDay) : null,
+        server_start_date: serverStartDate,
         alliance_name: form.alliance_name || null,
         alliance_tag: form.alliance_tag || null,
         rank: form.alliance_rank || null,
@@ -310,7 +313,9 @@ export default function ProfileEditPage() {
       if (error) throw error
 
       // Update snapshot so isDirty resets to false
-      savedSnapshot.current = { ...form }
+      if (savedForm !== form) setForm(savedForm)
+      savedSnapshot.current = { ...savedForm }
+      seasonSyncServer.current = savedForm.server_number
       setOriginalName(form.commander_name)
       setSaveStatus('saved')
       setTimeout(() => setSaveStatus('idle'), 2500)
@@ -417,19 +422,46 @@ export default function ProfileEditPage() {
                 type="number"
                 value={form.server_number}
                 onChange={e => set('server_number', e.target.value)}
+                onBlur={e => {
+                  const value = e.currentTarget.value
+                  if (seasonSyncServer.current === value) return
+                  seasonSyncServer.current = value
+                  const n = parseInt(value, 10)
+                  const next = resolveServerCalendar(Number.isFinite(n) ? n : null)
+                  const season = pickerSeason(next.seasonNumber)
+                  if (next.known && season != null) set('season', season)
+                }}
                 placeholder="e.g. 1032"
                 className="input-base"
               />
             </Field>
-            <Field label="Server Day" hint="Updates automatically · edit to correct">
-              <input
-                type="number"
-                value={form.server_day}
-                onChange={e => set('server_day', e.target.value)}
-                placeholder="e.g. 502"
-                className="input-base"
-              />
-            </Field>
+            {(() => {
+              const n = parseInt(form.server_number, 10)
+              const calendar = resolveServerCalendar(Number.isFinite(n) ? n : null)
+              if (!calendar.known) {
+                return (
+                  <Field label="Server Day" hint="Not on the server table · enter it from the VIP emblem">
+                    <input
+                      type="number"
+                      value={form.server_day}
+                      onChange={e => set('server_day', e.target.value)}
+                      placeholder="e.g. 502"
+                      className="input-base"
+                    />
+                  </Field>
+                )
+              }
+              return (
+                <Field label="Server Day" hint="Calculated · updates with the server number">
+                  <div className="input-base">
+                    <div className="font-semibold">{calendar.serverDay ?? '—'}</div>
+                    {calendar.label && (
+                      <div className="text-[11px] text-amber-500/90 font-mono mt-1">{calendar.label}</div>
+                    )}
+                  </div>
+                </Field>
+              )
+            })()}
           </div>
           <Field label="Profile update reminders" hint="Keeps Buddy accurate as you level up">
             <div className="grid grid-cols-3 gap-2">

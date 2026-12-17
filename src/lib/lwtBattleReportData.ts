@@ -19,6 +19,7 @@ export function buildBattleReportSystemPrompt(
     troop_tier?: string;
     squad_power?: number;
     server_day?: number;
+    season_calendar?: string | null;
     spend_style?: string;
     hero_power?: number;
     beginner_mode?: boolean;
@@ -241,6 +242,7 @@ You will be given one or more screenshots of a Last War: Survival battle report 
 - Troop Tier: ${playerProfile.troop_tier ?? 'Unknown'}
 - Squad Power: ${playerProfile.squad_power ? `${(playerProfile.squad_power / 1000000).toFixed(1)}M` : 'Unknown'}
 - Server Day: ${playerProfile.server_day ?? 'Unknown'}
+- Server calendar: ${playerProfile.season_calendar ?? 'Not on the server table'}
 - Hero Power: ${playerProfile.hero_power ? `${(playerProfile.hero_power / 1000000).toFixed(1)}M` : 'Unknown'}
 - Spend Style: ${playerProfile.spend_style ?? 'Unknown'}
 

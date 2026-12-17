@@ -11,10 +11,12 @@ import {
   type RankBucket,
   type KillTier,
 } from '@/lib/profileTypes';
+import { liveServerFields } from '@/lib/serverCalendar';
 
 interface CommanderData {
   commander_name: string | null;
   server_number: number | null;
+  server_day: number | null;
   computed_server_day: number | null;
   hq_level: number | null;
   troop_type: string | null;
@@ -116,7 +118,7 @@ export default function CommanderCardPage() {
       if (!session) { router.push('/signin'); return; }
       const { data: profile } = await supabase
         .from('commander_profile')
-        .select('commander_name, server_number, computed_server_day, hq_level, troop_type, troop_tier, squad_power_tier, rank_bucket, kill_tier, alliance_name, alliance_tag, rank, season, subscription_tier')
+        .select('commander_name, server_number, server_day, computed_server_day, hq_level, troop_type, troop_tier, squad_power_tier, rank_bucket, kill_tier, alliance_name, alliance_tag, rank, season, subscription_tier')
         .eq('user_id', session.user.id)
         .single();
       if (profile) setData(profile as CommanderData);
@@ -203,7 +205,9 @@ const exportCard = async (format: 'png' | 'jpg') => {
     </div>
   );
 
-  const serverDay    = data.computed_server_day ?? '—';
+  const serverCalendar = liveServerFields(data);
+  const serverDay    = serverCalendar.serverDay ?? '—';
+  const seasonLabel  = serverCalendar.label ?? (data.season != null ? `Season ${data.season}` : null);
   const squadPower   = data.squad_power_tier ? SQUAD_POWER_TIER_LABELS[data.squad_power_tier] : '—';
   const rankLabel    = data.rank_bucket ? RANK_BUCKET_LABELS[data.rank_bucket] : '—';
   const alliance     = data.alliance_tag
@@ -306,10 +310,10 @@ const exportCard = async (format: 'png' | 'jpg') => {
         </div>
 
         {/* Season badge */}
-        {data.season != null && (
+        {seasonLabel && (
           <div style={{ position: 'relative', zIndex: 2, padding: '16px 20px 0' }}>
             <span style={{ background: 'rgba(212,160,23,0.1)', border: '1px solid rgba(212,160,23,0.25)', borderRadius: '4px', color: '#a88a30', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', padding: '3px 8px', textTransform: 'uppercase' }}>
-              Season {data.season}
+              {seasonLabel}
             </span>
           </div>
         )}

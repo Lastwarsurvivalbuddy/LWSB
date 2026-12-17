@@ -13,6 +13,7 @@ interface PackScannerProfile {
   troop_tier?: string;
   troop_type?: string;
   server_day?: number;
+  season_calendar?: string | null;
   subscription_tier?: string;
 }
 
@@ -54,6 +55,7 @@ PLAYER CONTEXT: ${playerContext}
 - HQ Level: ${hq}
 - Season: ${season}
 - Server Day: ${serverDay}
+- Server calendar: ${profile.season_calendar ?? 'Not on the server table'}
 - Troop Tier: ${troopTier}
 - Troop Type: ${troopType}
 - Subscription: ${profile.subscription_tier ?? 'Pro'}

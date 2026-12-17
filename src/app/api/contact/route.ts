@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { fetchAllRows, listAllAuthUsers } from '@/lib/adminPaging'
+import { replaceHumanNotes } from '@/lib/contactReplyLog'
+import { liveServerFields } from '@/lib/serverCalendar'
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -128,7 +131,128 @@ export async function GET(req: NextRequest) {
   const { data, error } = await query
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  return NextResponse.json({ submissions: data ?? [] })
+  const submissions = data ?? []
+
+  try {
+    const [authUsers, profiles, subs] = await Promise.all([
+      listAllAuthUsers(supabaseAdmin),
+      fetchAllRows<{
+        id: string
+        commander_name: string | null
+        server_number: number | null
+        season: number | null
+        alliance_name: string | null
+        alliance_tag: string | null
+        rank: string | null
+        last_active_at: string | null
+        server_day: number | null
+        server_start_date: string | null
+      }>(range =>
+        supabaseAdmin
+          .from('profiles')
+          .select('id, commander_name, server_number, season, alliance_name, alliance_tag, rank, last_active_at, server_day, server_start_date')
+          .order('id', { ascending: true })
+          .range(range, range + 999),
+      ),
+      fetchAllRows<{
+        user_id: string
+        tier: string | null
+        banned: boolean | null
+        flagged_for_review: boolean | null
+        comped_at: string | null
+        revoked_at: string | null
+      }>(range =>
+        supabaseAdmin
+          .from('subscriptions')
+          .select('user_id, tier, banned, flagged_for_review, comped_at, revoked_at')
+          .order('user_id', { ascending: true })
+          .range(range, range + 999),
+      ),
+    ])
+
+    const authById = new Map(authUsers.map(user => [user.id, user]))
+    const userIdByEmail = new Map<string, string>()
+    for (const user of authUsers) {
+      if (user.email) userIdByEmail.set(user.email.toLowerCase(), user.id)
+    }
+    const profileById = new Map(profiles.map(profile => [profile.id, profile]))
+    const subById = new Map(subs.map(sub => [sub.user_id, sub]))
+
+    const enriched = submissions.map(submission => {
+      let userId = submission.user_id as string | null
+      let profile = userId ? profileById.get(userId) : undefined
+      if (!profile && submission.email) {
+        const fallbackId = userIdByEmail.get(String(submission.email).toLowerCase())
+        if (fallbackId) {
+          userId = fallbackId
+          profile = profileById.get(fallbackId)
+        }
+      }
+
+      const emailKey = submission.email ? String(submission.email).toLowerCase() : null
+      const contactCount = submissions.filter(row => {
+        if (userId && row.user_id === userId) return true
+        if (profile && row.user_id === profile.id) return true
+        return emailKey != null && row.email && String(row.email).toLowerCase() === emailKey
+      }).length
+
+      if (!profile) {
+        return {
+          ...submission,
+          sender: {
+            linked: false,
+            userId: null,
+            commanderName: null,
+            server: null,
+            serverDay: null,
+            calendarLabel: null,
+            profileSeason: null,
+            allianceName: null,
+            allianceTag: null,
+            rank: null,
+            tier: null,
+            comped: false,
+            flagged: false,
+            banned: false,
+            joined: null,
+            lastActive: null,
+            contactCount,
+          },
+        }
+      }
+
+      const auth = authById.get(profile.id)
+      const sub = subById.get(profile.id)
+      const calendar = liveServerFields(profile)
+      return {
+        ...submission,
+        sender: {
+          linked: true,
+          userId: profile.id,
+          commanderName: profile.commander_name,
+          server: profile.server_number,
+          serverDay: calendar.serverDay,
+          calendarLabel: calendar.label,
+          profileSeason: profile.season,
+          allianceName: profile.alliance_name,
+          allianceTag: profile.alliance_tag,
+          rank: profile.rank,
+          tier: sub?.tier ?? 'free',
+          comped: !!sub?.comped_at && !sub?.revoked_at,
+          flagged: sub?.flagged_for_review ?? false,
+          banned: sub?.banned ?? false,
+          joined: auth?.created_at ?? null,
+          lastActive: profile.last_active_at,
+          contactCount,
+        },
+      }
+    })
+
+    return NextResponse.json({ submissions: enriched })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to load sender profiles'
+    return NextResponse.json({ error: message }, { status: 500 })
+  }
 }
 
 // ── Admin: update status and/or admin_notes on a submission ──────────────────
@@ -149,7 +273,14 @@ export async function PATCH(req: NextRequest) {
 
   const updates: Record<string, string> = { updated_at: new Date().toISOString() }
   if (status) updates.status = status
-  if (typeof admin_notes === 'string') updates.admin_notes = admin_notes
+  if (typeof admin_notes === 'string') {
+    const { data: existing } = await supabaseAdmin
+      .from('contact_submissions')
+      .select('admin_notes')
+      .eq('id', id)
+      .maybeSingle()
+    updates.admin_notes = replaceHumanNotes(existing?.admin_notes ?? '', admin_notes)
+  }
 
   const { data, error } = await supabaseAdmin
     .from('contact_submissions')

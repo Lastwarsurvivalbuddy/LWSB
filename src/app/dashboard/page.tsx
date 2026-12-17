@@ -24,6 +24,7 @@ import {
   type PowerBucket,
   type KillTier,
 } from '@/lib/profileTypes'
+import { liveServerFields } from '@/lib/serverCalendar'
 
 interface Profile {
   id: string
@@ -40,6 +41,7 @@ interface Profile {
   kill_tier?: KillTier
   server_number?: number
   server_day?: number
+  server_start_date?: string | null
   computed_server_day?: number
   subscription_tier?: string
   onboarding_complete?: boolean
@@ -456,14 +458,15 @@ export default function Dashboard() {
 
   const showStaleBanner = shouldShowStaleBanner(profile)
   const staleDays = daysSinceUpdate(profile.last_profile_update)
-  const displayServerDay = profile.computed_server_day ?? profile.server_day
+  const serverCalendar = liveServerFields(profile)
+  const displayServerDay = serverCalendar.serverDay
   const streak = profile.streak_count ?? 0
   const hasActiveStreak = streak > 0
   const subscriptionTier = profile.subscription_tier ?? 'free'
   const isFree = subscriptionTier === 'free'
   const isFounding = subscriptionTier === 'founding'
   const isPaidMonthly = subscriptionTier === 'pro' || subscriptionTier === 'elite'
-  const showRookieCard = (profile.server_day ?? 0) <= 60
+  const showRookieCard = displayServerDay != null && displayServerDay <= 60
 
   const statsGrid = [
     { label: 'HQ Level', value: profile.hq_level ?? '—' },
@@ -893,10 +896,12 @@ export default function Dashboard() {
               <div>
                 <h3 className="text-base font-bold text-white">{profile.commander_name}</h3>
                 <p className="text-xs text-zinc-500 mt-0.5">
-                  Server {profile.server_number} · Day {displayServerDay}
-                  {profile.season !== undefined && profile.season !== null && (
+                  Server {profile.server_number} · Day {displayServerDay ?? '—'}
+                  {serverCalendar.label ? (
+                    <span className="ml-1 text-zinc-400">· {serverCalendar.label}</span>
+                  ) : profile.season !== undefined && profile.season !== null ? (
                     <span className="ml-1 text-zinc-600">· {SEASON_LABELS[profile.season] ?? `S${profile.season}`}</span>
-                  )}
+                  ) : null}
                 </p>
                 {profile.alliance_name && (
                   <p className="text-xs text-zinc-500 mt-0.5">

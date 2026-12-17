@@ -13,6 +13,18 @@ import {
   type PowerBucket,
   type KillTier,
 } from '@/lib/profileTypes';
+import {
+  calendarDateFromTimestamp,
+  isKnownServer,
+  pickerSeason,
+  resolveServerCalendar,
+  startDateFromServerDay,
+} from '@/lib/serverCalendar';
+import {
+  nextOnboardingStep,
+  previousOnboardingStep,
+  remapOnboardingStep,
+} from '@/lib/onboardingSteps';
 
 const supabase =
   typeof window !== 'undefined'
@@ -100,13 +112,16 @@ function shouldShowAffiliateNudge(data: ProfileData): boolean {
 
 // ─── SHARED COMPONENTS ───────────────────────────────────────────────────────
 
-function ProgressBar({ step }: { step: number }) {
+function ProgressBar({ step, skipServerDay }: { step: number; skipServerDay: boolean }) {
   // step - 1 because Step 1 is the welcome screen (pre-progress).
-  // Cap numerator at PROGRESS_DENOMINATOR so conditional Step 15 doesn't
+  // Known servers skip the manual day step, so that slot drops out of the bar.
+  // Cap numerator at the denominator so conditional Step 15 doesn't
   // push the bar over 100% for R4/R5 triggers.
-  const rawStep = step - 1;
-  const displayStep = Math.min(rawStep, PROGRESS_DENOMINATOR);
-  const pct = (displayStep / PROGRESS_DENOMINATOR) * 100;
+  let rawStep = step - 1;
+  if (skipServerDay && step > 4) rawStep -= 1;
+  const denominator = skipServerDay ? PROGRESS_DENOMINATOR - 1 : PROGRESS_DENOMINATOR;
+  const displayStep = Math.min(rawStep, denominator);
+  const pct = (displayStep / denominator) * 100;
   return (
     <div style={{ width: '100%', marginBottom: 32 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
@@ -114,7 +129,7 @@ function ProgressBar({ step }: { step: number }) {
           Commander Profile
         </span>
         <span style={{ fontSize: 11, color: theme.goldDim, letterSpacing: '0.08em' }}>
-          {displayStep} / {PROGRESS_DENOMINATOR}
+          {displayStep} / {denominator}
         </span>
       </div>
       <div style={{ height: 2, background: theme.border, borderRadius: 2, overflow: 'hidden' }}>
@@ -479,12 +494,15 @@ interface StepProps {
 
 function Step3_Server({ data, setData, onNext, onBack, step }: StepProps) {
   const valid = data.server_number && parseInt(String(data.server_number)) > 0;
+  const known = isKnownServer(data.server_number);
   return (
     <div>
       <StepTitle title="What's your server number?" subtitle="Found in the bottom-left of your game map, or in your profile." />
       <NumberInput value={data.server_number} onChange={v => setData({ ...data, server_number: v })} placeholder="e.g. 1032" min={1} />
       <p style={{ color: theme.textMuted, fontSize: 12, marginTop: 10 }}>
-        This is how we track your server's event calendar and Arms Race timing.
+        {known
+          ? 'This server is on the table. Server day, season, and season day are calculated — no need to enter a day.'
+          : 'This is how we track your server\'s event calendar and Arms Race timing.'}
       </p>
       <NavButtons step={step} onBack={onBack} onNext={onNext} nextDisabled={!valid} />
     </div>
@@ -842,10 +860,16 @@ function StepComplete({ data, setData, onDone }: {
     under_t10: 'Under T10', t10: 'T10', t11: 'T11',
   };
 
+  const summaryCalendar = resolveServerCalendar(parseInt(String(data.server_number), 10));
+  const summaryDay = summaryCalendar.known && summaryCalendar.serverDay != null
+    ? summaryCalendar.serverDay
+    : data.server_day;
+  const summarySeason = summaryCalendar.label ?? (SEASON_LABELS[data.season] ?? String(data.season));
+
   const stats: [string, string][] = [
     ['Commander', data.commander_name],
-    ['Server', `#${data.server_number} · Day ${data.server_day}`],
-    ['Season', SEASON_LABELS[data.season] ?? String(data.season)],
+    ['Server', `#${data.server_number} · Day ${summaryDay}`],
+    ['Season', summarySeason],
     ['HQ Level', String(data.hq_level)],
     ['Spend Style', tierLabels[data.spend_style] ?? data.spend_style],
     ['Playstyle', playstyleLabels[data.playstyle] ?? data.playstyle],
@@ -932,12 +956,6 @@ function StepComplete({ data, setData, onDone }: {
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 
-function calcServerStartDate(serverDay: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() - (serverDay - 1));
-  return d.toISOString().split('T')[0];
-}
-
 // ─── MAIN ────────────────────────────────────────────────────────────────────
 
 export default function OnboardingFlow() {
@@ -983,12 +1001,23 @@ export default function OnboardingFlow() {
             )
           : [];
 
+        const known = isKnownServer(profile.server_number);
+        const savedStep = profile.onboarding_step > 1 ? profile.onboarding_step : 1;
+        const resume = remapOnboardingStep(savedStep, known);
+        const calendar = resolveServerCalendar(Number(profile.server_number));
+        const prefilledSeason = known && resume <= 5
+          ? pickerSeason(calendar.seasonNumber)
+          : null;
+        const season = prefilledSeason != null && (profile.season == null || profile.season === 0)
+          ? prefilledSeason
+          : (profile.season ?? 0);
+
         setData(prev => ({
           ...prev,
           commander_name: profile.commander_name || '',
           server_number: profile.server_number || '',
           server_day: profile.server_day || '',
-          season: profile.season ?? 0,
+          season,
           hq_level: profile.hq_level || '',
           // FIX: read spend_style first, fall back to legacy spend_tier for existing rows
           spend_style: profile.spend_style || profile.spend_tier || '',
@@ -1003,38 +1032,49 @@ export default function OnboardingFlow() {
           beginner_mode: profile.beginner_mode ?? false,
           onboarding_reasons: loadedReasons,
         }));
-        if (profile.onboarding_step > 1) setStep(profile.onboarding_step);
+        if (resume > 1) setStep(resume);
+        if (known && savedStep === 4 && resume === 5) {
+          await supabase.from('profiles').update({ onboarding_step: resume }).eq('id', user.id);
+        }
       }
     }
     loadProfile();
   }, []);
 
-  async function saveProgress(nextStep: number, complete = false) {
+  async function saveProgress(nextStep: number, complete = false, overrides?: Partial<ProfileData>) {
     if (!supabase) return;
     setSaving(true);
     setError(null);
+    const snapshot = { ...data, ...overrides };
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error('Not logged in');
-      const serverDay = parseInt(String(data.server_day)) || 0;
-      const serverStartDate = serverDay > 0 ? calcServerStartDate(serverDay) : null;
+      const serverNumber = parseInt(String(snapshot.server_number), 10) || 0;
+      const calendar = resolveServerCalendar(serverNumber);
+      const manualDay = parseInt(String(snapshot.server_day)) || 0;
+      const serverDay = calendar.known && calendar.serverDay != null ? calendar.serverDay : manualDay;
+      const serverStartDate = calendar.known && calendar.openMs != null
+        ? calendarDateFromTimestamp(calendar.openMs)
+        : serverDay > 0
+          ? startDateFromServerDay(serverDay)
+          : null;
       const { error: upsertError } = await supabase.from('profiles').update({
-        commander_name: data.commander_name || null,
-        server_number: parseInt(String(data.server_number)) || 0,
+        commander_name: snapshot.commander_name || null,
+        server_number: serverNumber,
         server_day: serverDay,
-        season: data.season ?? 0,
-        hq_level: parseInt(String(data.hq_level)) || 1,
-        spend_style: data.spend_style || 'f2p',
-        playstyle: data.playstyle || 'scout',
-        troop_type: data.troop_type || 'mixed',
-        troop_tier: data.troop_tier || 'under_t10',
-        rank: data.alliance_rank || null,
-        rank_bucket: data.rank_bucket || null,
-        squad_power_tier: data.squad_power_tier || null,
-        power_bucket: data.power_bucket || null,
-        kill_tier: data.kill_tier || null,
-        beginner_mode: data.beginner_mode,
-        onboarding_reasons: data.onboarding_reasons.length > 0 ? data.onboarding_reasons : null,
+        season: snapshot.season ?? 0,
+        hq_level: parseInt(String(snapshot.hq_level)) || 1,
+        spend_style: snapshot.spend_style || 'f2p',
+        playstyle: snapshot.playstyle || 'scout',
+        troop_type: snapshot.troop_type || 'mixed',
+        troop_tier: snapshot.troop_tier || 'under_t10',
+        rank: snapshot.alliance_rank || null,
+        rank_bucket: snapshot.rank_bucket || null,
+        squad_power_tier: snapshot.squad_power_tier || null,
+        power_bucket: snapshot.power_bucket || null,
+        kill_tier: snapshot.kill_tier || null,
+        beginner_mode: snapshot.beginner_mode,
+        onboarding_reasons: snapshot.onboarding_reasons.length > 0 ? snapshot.onboarding_reasons : null,
         onboarding_step: nextStep,
         onboarding_complete: complete,
         server_start_date: serverStartDate,
@@ -1051,9 +1091,21 @@ export default function OnboardingFlow() {
   }
 
   // Standard advance — used by steps 1–13.
+  // A known server skips the manual day step (4) and lands on season (5).
   async function advance() {
-    const nextStep = step + 1;
-    await saveProgress(nextStep);
+    const known = isKnownServer(data.server_number);
+    const nextStep = nextOnboardingStep(step, known);
+    let overrides: Partial<ProfileData> | undefined;
+    if (step === 3 && known) {
+      const calendar = resolveServerCalendar(parseInt(String(data.server_number), 10));
+      const season = pickerSeason(calendar.seasonNumber);
+      overrides = {
+        server_day: calendar.serverDay ?? '',
+        season: season != null ? season : data.season,
+      };
+      setData(prev => ({ ...prev, ...overrides }));
+    }
+    await saveProgress(nextStep, false, overrides);
     setStep(nextStep);
   }
 
@@ -1086,7 +1138,7 @@ export default function OnboardingFlow() {
       setStep(14);
       return;
     }
-    setStep(s => Math.max(1, s - 1));
+    setStep(previousOnboardingStep(step, isKnownServer(data.server_number)));
   }
 
   async function complete() {
@@ -1114,11 +1166,19 @@ export default function OnboardingFlow() {
             </span>
             {step > 1 && step <= TOTAL_STEPS && (
               <span style={{ fontSize: 12, color: theme.textMuted }}>
-                Step {Math.min(step - 1, PROGRESS_DENOMINATOR)} of {PROGRESS_DENOMINATOR}
+                {(() => {
+                  const known = isKnownServer(data.server_number);
+                  let display = step - 1;
+                  if (known && step > 4) display -= 1;
+                  const total = known ? PROGRESS_DENOMINATOR - 1 : PROGRESS_DENOMINATOR;
+                  return `Step ${Math.min(display, total)} of ${total}`;
+                })()}
               </span>
             )}
           </div>
-          {step > 1 && step <= TOTAL_STEPS && <ProgressBar step={step} />}
+          {step > 1 && step <= TOTAL_STEPS && (
+            <ProgressBar step={step} skipServerDay={isKnownServer(data.server_number)} />
+          )}
           {error && (
             <div style={{ background: `${theme.red}18`, border: `1px solid ${theme.red}`, borderRadius: 8, padding: '12px 16px', marginBottom: 20, color: theme.red, fontSize: 13 }}>
               ⚠️ {error}

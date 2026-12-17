@@ -5,6 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { buildPackScannerPrompt } from '@/lib/packScannerPrompt';
+import { liveServerFields } from '@/lib/serverCalendar';
 import { touchLastActive } from '@/lib/touchLastActive';
 
 const ALLOWED_TIERS = ['pro', 'elite', 'founding', 'alliance'];
@@ -118,6 +119,7 @@ export async function POST(req: NextRequest) {
     }
 
     // --- Build system prompt ---
+    const calendar = liveServerFields(profile);
     const systemPrompt = buildPackScannerPrompt(
       {
         commander_tag:     profile.commander_tag ?? 'Commander',
@@ -126,7 +128,8 @@ export async function POST(req: NextRequest) {
         season:            profile.season,
         troop_tier:        profile.troop_tier,
         troop_type:        profile.troop_type,
-        server_day:        profile.server_day,
+        server_day:        calendar.serverDay ?? undefined,
+        season_calendar:   calendar.label,
         subscription_tier: tier,
       },
       sanitizedContext

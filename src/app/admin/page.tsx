@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { parseAdminNotes, replyChannelLabel, type ReplyChannel } from '@/lib/contactReplyLog'
+import SafeMarkdown from '@/components/SafeMarkdown'
 
 interface StatsData {
   totalUsers: number
@@ -75,14 +77,14 @@ interface UserRow {
   id: string
   email: string
   ign: string
-  server: string | number
-  hq: string | number
+  server: number | null
+  hq: number | null
   tier: string
   rank: string | null
   banned: boolean
   flagged: boolean
   comped: boolean
-  joined: string
+  joined: string | null
   lastActive: string | null
   totalQuestions: number
   lifetimeRevenue: number
@@ -99,6 +101,26 @@ interface NewsItem {
   active: boolean
 }
 
+interface ContactSender {
+  linked: boolean
+  userId: string | null
+  commanderName: string | null
+  server: number | null
+  serverDay: number | null
+  calendarLabel: string | null
+  profileSeason: number | null
+  allianceName: string | null
+  allianceTag: string | null
+  rank: string | null
+  tier: string | null
+  comped: boolean
+  flagged: boolean
+  banned: boolean
+  joined: string | null
+  lastActive: string | null
+  contactCount: number
+}
+
 interface ContactSubmission {
   id: string
   user_id: string | null
@@ -111,6 +133,7 @@ interface ContactSubmission {
   admin_notes: string | null
   created_at: string
   updated_at: string
+  sender?: ContactSender
 }
 
 interface BuddyFeedback {
@@ -157,17 +180,6 @@ const categoryLabel: Record<string, string> = {
   other: '📡 Other',
 }
 
-// Rank sort priority — higher number = higher rank.
-// Used by sortedUsers() to put R5 first when sorting desc, R1 first when asc,
-// with NULL (unset) always pushed to the bottom regardless of direction.
-const RANK_PRIORITY: Record<string, number> = {
-  R5: 5,
-  R4: 4,
-  R3: 3,
-  R2: 2,
-  R1: 1,
-}
-
 const rankBadgeColor = (rank: string | null) => {
   if (rank === 'R5') return 'text-amber-400 bg-amber-500/10 border-amber-500/30'
   if (rank === 'R4') return 'text-violet-400 bg-violet-500/10 border-violet-500/30'
@@ -175,6 +187,208 @@ const rankBadgeColor = (rank: string | null) => {
   if (rank === 'R2') return 'text-green-400 bg-green-500/10 border-green-500/30'
   if (rank === 'R1') return 'text-zinc-400 bg-zinc-700/30 border-zinc-600/40'
   return 'text-zinc-700 bg-transparent border-zinc-800'
+}
+
+function defaultReplyChannel(submission: ContactSubmission): ReplyChannel {
+  if (submission.user_id && submission.email) return 'both'
+  if (submission.user_id) return 'in-app'
+  return 'email'
+}
+
+function dauChartBars(series: { date: string; count: number }[]) {
+  if (series.length > 0) return series
+  const bars: { date: string; count: number }[] = []
+  const today = new Date()
+  for (let offset = 6; offset >= 0; offset--) {
+    const day = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()))
+    day.setUTCDate(day.getUTCDate() - offset)
+    bars.push({ date: day.toISOString().slice(0, 10), count: 0 })
+  }
+  return bars
+}
+
+function dauWeekday(date: string): string {
+  const parsed = new Date(`${date}T12:00:00Z`)
+  if (Number.isNaN(parsed.getTime())) return ''
+  return parsed.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).slice(0, 2)
+}
+
+function formatShortDate(value: string | null): string {
+  if (!value) return '—'
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString()
+}
+
+function SenderCard({ submission, onViewUser }: { submission: ContactSubmission; onViewUser: () => void }) {
+  const sender = submission.sender
+  if (!sender?.linked) {
+    return (
+      <div className="bg-zinc-950/60 border border-zinc-800 rounded-xl p-4 mt-4">
+        <p className="text-[10px] text-zinc-600 font-mono uppercase tracking-wide mb-1">Sender</p>
+        <p className="text-sm text-zinc-300">No linked account</p>
+        {submission.email && (
+          <a href={`mailto:${submission.email}`} className="text-xs text-amber-500 hover:text-amber-400 font-mono mt-1 inline-block">
+            {submission.email}
+          </a>
+        )}
+      </div>
+    )
+  }
+
+  const season = sender.calendarLabel
+    ?? (sender.profileSeason != null ? `Season ${sender.profileSeason}` : null)
+  const alliance = sender.allianceName
+    ? `${sender.allianceTag ? `[${sender.allianceTag}] ` : ''}${sender.allianceName}`
+    : 'No alliance'
+
+  return (
+    <div className="bg-zinc-950/60 border border-zinc-800 rounded-xl p-4 mt-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[10px] text-zinc-600 font-mono uppercase tracking-wide mb-1">Sender</p>
+          <p className="text-sm font-bold text-white truncate">{sender.commanderName || 'Unnamed commander'}</p>
+          <p className="text-xs text-zinc-400 mt-1">
+            Server {sender.server ?? '—'}
+            {sender.serverDay != null ? ` · Day ${sender.serverDay}` : ''}
+            {season ? ` · ${season}` : ''}
+          </p>
+          <p className="text-xs text-zinc-500 mt-1">
+            {alliance}{sender.rank ? ` · ${sender.rank}` : ''}
+          </p>
+          <div className="flex flex-wrap gap-1.5 mt-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-700 text-zinc-300">
+              {sender.tier ?? 'free'}
+            </span>
+            {sender.comped && <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-amber-500/30 text-amber-400">Comp</span>}
+            {sender.flagged && <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-red-500/30 text-red-400">Flagged</span>}
+            {sender.banned && <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-red-500/40 text-red-300">Banned</span>}
+          </div>
+          <p className="text-[10px] text-zinc-600 font-mono mt-2">
+            Joined {formatShortDate(sender.joined)} · Last active {formatShortDate(sender.lastActive)} · {sender.contactCount} message{sender.contactCount === 1 ? '' : 's'}
+          </p>
+        </div>
+        <button
+          onClick={onViewUser}
+          className="flex-shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
+        >
+          View in Users
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function ReplyHistory({ notes }: { notes: string | null }) {
+  const replies = parseAdminNotes(notes).replies
+  if (replies.length === 0) return null
+  return (
+    <div className="mb-4">
+      <p className="text-[10px] text-zinc-600 font-mono uppercase tracking-wide mb-2">Reply history</p>
+      <div className="space-y-2">
+        {replies.map(reply => (
+          <div key={`${reply.at}-${reply.channel}`} className="bg-zinc-950/70 border border-zinc-800 rounded-lg px-3 py-2">
+            <p className="text-[10px] font-mono text-zinc-500">
+              {new Date(reply.at).toLocaleString()} · {replyChannelLabel(reply.channel)}
+              {reply.status ? ` · ${reply.status.replace('_', ' ')}` : ''}
+            </p>
+            <p className="text-xs text-zinc-200 mt-1 whitespace-pre-wrap">{reply.message}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ReplyPanel({
+  submission,
+  message,
+  channel,
+  status,
+  acting,
+  error,
+  onMessage,
+  onChannel,
+  onStatus,
+  onSend,
+  onCancel,
+}: {
+  submission: ContactSubmission
+  message: string
+  channel: ReplyChannel
+  status: '' | 'in_progress' | 'resolved'
+  acting: boolean
+  error: string
+  onMessage: (value: string) => void
+  onChannel: (value: ReplyChannel) => void
+  onStatus: (value: '' | 'in_progress' | 'resolved') => void
+  onSend: () => void
+  onCancel: () => void
+}) {
+  const inAppDisabled = !submission.user_id
+  const modes: { id: ReplyChannel; label: string; disabled: boolean }[] = [
+    { id: 'in-app', label: 'In-app', disabled: inAppDisabled },
+    { id: 'email', label: 'Email', disabled: !submission.email },
+    { id: 'both', label: 'Both', disabled: inAppDisabled || !submission.email },
+  ]
+  return (
+    <div className="mt-3 bg-zinc-950/50 border border-zinc-800 rounded-xl p-3 space-y-3">
+      <div className="flex gap-1.5 flex-wrap">
+        {modes.map(mode => (
+          <button
+            key={mode.id}
+            type="button"
+            disabled={mode.disabled}
+            onClick={() => onChannel(mode.id)}
+            className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors disabled:opacity-30 disabled:cursor-not-allowed ${
+              channel === mode.id
+                ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
+                : 'border-zinc-700 text-zinc-500 hover:text-zinc-300'
+            }`}
+          >
+            {mode.label}
+          </button>
+        ))}
+      </div>
+      {inAppDisabled && (
+        <p className="text-[11px] text-zinc-500">No linked account — in-app replies stay off. Email still sends if this submission has an address.</p>
+      )}
+      <textarea
+        value={message}
+        onChange={e => onMessage(e.target.value)}
+        placeholder={channel === 'email' ? 'Email reply…' : channel === 'in-app' ? 'Message to show on the dashboard…' : 'Reply by dashboard notification and email…'}
+        rows={3}
+        className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-white text-xs resize-none focus:outline-none focus:border-sky-500/60 placeholder:text-zinc-600"
+      />
+      <div className="flex items-center gap-2 flex-wrap">
+        <label className="text-[10px] text-zinc-500 font-mono uppercase tracking-wide">On send</label>
+        <select
+          value={status}
+          onChange={e => onStatus(e.target.value as '' | 'in_progress' | 'resolved')}
+          className="bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-1.5 text-white text-xs focus:outline-none focus:border-sky-500/60"
+        >
+          <option value="">Leave status</option>
+          <option value="in_progress">Mark in progress</option>
+          <option value="resolved">Mark resolved</option>
+        </select>
+        <div className="flex gap-1.5 ml-auto">
+          <button
+            onClick={onCancel}
+            className="text-[11px] px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-500 hover:text-zinc-300 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={onSend}
+            disabled={acting || !message.trim()}
+            className="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black transition-colors disabled:opacity-40"
+          >
+            {acting ? '…' : 'Send reply'}
+          </button>
+        </div>
+      </div>
+      {error && <p className="text-xs text-red-400">{error}</p>}
+    </div>
+  )
 }
 
 export default function MissionControlPage() {
@@ -187,6 +401,7 @@ export default function MissionControlPage() {
   const [token, setToken] = useState<string | null>(null)
 
   const [screenshotUrls, setScreenshotUrls] = useState<Record<string, string>>({})
+  const [screenshotMissing, setScreenshotMissing] = useState<Record<string, boolean>>({})
   const [acting, setActing] = useState<string | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editClaim, setEditClaim] = useState('')
@@ -215,6 +430,9 @@ export default function MissionControlPage() {
   const [usersTierFilter, setUsersTierFilter] = useState('all')
   const [usersFlaggedOnly, setUsersFlaggedOnly] = useState(false)
   const [usersSort, setUsersSort] = useState<{ col: keyof UserRow; dir: 'asc' | 'desc' }>({ col: 'joined', dir: 'desc' })
+  const [usersSearchInput, setUsersSearchInput] = useState('')
+  const [usersQuery, setUsersQuery] = useState('')
+  const usersQueryRef = useRef('')
   const [unflagActing, setUnflagActing] = useState<string | null>(null)
   const [messagePanelId, setMessagePanelId] = useState<string | null>(null)
   const [messageInputs, setMessageInputs] = useState<Record<string, string>>({})
@@ -245,6 +463,9 @@ export default function MissionControlPage() {
   const [contactNotifyInputs, setContactNotifyInputs] = useState<Record<string, string>>({})
   const [contactNotifyActing, setContactNotifyActing] = useState<string | null>(null)
   const [contactNotifySent, setContactNotifySent] = useState<Record<string, boolean>>({})
+  const [contactReplyChannel, setContactReplyChannel] = useState<Record<string, ReplyChannel>>({})
+  const [contactReplyStatus, setContactReplyStatus] = useState<Record<string, '' | 'in_progress' | 'resolved'>>({})
+  const [contactReplyError, setContactReplyError] = useState<Record<string, string>>({})
 
   // ── Feedback state ───────────────────────────────────────────────────────────
   const [buddyFeedback, setBuddyFeedback] = useState<BuddyFeedback[]>([])
@@ -280,17 +501,6 @@ export default function MissionControlPage() {
     if (!res.ok) { setStatsError('Failed to load stats.'); return }
     const data = await res.json()
     setStats(data)
-
-    const urls: Record<string, string> = {}
-    for (const sub of (data.submissions ?? []) as Submission[]) {
-      if (sub.screenshot_path) {
-        const { data: urlData } = await supabase.storage
-          .from('submission-screenshots')
-          .createSignedUrl(sub.screenshot_path, 3600)
-        if (urlData?.signedUrl) urls[sub.id] = urlData.signedUrl
-      }
-    }
-    setScreenshotUrls(urls)
   }, [router])
 
   const fetchAffiliates = useCallback(async (accessToken: string) => {
@@ -362,10 +572,20 @@ export default function MissionControlPage() {
     setPayoutDataLoading(null)
   }, [])
 
-  const fetchUsers = useCallback(async (accessToken: string, page = 0, tier = 'all', flagged = false) => {
+  const fetchUsers = useCallback(async (
+    accessToken: string,
+    opts: { page?: number; tier?: string; flagged?: boolean; q?: string; sort?: string; dir?: 'asc' | 'desc' } = {},
+  ) => {
     setUsersLoading(true)
-    const params = new URLSearchParams({ mode: 'users', page: String(page), tier })
-    if (flagged) params.set('flagged', 'true')
+    const params = new URLSearchParams({
+      mode: 'users',
+      page: String(opts.page ?? 0),
+      tier: opts.tier ?? 'all',
+      q: opts.q ?? '',
+      sort: opts.sort ?? 'joined',
+      dir: opts.dir ?? 'desc',
+    })
+    if (opts.flagged) params.set('flagged', 'true')
     const res = await fetch(`/api/admin/stats?${params.toString()}`, {
       headers: { Authorization: `Bearer ${accessToken}` },
     })
@@ -402,7 +622,7 @@ export default function MissionControlPage() {
       const notes: Record<string, string> = {}
       const statuses: Record<string, ContactStatus> = {}
       for (const s of list) {
-        notes[s.id] = s.admin_notes ?? ''
+        notes[s.id] = parseAdminNotes(s.admin_notes).notes
         statuses[s.id] = s.status as ContactStatus
       }
       setContactNotesInputs(notes)
@@ -446,21 +666,45 @@ export default function MissionControlPage() {
     setContactActing(null)
   }
 
-  async function handleContactNotify(userId: string, submissionId: string) {
+  function openUserInUsers(query: string) {
+    const next = query.trim()
+    usersQueryRef.current = next
+    setUsersSearchInput(next)
+    setUsersPage(0)
+    setUsersQuery(next)
+    setActiveTab('users')
+  }
+
+  async function handleContactReply(submission: ContactSubmission) {
     if (!token) return
-    const message = contactNotifyInputs[submissionId]?.trim()
+    const message = contactNotifyInputs[submission.id]?.trim()
     if (!message) return
-    setContactNotifyActing(submissionId)
-    const res = await fetch('/api/admin/notify', {
+    const channel = contactReplyChannel[submission.id] ?? defaultReplyChannel(submission)
+    const status = contactReplyStatus[submission.id] || null
+    setContactNotifyActing(submission.id)
+    setContactReplyError(prev => ({ ...prev, [submission.id]: '' }))
+    const res = await fetch('/api/contact/reply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ userId, message }),
+      body: JSON.stringify({ id: submission.id, message, channel, status }),
     })
+    const data = await res.json().catch(() => ({}))
     if (res.ok) {
-      setContactNotifySent(prev => ({ ...prev, [submissionId]: true }))
-      setContactNotifyInputs(prev => ({ ...prev, [submissionId]: '' }))
+      setContactSubmissions(prev =>
+        prev.map(s => s.id === submission.id ? { ...s, ...data.submission } : s)
+      )
+      if (data.submission?.status) {
+        setContactStatusInputs(prev => ({ ...prev, [submission.id]: data.submission.status }))
+      }
+      setContactNotifySent(prev => ({ ...prev, [submission.id]: true }))
+      setContactNotifyInputs(prev => ({ ...prev, [submission.id]: '' }))
       setContactNotifyPanelId(null)
-      setTimeout(() => setContactNotifySent(prev => ({ ...prev, [submissionId]: false })), 3000)
+      setTimeout(() => setContactNotifySent(prev => ({ ...prev, [submission.id]: false })), 3000)
+    } else {
+      setContactReplyError(prev => ({
+        ...prev,
+        [submission.id]: data.error || 'The reply was not sent.',
+      }))
     }
     setContactNotifyActing(null)
   }
@@ -470,12 +714,56 @@ export default function MissionControlPage() {
   }, [authorized, token, fetchStats])
 
   useEffect(() => {
+    if (activeTab !== 'submissions' || !stats) return
+    let cancelled = false
+    async function signSubmissionScreenshots() {
+      const urls: Record<string, string> = {}
+      const missing: Record<string, boolean> = {}
+      for (const sub of stats?.submissions ?? []) {
+        if (!sub.screenshot_path) continue
+        const { data: urlData, error } = await supabase.storage
+          .from('submission-screenshots')
+          .createSignedUrl(sub.screenshot_path, 3600)
+        if (error || !urlData?.signedUrl) missing[sub.id] = true
+        else urls[sub.id] = urlData.signedUrl
+      }
+      if (cancelled) return
+      setScreenshotUrls(urls)
+      setScreenshotMissing(missing)
+    }
+    signSubmissionScreenshots()
+    return () => { cancelled = true }
+  }, [activeTab, stats])
+
+  useEffect(() => {
     if (authorized && token && activeTab === 'affiliates') fetchAffiliates(token)
   }, [authorized, token, activeTab, fetchAffiliates])
 
   useEffect(() => {
-    if (authorized && token && activeTab === 'users') fetchUsers(token, 0, usersTierFilter, usersFlaggedOnly)
-  }, [authorized, token, activeTab]) // eslint-disable-line react-hooks/exhaustive-deps
+    const handle = setTimeout(() => {
+      const next = usersSearchInput.trim()
+      if (usersQueryRef.current === next) return
+      usersQueryRef.current = next
+      setUsersPage(0)
+      setUsersQuery(next)
+    }, 300)
+    return () => clearTimeout(handle)
+  }, [usersSearchInput])
+
+  useEffect(() => {
+    if (!(authorized && token && activeTab === 'users')) return
+    const handle = setTimeout(() => {
+      fetchUsers(token, {
+        page: usersPage,
+        tier: usersTierFilter,
+        flagged: usersFlaggedOnly,
+        q: usersQuery,
+        sort: usersSort.col,
+        dir: usersSort.dir,
+      })
+    }, 0)
+    return () => clearTimeout(handle)
+  }, [authorized, token, activeTab, usersPage, usersTierFilter, usersFlaggedOnly, usersQuery, usersSort, fetchUsers])
 
   useEffect(() => {
     if (authorized && activeTab === 'news') fetchNews()
@@ -741,29 +1029,8 @@ export default function MissionControlPage() {
     setNewsDeleteActing(null)
   }
 
-  function sortedUsers() {
-    return [...users].sort((a, b) => {
-      // Special-case rank: use RANK_PRIORITY map (R5=5...R1=1, NULL=0) and
-      // ALWAYS push NULL/unset to the bottom regardless of sort direction.
-      // Desc puts R5 first, asc puts R1 first; in both cases unset is last.
-      if (usersSort.col === 'rank') {
-        const av = a.rank ? (RANK_PRIORITY[a.rank] ?? 0) : 0
-        const bv = b.rank ? (RANK_PRIORITY[b.rank] ?? 0) : 0
-        if (av === 0 && bv === 0) return 0
-        if (av === 0) return 1   // unset always after ranked
-        if (bv === 0) return -1  // ranked always before unset
-        return usersSort.dir === 'asc' ? av - bv : bv - av
-      }
-
-      const av = a[usersSort.col] ?? ''
-      const bv = b[usersSort.col] ?? ''
-      if (av < bv) return usersSort.dir === 'asc' ? -1 : 1
-      if (av > bv) return usersSort.dir === 'asc' ? 1 : -1
-      return 0
-    })
-  }
-
   function handleSortCol(col: keyof UserRow) {
+    setUsersPage(0)
     setUsersSort(prev => prev.col === col
       ? { col, dir: prev.dir === 'asc' ? 'desc' : 'asc' }
       : { col, dir: 'desc' }
@@ -941,7 +1208,7 @@ export default function MissionControlPage() {
                 <div className="grid grid-cols-2 gap-3 mb-6 sm:grid-cols-4">
                   {[
                     { label: 'Total users', value: stats.totalUsers.toLocaleString(), delta: `+${stats.signupsThisWeek} this week`, up: true },
-                    { label: 'MRR', value: `$${stats.mrr.toLocaleString('en-US', { maximumFractionDigits: 0 })}`, delta: `+$${stats.foundingLtm} LTM`, up: true },
+                    { label: 'MRR', value: `$${stats.mrr.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, delta: `+$${stats.foundingLtm} LTM`, up: true },
                     { label: 'DAU today', value: stats.todayDau.toLocaleString(), delta: `${stats.totalUsers ? Math.round(stats.todayDau / stats.totalUsers * 100) : 0}% of base`, up: true },
                     { label: 'API spend (mo)', value: `$${stats.apiCostThisMonth.toFixed(2)}`, delta: 'est. from usage', up: false },
                   ].map(card => (
@@ -977,15 +1244,15 @@ export default function MissionControlPage() {
                     <p className="text-xs font-bold text-zinc-300 mb-1">DAU — last 7 days</p>
                     <p className="text-[11px] text-zinc-600 mb-3">Unique active users</p>
                     <div className="flex items-end gap-1.5 h-16">
-                      {(stats.dauSeries.length > 0 ? stats.dauSeries : Array(7).fill({ date: '', count: 0 })).map((d, i) => (
-                        <div key={i} className="flex-1 flex flex-col items-center gap-1">
+                      {dauChartBars(stats.dauSeries).map((d) => (
+                        <div key={d.date} className="flex-1 flex flex-col items-center gap-1">
                           <div
                             title={`${d.date}: ${d.count}`}
                             className="w-full bg-sky-500/60 hover:bg-sky-500 rounded-sm transition-colors"
                             style={{ height: `${Math.max(2, Math.round((d.count / maxDau) * 52))}px` }}
                           />
-                          <span className="text-[9px] text-zinc-700">
-                            {d.date ? new Date(d.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 2) : ''}
+                          <span className="text-[9px] text-zinc-500">
+                            {dauWeekday(d.date)}
                           </span>
                         </div>
                       ))}
@@ -997,7 +1264,7 @@ export default function MissionControlPage() {
                     <p className="text-[11px] text-zinc-600 mb-3">Subscribers + MRR</p>
                     {tierConfig.map(tier => {
                       const count = stats.tierCounts?.[tier.key] || 0
-                      const rev = tier.key === 'founding' ? `$${count * 99} LTM` : `$${(count * tier.mrr).toFixed(0)}/mo`
+                      const rev = tier.key === 'founding' ? `$${count * 99} LTM` : `$${(count * tier.mrr).toFixed(2)}/mo`
                       const barPct = Math.round((count / maxTierCount) * 100)
                       return (
                         <div key={tier.key} className="flex items-center gap-2 mb-2">
@@ -1107,6 +1374,11 @@ export default function MissionControlPage() {
                     alt="Submission screenshot"
                     className="max-w-full max-h-48 rounded-xl border border-zinc-800 mb-4 block"
                   />
+                )}
+                {sub.screenshot_path && screenshotMissing[sub.id] && (
+                  <p className="text-xs text-amber-500/90 border border-amber-900/50 bg-amber-950/40 rounded-lg px-3 py-2 mb-4">
+                    Screenshot unavailable
+                  </p>
                 )}
 
                 {editingId === sub.id ? (
@@ -1563,7 +1835,14 @@ export default function MissionControlPage() {
                 <p className="text-xs text-zinc-500 mt-0.5">{usersTotal} total · page {usersPage + 1}</p>
               </div>
               <button
-                onClick={() => token && fetchUsers(token, usersPage, usersTierFilter, usersFlaggedOnly)}
+                onClick={() => token && fetchUsers(token, {
+                  page: usersPage,
+                  tier: usersTierFilter,
+                  flagged: usersFlaggedOnly,
+                  q: usersQuery,
+                  sort: usersSort.col,
+                  dir: usersSort.dir,
+                })}
                 className="text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors"
               >
                 ↻ Refresh
@@ -1571,13 +1850,27 @@ export default function MissionControlPage() {
             </div>
 
             <div className="flex gap-2 mb-4 flex-wrap items-center">
+              <input
+                type="search"
+                value={usersSearchInput}
+                onChange={e => setUsersSearchInput(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key !== 'Enter') return
+                  const next = usersSearchInput.trim()
+                  usersQueryRef.current = next
+                  setUsersPage(0)
+                  setUsersQuery(next)
+                }}
+                placeholder="Search email, commander, or server"
+                className="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-1.5 text-white text-xs w-full sm:w-64 focus:outline-none focus:border-amber-500/60 placeholder:text-zinc-600"
+              />
               <div className="flex gap-1.5 flex-wrap">
                 {['all', 'free', 'pro', 'elite', 'founding', 'alliance'].map(t => (
                   <button
                     key={t}
                     onClick={() => {
+                      setUsersPage(0)
                       setUsersTierFilter(t)
-                      if (token) fetchUsers(token, 0, t, usersFlaggedOnly)
                     }}
                     className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors ${
                       usersTierFilter === t
@@ -1591,9 +1884,8 @@ export default function MissionControlPage() {
               </div>
               <button
                 onClick={() => {
-                  const next = !usersFlaggedOnly
-                  setUsersFlaggedOnly(next)
-                  if (token) fetchUsers(token, 0, usersTierFilter, next)
+                  setUsersPage(0)
+                  setUsersFlaggedOnly(prev => !prev)
                 }}
                 className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors ml-auto ${
                   usersFlaggedOnly
@@ -1625,6 +1917,7 @@ export default function MissionControlPage() {
                       <tr className="border-b border-zinc-800">
                         {[
                           { label: 'IGN / Email', col: 'ign' as keyof UserRow },
+                          { label: 'Server', col: 'server' as keyof UserRow },
                           { label: 'Tier', col: 'tier' as keyof UserRow },
                           { label: 'Rank', col: 'rank' as keyof UserRow },
                           { label: 'HQ', col: 'hq' as keyof UserRow },
@@ -1651,7 +1944,7 @@ export default function MissionControlPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {sortedUsers().map((u) => (
+                      {users.map((u) => (
                         <>
                           <tr
                             key={u.id}
@@ -1667,9 +1960,11 @@ export default function MissionControlPage() {
                                 <div>
                                   <p className="text-white font-medium text-xs">{u.ign !== '—' ? u.ign : u.email}</p>
                                   {u.ign !== '—' && <p className="text-zinc-600 text-[10px] font-mono">{u.email}</p>}
-                                  <p className="text-zinc-700 text-[10px]">S{u.server}</p>
                                 </div>
                               </div>
+                            </td>
+                            <td className="px-4 py-3 text-zinc-300 text-xs font-mono whitespace-nowrap">
+                              {u.server != null ? `S${u.server}` : <span className="text-zinc-700">—</span>}
                             </td>
                             <td className="px-4 py-3">
                               <div className="flex flex-col gap-1 items-start">
@@ -1692,9 +1987,9 @@ export default function MissionControlPage() {
                                 : <span className="text-zinc-700 text-xs">—</span>
                               }
                             </td>
-                            <td className="px-4 py-3 text-zinc-400 text-xs">{u.hq}</td>
+                            <td className="px-4 py-3 text-zinc-400 text-xs">{u.hq ?? '—'}</td>
                             <td className="px-4 py-3 text-zinc-500 text-[11px] font-mono whitespace-nowrap">
-                              {new Date(u.joined).toLocaleDateString()}
+                              {u.joined ? new Date(u.joined).toLocaleDateString() : '—'}
                             </td>
                             <td
                               className="px-4 py-3 text-[11px] font-mono whitespace-nowrap"
@@ -1781,7 +2076,7 @@ export default function MissionControlPage() {
                           </tr>
                           {messagePanelId === u.id && (
                             <tr key={`${u.id}-msg`} className="border-b border-zinc-800/50 bg-zinc-900/40">
-                              <td colSpan={11} className="px-4 py-3">
+                              <td colSpan={12} className="px-4 py-3">
                                 <div className="flex gap-2 items-start">
                                   <textarea
                                     value={messageInputs[u.id] ?? ''}
@@ -1823,22 +2118,14 @@ export default function MissionControlPage() {
                     <div className="flex gap-2">
                       <button
                         disabled={usersPage === 0}
-                        onClick={() => {
-                          const p = usersPage - 1
-                          setUsersPage(p)
-                          if (token) fetchUsers(token, p, usersTierFilter, usersFlaggedOnly)
-                        }}
+                        onClick={() => setUsersPage(usersPage - 1)}
                         className="text-xs px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         ← Prev
                       </button>
                       <button
                         disabled={(usersPage + 1) * 50 >= usersTotal}
-                        onClick={() => {
-                          const p = usersPage + 1
-                          setUsersPage(p)
-                          if (token) fetchUsers(token, p, usersTierFilter, usersFlaggedOnly)
-                        }}
+                        onClick={() => setUsersPage(usersPage + 1)}
                         className="text-xs px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         Next →
@@ -2033,8 +2320,11 @@ export default function MissionControlPage() {
                       {sub.status.replace('_', ' ')}
                     </span>
                     <span className="flex-1 text-sm text-zinc-300 truncate min-w-0">{sub.message}</span>
-                    <div className="flex-shrink-0 text-right ml-2">
-                      <p className="text-[11px] text-zinc-400 font-mono">{sub.email ?? '—'}</p>
+                    <div className="flex-shrink-0 text-right ml-2 max-w-[42%]">
+                      <p className="text-[11px] text-zinc-300 font-mono truncate">
+                        {sub.sender?.linked && sub.sender.commanderName ? `${sub.sender.commanderName} · ` : ''}
+                        {sub.email ?? '—'}
+                      </p>
                       <p className="text-[10px] text-zinc-600 font-mono">{new Date(sub.created_at).toLocaleDateString()}</p>
                     </div>
                     <span className="text-zinc-600 text-xs ml-1">{isExpanded ? '▲' : '▼'}</span>
@@ -2042,6 +2332,10 @@ export default function MissionControlPage() {
 
                   {isExpanded && (
                     <div className="px-5 pb-5 border-t border-zinc-800/60">
+                      <SenderCard
+                        submission={sub}
+                        onViewUser={() => openUserInUsers(sub.email || sub.user_id || sub.sender?.userId || '')}
+                      />
                       <div className="bg-zinc-950/60 rounded-xl p-4 mt-4 mb-4">
                         <p className="text-[10px] text-zinc-600 font-mono uppercase tracking-wide mb-2">Message</p>
                         <p className="text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap">{sub.message}</p>
@@ -2082,6 +2376,7 @@ export default function MissionControlPage() {
                           />
                         </div>
                       </div>
+                      <ReplyHistory notes={sub.admin_notes} />
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleContactUpdate(sub.id)}
@@ -2090,46 +2385,33 @@ export default function MissionControlPage() {
                         >
                           {contactActing === sub.id ? '…' : '💾 Save'}
                         </button>
-                        {sub.user_id && (
-                          <button
-                            onClick={() => setContactNotifyPanelId(contactNotifyPanelId === sub.id ? null : sub.id)}
-                            className={`px-4 py-2.5 rounded-xl border font-bold text-sm transition-colors ${
-                              contactNotifySent[sub.id]
-                                ? 'border-green-700/50 text-green-400'
-                                : contactNotifyPanelId === sub.id
-                                  ? 'border-sky-500/40 text-sky-400 bg-sky-500/5'
-                                  : 'border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500'
-                            }`}
-                          >
-                            {contactNotifySent[sub.id] ? '✓ Sent' : '✉ Notify User'}
-                          </button>
-                        )}
+                        <button
+                          onClick={() => setContactNotifyPanelId(contactNotifyPanelId === sub.id ? null : sub.id)}
+                          className={`px-4 py-2.5 rounded-xl border font-bold text-sm transition-colors ${
+                            contactNotifySent[sub.id]
+                              ? 'border-green-700/50 text-green-400'
+                              : contactNotifyPanelId === sub.id
+                                ? 'border-sky-500/40 text-sky-400 bg-sky-500/5'
+                                : 'border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500'
+                          }`}
+                        >
+                          {contactNotifySent[sub.id] ? '✓ Sent' : '✉ Reply'}
+                        </button>
                       </div>
-                      {contactNotifyPanelId === sub.id && sub.user_id && (
-                        <div className="mt-3 flex gap-2 items-start">
-                          <textarea
-                            value={contactNotifyInputs[sub.id] ?? ''}
-                            onChange={e => setContactNotifyInputs(prev => ({ ...prev, [sub.id]: e.target.value }))}
-                            placeholder="Message to show on the user's dashboard..."
-                            rows={2}
-                            className="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-white text-xs resize-none focus:outline-none focus:border-sky-500/60 placeholder:text-zinc-600"
-                          />
-                          <div className="flex flex-col gap-1.5">
-                            <button
-                              onClick={() => handleContactNotify(sub.user_id!, sub.id)}
-                              disabled={contactNotifyActing === sub.id || !contactNotifyInputs[sub.id]?.trim()}
-                              className="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black transition-colors disabled:opacity-40 whitespace-nowrap"
-                            >
-                              {contactNotifyActing === sub.id ? '…' : 'Send'}
-                            </button>
-                            <button
-                              onClick={() => setContactNotifyPanelId(null)}
-                              className="text-[11px] px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-500 hover:text-zinc-300 transition-colors"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        </div>
+                      {contactNotifyPanelId === sub.id && (
+                        <ReplyPanel
+                          submission={sub}
+                          message={contactNotifyInputs[sub.id] ?? ''}
+                          channel={contactReplyChannel[sub.id] ?? defaultReplyChannel(sub)}
+                          status={contactReplyStatus[sub.id] ?? ''}
+                          acting={contactNotifyActing === sub.id}
+                          error={contactReplyError[sub.id] ?? ''}
+                          onMessage={value => setContactNotifyInputs(prev => ({ ...prev, [sub.id]: value }))}
+                          onChannel={value => setContactReplyChannel(prev => ({ ...prev, [sub.id]: value }))}
+                          onStatus={value => setContactReplyStatus(prev => ({ ...prev, [sub.id]: value }))}
+                          onSend={() => handleContactReply(sub)}
+                          onCancel={() => setContactNotifyPanelId(null)}
+                        />
                       )}
                     </div>
                   )}
@@ -2230,8 +2512,10 @@ export default function MissionControlPage() {
                         <div className="px-4 pb-4 pt-1 border-t border-zinc-800/60 space-y-3">
                           <div>
                             <p className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest mb-2">Full Response</p>
-                            <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto">
-                              {fb.response_text || <span className="text-zinc-600 italic">no response text stored</span>}
+                            <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3 max-h-72 overflow-y-auto">
+                              {fb.response_text
+                                ? <SafeMarkdown text={fb.response_text} />
+                                : <span className="text-xs text-zinc-600 italic">no response text stored</span>}
                             </div>
                           </div>
                           <div className="flex items-center gap-4 text-[11px] font-mono text-zinc-600 pt-1">
