@@ -333,5 +333,11 @@ BATTLE PASS (~$9.99/season):
 - KEY ITEM: Profession Change Certificate (paid tier) — only free way to switch Engineer ↔ War Leader.
 - Hybrid strategy: start season as Engineer → use certificate → switch to War Leader for PvP.
 - Recommendation: BUY all tiers. Non-negotiable if spending anything.
+
+REMOVED PASSES — DO NOT RECOMMEND:
+- Custom Weekly Pass: removed from the game.
+- Special Training Pass: removed from the game.
+- Decorate Your Dreams: removed from the game.
+Do not put any of these in a spend plan. REPORTED BY CPT-HEDGE (unofficial).
 `.trim();
 }

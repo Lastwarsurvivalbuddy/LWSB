@@ -10,11 +10,14 @@
 export const BRICK_CONVERSION_RATES = `
 STORE CURRENCY → BRICKS CONVERSION RATES:
 - Black Market Cash:     1 cash = 1 brick  (reduced rate: 0.625 bricks/cash via special packs)
-- Glittering Coins:      1 coin = 10 bricks (reduced rate: 6.25 bricks/coin via special packs)
+- Glittering Coins:      1 coin = 10 bricks on Premium / Luxury / Supreme packs. Daily Freebie is 100 coins (free, once a day). Daily Mega Sale is 60 coins for Diamonds. Value Pack II and III are bought with Silver Bricks.
 - Bounty Voucher:        1 voucher = 8.333 bricks
 - Mobilization Coupons:  1 coupon = 50 bricks
 - Diamonds:              ~1 diamond = 1 brick (earned via gameplay/packs, not purchased directly)
-- Ammo (Bullseye Loot):  progression-based, cannot be purchased directly
+- Ammo (Bullseye Loot):  spent to play the event. Loot Special Ammo Pack II buys 10 ammo for 5,000 Silver Bricks, up to 5 per event.
+- Silver Bricks:         bought in the Crystal Shop. They redeem only in Bullseye Loot, Glittering Market, and Bounty Hunter Silver Brick packs.
+- Season Merit:          earned during the season. It cannot be purchased. Used in the Season Store.
+- Amethyst Crystal:      earned from the Crystal Factory, Crystal Boss, and VS Duel chests. It cannot be bought with bricks. Used in the Crystal Shop.
 - Courage Medal:         earned via Zombie Invasion gameplay, cannot be purchased
 - Alliance Points:       earned via alliance activities, cannot be purchased
 - Campaign Medals:       earned via Honorable Campaign, cannot be purchased
@@ -33,13 +36,14 @@ BLACK MARKET STORE:
 Currency: Black Market Cash (1 cash = 1 brick; reduced rate packs: 0.625 bricks/cash)
 Availability: Event-based (items marked "Event ∞ avail" are unlimited during active event)
 
-REDUCED RATE NOTE: Buying the Daily Special/Premium/Rare/Luxury/Supreme Black Market Cash Packs
+REDUCED RATE NOTE: Buying the Daily Special, Premium, and Rare Black Market Cash Packs
 gives you cash at a better-than-standard rate. At reduced rate, all prices are 37.5% cheaper.
-Always buy these daily packs first before spending in this store.
+Daily Luxury and Daily Supreme cash packs were removed. Always buy the remaining daily packs first.
 
 CURRENCY PACKS (daily, limited):
-- Daily Special Pack: 800 cash for 500 bricks (1.6 bricks/cash — BAD vs standard, use reduced rate)
-- Daily Supreme Pack: 10,000 cash × 3 for 10,000 bricks each
+- Daily Special Pack: 800 cash for 500 bricks (0.625 bricks/cash)
+- Daily Premium Pack: 1,000 cash for 1,000 bricks
+- Daily Rare Pack: 2,000 cash for 2,000 bricks
 
 TOP VALUE ITEMS (reduced rate prices, per item):
 - UR Hero Universal Shard: 60 bricks/shard ← BEST VALUE in this store
@@ -47,14 +51,14 @@ TOP VALUE ITEMS (reduced rate prices, per item):
 - Armament Core ×5: 150 bricks total / 30 bricks per core
 - Bond Badge: 500 bricks
 - Decoration Chest (UR): 600 bricks (reduced) / 1,000 bricks (standard)
-- Gear Blueprint (UR): 600 bricks (reduced) / 4,000 bricks per copy (standard — skip standard)
+- Gear Blueprint (UR): 600 bricks (discounted listing) / 800 bricks for 1 (standard listing)
 - Overlord Skill Badge ×2,000: 100 bricks / 0.05 bricks per badge (best badge source)
 - Skill Medal ×1,000: 100 bricks total / 0.1 bricks per medal
 
 STANDARD RATE ITEMS (skip unless no reduced rate available):
 - Skill Chip Choice Chest (UR): 4,000 bricks — very expensive, skip
 - Gorilla Overlord Shard ×5: 400 bricks / 80 bricks per shard
-- Gear Blueprint (UR) ×5: 4,000 bricks / 800 bricks per copy — skip at standard rate
+- Gear Blueprint (UR): 800 bricks for 1 on the standard listing (discounted listing is 600)
 - 1h Speed-up ×30: 800 bricks / 26.67 bricks per hour
 
 STRATEGIC NOTES:
@@ -72,16 +76,20 @@ TOTAL MOBILIZATION:
 Currency: Mobilization Coupons (1 coupon = 50 bricks — HIGH VALUE currency)
 Availability: Event-based
 
-CURRENCY PACKS (daily, limited):
-- Daily Sale Pack: 10 coupons for 500 bricks (50 bricks/coupon — standard rate)
-- Daily Supreme Pack: 200 coupons × 3 for 10,000 bricks each
+CURRENCY PACKS (per event, not daily):
+- Preparation Value Pack: 10 coupons for 500 bricks, ×1 per event
+- Preparation Premium Pack: 20 coupons for 1,000 bricks, ×1 per event
+- Preparation Rare Pack: 40 coupons for 2,000 bricks, ×1 per event
+- Preparation Deluxe Pack: 100 coupons for 5,000 bricks, ×2 per event
+- Preparation Super Pack: 200 coupons for 10,000 bricks, ×2 per event
+The old Daily Sale / Premium / Rare / Deluxe / Supreme names, and the Supreme ×3 limit, are gone.
 
 STORE MILESTONES (spend coupons to unlock — free bonus rewards):
 - 20 coupons spent: +20 Mobilization Coupons
-- 80 coupons spent: +40 Mobilization Coupons
+- 70 coupons spent: +40 Mobilization Coupons
 - 200 coupons spent: +100 Mobilization Coupons
+- 400 coupons spent: +5 Gear Blueprint (MR)
 - 600 coupons spent: +300 Mobilization Coupons
-- 2,000 coupons spent: +10 Gear Blueprint (MR) ← milestone worth pushing for
 
 TOP VALUE ITEMS (brick cost per item):
 - UR Hero Universal Shard ×10: 500 bricks / 50 bricks per shard ← MUST BUY daily (Value-tagged)
@@ -95,8 +103,8 @@ TOP VALUE ITEMS (brick cost per item):
 
 STRATEGIC NOTES:
 - UR Hero Universal Shards are the clear #1 priority here — Value-tagged, 50 bricks/shard
-- Resale items (Hero Choice Chest, EW Shard, Gorilla Shard) are cheap but limited to 800 avail
-- Push spending milestones when active — Gear Blueprint (MR) at 2,000 coupons is worth it
+- Resale items: Hero Choice Chest and EW Shard Choice Chest are ×400 per event; Gorilla Overlord Shard is ×300
+- The Gear Blueprint (MR) milestone is 5 blueprints at 400 coupons spent
 - Resource Choice Chest (SSR): only 1 brick — essentially free filler, grab it
 `;
 
@@ -108,43 +116,46 @@ GLITTERING MARKET:
 Currency: Glittering Coins (1 coin = 10 bricks; reduced rate: 6.25 bricks/coin)
 Availability: Event-based
 
-REDUCED RATE NOTE: Daily Mega Sale Glitter Coin Pack is FREE (uses Diamonds, not Bricks).
-Buy this every day without fail — it's 60 free coins daily.
-Daily Value Pack: 80 coins for 500 bricks (6.25 bricks/coin — matches reduced rate).
+FREE COINS: Daily Freebie is 100 Glittering Coins, once per day, at no brick cost.
+Daily Mega Sale Glitter Coin Pack is 60 coins for Diamonds (not bricks). Buy both every day.
+Daily Value and Daily Special coin packs were removed.
 
-CURRENCY PACKS (daily):
-- Daily Mega Sale Pack: 60 coins — FREE (Diamonds currency, not Bricks) ← NEVER MISS
-- Daily Value Pack: 80 coins for 500 bricks
-- Daily Supreme Pack: 1,000 coins × 50 for 10,000 bricks each
+CURRENCY PACKS:
+- Daily Freebie: 100 coins, ×1 per day — FREE
+- Daily Mega Sale: 60 coins, ×1 per day — Diamonds
+- Glitter Coin Value Pack II: 80 coins for 5,000 Silver Bricks, ×6 per event
+- Glitter Coin Value Pack III: 100 coins for 10,000 Silver Bricks, ×15 per event
+- Premium Glitter Coin Pack: 200 coins for 2,000 bricks, ×5 per event
+- Luxury Glitter Coin Pack: 500 coins for 5,000 bricks, ×2 per event
+- Supreme Glitter Coin Pack: 1,000 coins for 10,000 bricks, ×2 per event
 
 STORE MILESTONES (spend coins to unlock):
 - 100 coins: UR Hero Universal Shard ×10
 - 400 coins: Decoration Chest (UR) ×1
 - 1,000 coins: Lv 5 Drone Component Choice Chest ×1
-- 4,000 coins: Drone Parts ×200
-- 10,000 coins: Universal Decor Component ×1,000
+- 2,500 coins: Drone Parts ×150
+- 4,000 coins: Universal Decor Component ×1,000
 
 TOP VALUE ITEMS (Offer-tagged items are daily limited, best rates):
-- Hero Choice Chest (Offer, Daily ×1): 60 bricks per chest ← MUST BUY daily
+- Hero Choice Chest (Offer, Daily ×1): 60 Glittering Coins / 600 bricks ← MUST BUY daily
 - Dielectric Ceramic (Offer, Daily ×1): 40 bricks / 0.4 bricks per ceramic ← excellent
 - Luxury Choice Chest (Offer, Daily ×1): 1,000 bricks (5 choices) ← situational
 - Armament Core ×10: 400 bricks / 40 bricks per core (Event ×100 avail)
-- Gear Blueprint (MR) — Rare Event ×10: 3,000 bricks / 300 bricks per copy
-- Gear Blueprint (UR) ×1: 600 bricks (Event ×150 avail) ← great rate, buy all
-- Dielectric Ceramic ×100: 600 bricks / 6 bricks per ceramic (Event ×200 avail)
+- Gear Blueprint (MR) — Rare Event ×5: 3,000 bricks / 300 bricks per copy
+- Gear Blueprint (UR) ×1: 600 bricks (Event ×50 avail) ← great rate
+- Dielectric Ceramic ×100: 600 bricks / 6 bricks per ceramic (Event ×100 avail)
 - Valor Badge ×100: 500 bricks / 5 bricks per badge (Event ×200 avail)
 - UR Hero Universal Shard: 100 bricks (Event ×300 avail)
 - Dual Propeller Base (Rare decoration): 40,000 bricks ← cosmetic, endgame spenders only
 - Tower of Victory (Rare): 1,000 bricks (×81 avail)
 
-STANDARD RATE ITEMS (reduced rate = 37.5% cheaper — always buy currency packs first):
-- Skill Chip Choice Chest (UR): 3,000 bricks standard / lower at reduced rate
-
 STRATEGIC NOTES:
-- Free daily coin pack is non-negotiable — 60 coins = up to 600 bricks of value, free
-- Offer-tagged items reset daily — Hero Choice Chest (60 bricks) is cheapest hero chest in game
-- Gear Blueprint (UR) at 600 bricks is excellent — buy all 150 available during events
-- Skip: Armament Materials (0.01 bricks/item — not worth tracking), Skill Medals at standard rate
+- Daily Freebie (100 coins) is non-negotiable. The diamond Mega Sale (60 coins) is also free of bricks.
+- Offer-tagged items reset daily — Hero Choice Chest (60 coins / 600 bricks) is the daily hero chest
+- Gear Blueprint (UR) at 600 bricks is limited to 50 per event
+- Skill Chip Chest (SSR) ×10, Skill Chip Choice Chest (UR) ×3, Skill Chip Chest (UR) ×10
+- Resource Choice Chest (UR) is limited to 300 per event
+- Skip: Armament Materials (0.01 bricks/item — not worth tracking)
 `;
 
 // ─────────────────────────────────────────────
@@ -159,10 +170,16 @@ FREE CURRENCY:
 - Daily Free Bounty Bullet Pack: 10 bullets × 2 — FREE ← collect daily without fail
 - Daily Mega Sale Bounty Bullet: 20 bullets × 4 — FREE (uses Diamonds) ← FREE, always buy
 
+BULLET PACKS:
+- Bounty Bullet Value Pack II: 80 bullets for 5,000 Silver Bricks, ×6 per event
+- Bounty Bullet Value Pack III: 100 bullets for 10,000 Silver Bricks, ×6 per event
+- Daily Premium: 200 bullets for 2,000 bricks, ×1 per day
+- Daily Luxury: 500 bullets for 5,000 bricks, ×1 per day
+Daily Value, Daily Special, and Daily Supreme bullet packs were removed.
+
 WANDERING MERCHANT (secondary vendor, appears during event):
-- Small Pack: 120 vouchers for 1,000 bricks (8.33 bricks/voucher)
-- Large Pack: 600 vouchers for 5,000 bricks (8.33 bricks/voucher)
-Buy these if you need vouchers and the event is active.
+- One pack: 120 Bounty Vouchers for 1,000 bricks
+The old large 600-voucher pack is gone.
 
 STORE MILESTONES (spend vouchers to unlock):
 - 300 vouchers: Luxury Choice Chest ×1
@@ -173,11 +190,11 @@ STORE MILESTONES (spend vouchers to unlock):
 
 TOP VALUE ITEMS (brick cost per item):
 - Lv 5 Drone Component Chest (Must Buy, Daily ×1): 666.67 bricks ← PRIORITY daily buy
-- Bond Badge ×10 (Must Buy, Event ×5): 3,750 bricks / 375 bricks per badge ← PRIORITY
-- Training Certificate ×10 (Offer, Event ×100): 166.67 bricks / 16.67 bricks per cert
-- Drone Parts ×10 (Offer, Event ×200): 183.33 bricks / 18.33 bricks per part
-- Lv 5 Drone Component Choice Chest (Offer, Event ×20): 1,833.33 bricks per chest
-- UR Hero Universal Shard ×10 (Event ×50): 666.67 bricks / 66.67 bricks per shard
+- Bond Badge ×10 (Must Buy, Event ×2): 3,750 bricks / 375 bricks per badge ← PRIORITY
+- Training Certificate ×10 (Offer, Event ×50): 166.67 bricks / 16.67 bricks per cert
+- Drone Parts ×10 (Offer, Event ×100): 183.33 bricks / 18.33 bricks per part
+- Lv 5 Drone Component Choice Chest (Offer, Event ×10): 1,833.33 bricks per chest
+- UR Hero Universal Shard ×10 (Event ×20): 666.67 bricks / 66.67 bricks per shard
 - Valor Badge ×10 (Event ×100): 416.67 bricks / 4.17 bricks per badge
 - 1h Speed-up ×10 (Event ×50): 166.67 bricks / 16.67 per hour
 
@@ -186,7 +203,7 @@ STRATEGIC NOTES:
 - Lv 5 Drone Component Chest (daily Must Buy) is the #1 priority — 666 bricks for a Lv5 chest
 - Bond Badges (Must Buy tag): expensive but Bond Badges are scarce — buy if you need them
 - Training Certificates at 16.67 bricks each are excellent value — Offer avail is limited
-- Skill Medal ×1,000: 125 bricks / 0.125 per medal — low priority, just filler
+- Skill Medal ×1,000: 125 bricks / 0.125 per medal — Event ×150, low priority
 `;
 
 // ─────────────────────────────────────────────
@@ -198,32 +215,25 @@ Currency: Ammo (cannot be purchased directly — earned through Bullseye Loot ev
 Store Type: Progression/level-based — not a standard brick-purchasable store
 
 HOW IT WORKS:
-- Play Bullseye Loot event to earn Ammo
-- Daily packs let you buy Ammo with Bricks (see below), but the store itself is level-gated
-- Advancing levels unlocks milestone rewards — these are the real prizes
+- Ammo is the store currency and is spent by playing Bullseye Loot
+- The old daily ammo packs, including Daily Sale Ammo Pack, were removed
+- The only ammo pack is Loot Special Ammo Pack II
+- Progress is 5 rounds of 20 levels. Each round pays the same milestone rewards
 
-AMMO PACKS (daily, buy to progress faster):
-- Daily Sale Ammo Pack: 10 ammo for 500 bricks (50 bricks/ammo)
-- Daily Ammo Pack (R): 12 ammo for 1,000 bricks (83.3 bricks/ammo)
-- Daily Ammo Pack (SR): 24 ammo for 2,000 bricks (83.3 bricks/ammo)
-- Daily Ammo Pack (SSR): 60 ammo for 5,000 bricks (83.3 bricks/ammo)
-- Daily Ammo Pack (UR): 120 ammo × 5 for 10,000 bricks each (83.3 bricks/ammo)
+AMMO PACK:
+- Loot Special Ammo Pack II: 10 ammo for 5,000 Silver Bricks, up to 5 per event
 
-LEVEL MILESTONE REWARDS (free, unlocked by reaching level):
-- Level 5: Upgrade Ore ×2,000
-- Level 10: Upgrade Ore ×4,000
-- Level 20: Upgrade Ore Lucky Chest ×8
-- Level 30: Gear Boost Choice Chest ×5
-- Level 40: Gear Boost Choice Chest ×5
-- Level 60: Gear Boost Choice Chest ×10
-- Level 80: Gear Boost Choice Chest ×10
-- Level 100: Gear Blueprint (MR) ×10 ← MAJOR milestone
+LEVEL MILESTONE REWARDS (each of the 5 rounds):
+- Level 5: Upgrade Ore ×1,000
+- Level 10: Upgrade Ore Lucky Chest ×2
+- Level 15: Gear Boost Choice Chest ×6
+- Level 20: Gear Blueprint (MR) ×2
+Five rounds therefore pay 10 Gear Blueprint (MR) in total, split across the rounds instead of one level-100 payout.
 
 STRATEGIC NOTES:
-- Push for Level 100 milestone — 10× MR Gear Blueprints is exceptional free value
-- Daily Sale Ammo Pack (50 bricks/ammo) is far cheaper than other daily packs — buy it first
-- Mid/late game: Gear Boost Choice Chests start at Level 30 — worth pushing to at least Level 40
-- F2P players: use only free ammo from gameplay, save bricks
+- Plan around the 20-level rounds. Level 20 of a round is the Mythic blueprint step for that round
+- Ammo from Loot Special Ammo Pack II costs Silver Bricks, not the old 500-brick daily pack
+- F2P players can still play with ammo earned in the event and skip the Silver Brick pack
 `;
 
 // ─────────────────────────────────────────────
@@ -232,66 +242,43 @@ STRATEGIC NOTES:
 export const STORES_MALL = `
 MALL:
 Currency: Bricks (direct brick purchase — no intermediate currency)
-Reset: Items reset Daily, Weekly, or have longer timers as noted
+Reset: Weekly Deals and Weekly Passes. Daily Sale, Daily Must-buy, and Pack Store were removed.
 
-DAILY SALE — HERO/EW SHARDS (1 per hero per day):
-Exclusive Weapon Shard bundles (per hero):
-- 2x EW Shard: 100 bricks (50 bricks/shard)
-- 3x EW Shard: 200 bricks (66.67 bricks/shard)
-- 5x EW Shard: 400 bricks (80 bricks/shard)
-- 10x EW Shard (Take All): 500 bricks (50 bricks/shard) ← BEST rate for EW Shards
+REMOVED FROM THE MALL:
+- Daily Sale hero and exclusive-weapon shard bundles, including the Take All 10x packs
+- Daily Must-buy packs (training, drone chip, valor, drone parts, decoration, speed-ups, resource packs)
+- Pack Store (Fast Growth, Overlord Training, Drone Parts, Drone Component, Hero Growth, Tech Boost, Decoration Collection, Gear Progression, Military Training, Moonlight, Survivor Recruit)
+- Weekly Profession EXP Pack, Weekly Decoration Collection, and Stamina Special Offer Pack
 
-UR Hero Universal Shard bundles (per hero):
-- 2x Shards: 100 bricks (50 bricks/shard)
-- 3x Shards: 200 bricks (66.67 bricks/shard)
-- 5x Shards: 400 bricks (80 bricks/shard)
-- 10x Shards (Take All): 500 bricks (50 bricks/shard) ← matches best rate
-
-DAILY MUST-BUY PACKS (500 bricks each — always available):
-- Overlord Training Pack: Training Certificate ×30 @ 16.67 bricks/cert ← excellent
-- Daily Drone Skill Chip: Skill Chip Chest (SSR) ×1 @ 500 bricks ← situational
-- Valor Badge Pack: 50 Valor Badges @ 10 bricks/badge ← good value
-- Drone Parts Pack: 20 Drone Parts @ 25 bricks/part
-- Universal Speed-up Pack: 5m Speed-up ×180 @ 2.78 bricks per 5m ← best speed buy in Mall
-- Value Food/Iron/Coin Pack: Resource Chest (UR) ×8 @ 62.5 bricks/chest each
-
-WEEKLY DEALS (reset weekly, limited quantity):
-- Armament Research Special (×4): 5,000 bricks — 100 Armament Core @ 50 bricks/core + 180K Armament Materials @ 0.028 bricks/mat ← PRIORITY weekly buy
-- Training Certificate Pack (×4): 5,000 bricks — 180 certs @ 27.78 bricks/cert + 30K Guidebooks
-- Bond Badge Pack (×1): 5,000 bricks — 10 Bond Badges @ 500 bricks/badge
-- Universal Overlord Shard Pack (×2): 5,000 bricks — 40 Universal Overlord Shards @ 125 bricks/shard
-- Drone Component (×6): 5,000 bricks — 1 Lv5 Drone Component Choice Chest @ 5,000 bricks ← expensive but rare
-- Weekly Drone Skill Chip (×10): 5,000 bricks — 1 Skill Chip Chest (UR) @ 5,000 bricks
-- Universal EW Shard (×2): 10,000 bricks — 80 Universal EW Shards @ 125 bricks/shard ← endgame only
-- Valor Badge (×5): 10,000 bricks — 1,000 Valor Badges @ 10 bricks/badge + 1,200 Research Speed-ups
+WEEKLY DEALS (reset weekly):
 - Oil Special Offer (×5): 2,000 bricks — 40×10K Oil @ 50 bricks per 10K oil
+- Valor Badge (×1): 10,000 bricks — 1,000 Valor Badges @ 10 bricks/badge + 1,200 Research Speed-ups
+- Armament Research Special (×1): 5,000 bricks — 100 Armament Core @ 50 bricks/core + 180K Armament Materials
+- Training Certificate Pack (×1): 5,000 bricks — 180 certs + 30K Guidebooks
+- Base Upgrade (×1): 2,000 bricks — 5m Speed-up ×180
+- Bond Badge Pack (×1): 5,000 bricks — 10 Bond Badges @ 500 bricks/badge
+- Universal Overlord Shard Pack (×1): 5,000 bricks — 40 Universal Overlord Shards + 8,000 Overlord Skill Badges
+- Drone Component (×1): 5,000 bricks — Lv5 Choice Chest, Lv5 Chest, and 3 Lv3 Chests
+- Drone Parts (×2): 5,000 bricks — 150 Drone Parts + 40 Battle Data 10K
+- Weekly Drone Skill Chip (×1): 5,000 bricks — Skill Chip Chests UR / SSR / R
+- Universal Exclusive Weapon Shard (×1): 10,000 bricks — 80 shards
 
 WEEKLY PASSES (×1 each, resets weekly):
-- Take All Weekly Pass: 2,000 bricks — Armament Core ×84 + Drone Parts ×105 + Lv4 Drone Component ×7 + Hero EXP Chest (UR) ×2 + Coin Chest (UR) ×2 ← BEST weekly value, buy always
+- Take All Weekly Pass: 2,000 bricks — Armament Core ×84 + Drone Parts ×105 + Lv4 Drone Component ×7 + Hero EXP Chest (UR) ×21 + Coin Chest (UR) ×21 ← BEST weekly value, buy always
 - Armament Core Weekly Pass (S4): 500 bricks — 84 cores @ 5.95 bricks/core ← EXCELLENT
 - Drone Parts Weekly Pass (S1): 500 bricks — 105 parts @ 4.76 bricks/part ← EXCELLENT
 - Drone Components Weekly Pass (S2): 500 bricks — 7 Lv4 Component Chests @ 71.43 bricks/chest
-- EXP/Coin Weekly Passes: 500 bricks each — 2 UR chests @ 250 bricks/chest
-
-PACK STORE (daily resets, 500 bricks each unless noted):
-- Fast Growth Pack: 5m Speed-up ×60 + Resource Chests ×4
-- Overlord Training Pack: Training Guidebook ×4,000 @ 0.125 bricks/guidebook ← bulk guidebooks
-- Drone Parts Pack: 10 Drone Parts + 3 Battle Data 10K @ 50 bricks/part
-- Drone Component Pack: 2 Lv3 Drone Component Chests @ 250 bricks/chest
-- Hero Growth Pack: 5 Hero Tickets + 4 Hero EXP Chests (SR) + 750 Skill Medals
-- Gear Progression Pack: 1,000 Upgrade Ore + 30 Synthetic Resin @ 0.5 bricks/ore
-- Decoration Collection: 900 Universal Decor Components for 10,000 bricks @ 11.11 bricks/component
-- Moonlight Pack (2-week reset): 10 UR Hero Universal Shards + 10 SSR Resource Chests + 1,000 Upgrade Ore @ 500 bricks ← excellent value
+- EXP Weekly Pass and Coin Weekly Pass: 500 bricks each — 21 UR chests
 
 STRATEGIC NOTES:
 Priority order for weekly Mall buys:
 1. Take All Weekly Pass (2,000 bricks) — always buy, best overall value
 2. Armament Core Weekly Pass / Drone Parts Weekly Pass (500 bricks each) — buy every week
-3. Armament Research Special (5,000 bricks × 4) — Armament Core source if you need them
-4. Daily EW Shard and UR Hero Shard (10x packs, 500 bricks) — buy for heroes you're building
+3. Armament Research Special (5,000 bricks, ×1 per week) — Armament Core source if you need them
+4. Do not look for Daily Sale, Daily Must-buy, or Pack Store offers. Those groups were removed.
 
-F2P note: Focus on weekly passes (low brick cost, high value items). Skip cosmetic packs.
-Investor note: The weekly passes alone are non-negotiable. Also buy Drone Component and Universal EW Shard weeklies at endgame.
+F2P note: Focus on weekly passes (low brick cost, high value items).
+Investor note: The weekly passes are the standing Mall buys. Drone Component is ×1 per week and Universal Exclusive Weapon Shard is ×1 per week.
 `;
 
 // ─────────────────────────────────────────────
@@ -425,7 +412,8 @@ ALL ITEMS (Alliance Point prices, weekly availability):
 - Universal Overlord Shard ×5 (×5 avail): 2,000 AP each ← HIGH PRIORITY
 - Survivor Recruitment Ticket ×30 (×30 avail): 2,000 AP each
 - Armament Materials ×2,000 (×10 avail): 1,000 AP / 0.5 AP per mat
-- Hero Shards (Violet, Sarah, Scarlett, Mason) ×30 each: 1,000 AP each ← Season 1/2 priority
+- Armament Core (×5 avail): 2,000 AP each
+- Hero Shards (Violet, Sarah, Scarlett, Mason, Venom) ×30 each: 1,000 AP each ← Season 1/2 priority for the hero shards
 - Drone Parts (×30 avail): 1,000 AP each
 - Lv1 Drone Component Chest (×20 avail): 1,000 AP each
 - Skill Chip Chest (SR) ×5: 4,000 AP each
@@ -443,6 +431,7 @@ ALL ITEMS (Alliance Point prices, weekly availability):
 - Speed-ups (1h/8h Construction/Training/Healing/Research): 900–6,000 AP range
 - Transfer Ticket (×3 avail): 4,000 AP each
 - Survivor's Token ×2,500: 1 AP each ← effectively free, grab them all
+- Stamina (50) (×5 avail): 2,000 AP each
 
 PRIORITY PURCHASE ORDER:
 1. UR Hero Universal Shards — 3,000 AP each, buy all 5
@@ -523,6 +512,7 @@ ALL ITEMS (Honor Point prices):
 - Resource Choice Chest (UR) ×100 avail: 4,000 HP each
 - Hero Recruitment Ticket ×100 avail: 2,000 HP each
 - Emote: Victory Fest / Let's Celebrate: 100,000 HP each ← cosmetic only, skip
+- Stamina (50) ×50 avail: 1,000 HP each — buy only after Gear Blueprint (UR) for the month
 
 PRIORITY PURCHASE ORDER:
 1. Gear Blueprint (UR) — 10,000 HP each, buy all 50 available ← MANDATORY every month
@@ -562,11 +552,43 @@ RULE: Always use coins for donations — never diamonds unless absolutely necess
 // ─────────────────────────────────────────────
 // SEASON STORE
 // ─────────────────────────────────────────────
+export const STORES_CRYSTAL = `
+CRYSTAL SHOP:
+Currency: Amethyst Crystal (cannot be bought with bricks)
+Location: Crystal Factory, during the Crystal Event. Limits reset on the 1st of each month.
+REPORTED BY CPT-HEDGE (unofficial).
+
+ITEMS:
+- Gold Bricks: 500 for 5,000 Amethyst, ×24 per month
+- Weekly Pass [Take All] Voucher: 20,000 Amethyst, ×2 per month
+- Advanced Battle Pass Voucher I: 5,000 Amethyst, ×4 per month
+- Premium Battle Pass Voucher I: 20,000 Amethyst, ×2 per month
+- Silver Bricks: 5,000 for 5,000 Amethyst, ×50 per month. Silver Bricks only redeem in Bullseye Loot, Glittering Market, and Bounty Hunter Silver Brick packs.
+- Total Mobilization Pack Voucher: 5,000 Amethyst, ×20 per month
+- 100 Diamonds: 500 Amethyst, ×80 per month
+- 1h Speed-up: 2,000 Amethyst, ×100 per month. Requires Crystal Factory Lv.20.
+The Mobilization Coupon is no longer sold here.
+`;
+
 export const STORES_SEASON = `
 SEASON STORE:
-Only available after Season 1 (The Crimson Plague) begins.
-Contains season-specific items tied to current season progression.
-Check store contents when entering each new season — items vary by season.
+Currency: Season Merit (earned during the season — it cannot be purchased)
+Reset: Refreshes at the start of every season
+REPORTED BY CPT-HEDGE (unofficial).
+
+PERMANENT ONE-TIME DECORATIONS:
+- Dominance Sanctuary: 1,000 Season Merit
+- Doomsday Castle, Glacial Palace, Solar Temple, Tenryū Palace, Tycoon's Mansion: 1,500 Season Merit each
+- Sandstorm Master: 200 Season Merit
+
+OTHER ITEMS:
+- Gear Blueprint (MR): 100 Season Merit, ×10
+- God of Judgment: 80 Season Merit, ×5
+- Throne of Blood: 40 Season Merit, ×5
+- S1 Skill Point: 50, ×5 (one-time). S2 Skill Point: 50, ×1 (one-time). S3, S4, and S5 Skill Points: 50, ×5 each (one-time)
+- Profession Change Certificate: 50 Season Merit, ×2
+- Profession Skill Reset Book: 10 Season Merit, ×5
+- UR Hero Badge: 50 Season Merit, ×1
 `;
 
 // ─────────────────────────────────────────────
@@ -576,12 +598,12 @@ export const STORES_CROSS_COMPARISON = `
 BEST SOURCES BY ITEM TYPE (lowest effective brick cost):
 
 UR HERO UNIVERSAL SHARD:
-- Glittering Market (Offer, daily ×1): 240 bricks ← cheapest daily
-- Total Mobilization (Value-tagged): 50 bricks/shard ← CHEAPEST when event active
-- Black Market (reduced rate): 60 bricks/shard
-- Mall (Take All 10x pack): 50 bricks/shard
+- Glittering Market (Offer, event ×20): 240 diamonds for 1 shard. There is also a 100-brick listing (event ×300)
+- Total Mobilization (Value-tagged, daily ×1): 50 bricks/shard ← CHEAPEST brick price when the event is active
+- Black Market (discounted): 60 bricks/shard
 - VIP Store: 300 diamonds/shard
 - Alliance Store: 3,000 AP/shard (use only after UR and Bond Badge purchased)
+- The Mall Daily Sale 10x shard packs were removed. Do not recommend them.
 
 ARMAMENT CORE:
 - Mall weekly pass: ~5.95 bricks/core (Armament Core Weekly Pass) ← CHEAPEST
@@ -591,13 +613,13 @@ ARMAMENT CORE:
 
 GEAR BLUEPRINT (UR):
 - Honor Store: ONLY free-to-play source — 10,000 HP/copy, buy all 50 monthly
-- Glittering Market: 600 bricks (reduced rate) or buy at event
-- Black Market: 600 bricks (reduced rate) or 4,000 bricks (standard — avoid)
+- Glittering Market: 600 bricks, event ×50
+- Black Market: 600 bricks on the discounted listing, or 800 bricks for 1 on the standard listing
 - Total Mobilization: 600 bricks (Event ×20 avail)
 
 BOND BADGE:
 - Black Market: 500 bricks (reduced rate) ← cheapest brick source
-- Bounty Hunter: 375 bricks/badge (Must Buy, Event ×5) ← CHEAPEST when available
+- Bounty Hunter: 375 bricks/badge (Must Buy, Event ×2) ← CHEAPEST when available
 - Alliance Store: 3,000 AP ← buy monthly
 - Honor Store: 12,000 HP ← secondary honor spend
 - VIP Store: 3,000 diamonds
@@ -605,7 +627,7 @@ BOND BADGE:
 LV 5 DRONE COMPONENT CHEST:
 - Bounty Hunter (Must Buy, daily ×1): 666.67 bricks ← buy daily
 - Glittering Market milestone: 1,000 coins (free milestone reward)
-- Mall weekly: 5,000 bricks (very expensive — only if you need it urgently)
+- Mall weekly Drone Component: 5,000 bricks, ×1 per week (expensive — only if you need it urgently)
 
 DRONE PARTS:
 - Mall Drone Parts Weekly Pass: 4.76 bricks/part ← CHEAPEST
@@ -617,10 +639,11 @@ TRAINING CERTIFICATE:
 - Bounty Hunter (Offer): 16.67 bricks/cert ← cheapest brick source
 - Zombie Invasion: 50 medals/cert
 - Campaign Store: 500 medals/cert (weekly reset)
-- Mall: 16.67 bricks/cert (Overlord Training daily pack)
+- The Mall Daily Must-buy Overlord Training pack was removed. Do not quote it as a certificate source.
 
 SPEED-UPS:
-- Mall Universal Speed-up Pack: 2.78 bricks per 5m ← cheapest mall source
+- The Mall Daily Must-buy Universal Speed-up Pack was removed
+- Mall Base Upgrade weekly deal: 180 × 5m Speed-up for 2,000 bricks (×1 per week)
 - VIP Store: 8 diamonds per 5m speed-up (weekly)
 - Never buy speed-ups in Black Market at standard rate
 
@@ -649,22 +672,22 @@ BUDGET SPENDERS ($10–50/month):
 - All F2P priorities above, plus:
 - Mall: Take All Weekly Pass (2,000 bricks) — non-negotiable weekly buy
 - Mall: Armament Core + Drone Parts Weekly Passes (500 bricks each)
-- Glittering Market: Daily free coin pack (FREE — never miss), Offer items
+- Glittering Market: Daily Freebie (100 coins, free) and the diamond Mega Sale (60 coins). Never miss either.
 - Black Market: Collect reduced rate currency packs daily; buy UR Hero Shards + Armament Cores
 
 MODERATE SPENDERS ($50–200/month):
 - All budget priorities above, plus:
 - Mall: Full weekly deal rotation (Armament Research Special, Training Certificate Pack)
 - Bounty Hunter: Lv5 Drone Component (daily Must Buy), Bond Badges
-- Glittering Market: Gear Blueprint (UR) at 600 bricks — buy all available during events
+- Glittering Market: Gear Blueprint (UR) at 600 bricks — up to 50 per event
 - Total Mobilization: UR Shards (50 bricks/shard), Gear Blueprints when event active
 
 INVESTOR / HIGH SPENDERS ($200+/month):
 - All moderate priorities above, plus:
-- Mall: Universal EW Shard weekly (10,000 bricks × 2), Drone Component weekly
-- Glittering Market: Push all milestone rewards, buy rare decorations if desired
-- Black Market: Full reduced rate + top standard rate items (Skill Chip Choice Chests)
-- Total Mobilization: Push all spending milestones including 2,000 coupon Gear Blueprint (MR) reward
+- Mall: Universal Exclusive Weapon Shard weekly (10,000 bricks, ×1) and Drone Component weekly (×1)
+- Glittering Market: Push milestone rewards. Drone Parts milestone is 150 parts at 2,500 coins, and Universal Decor Components are 1,000 at 4,000 coins.
+- Black Market: Discounted listings plus the standard Gear Blueprint (UR) at 800 for 1. Daily Luxury and Daily Supreme cash packs are gone.
+- Total Mobilization: The Gear Blueprint (MR) milestone is 5 blueprints at 400 coupons, not 10 at 2,000. Preparation packs are per event, not daily.
 `;
 
 // ─────────────────────────────────────────────
@@ -701,6 +724,8 @@ ${STORES_CAMPAIGN}
 ${STORES_HONOR}
 
 ${STORES_SEASON}
+
+${STORES_CRYSTAL}
 
 ${STORES_DONATION_RULES}
 
