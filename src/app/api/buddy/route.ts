@@ -16,6 +16,7 @@ import { getHealingSummary } from '@/lib/healingData';
 import { getApprovedSubmissions } from '@/lib/submissionData';
 import { incrementStreak } from '@/lib/streak';
 import { touchLastActive } from '@/lib/touchLastActive';
+import { liveServerFields } from '@/lib/serverCalendar';
 import { getEventDataSummary } from '@/lib/lwtEventData';
 import { getHotDealsSummary } from '@/lib/lwtHotDealsData';
 import { buildSeasonPromptSections } from '@/lib/seasonPrompt';
@@ -528,7 +529,9 @@ ${getSeason7UpcomingBlock()}
 You are Buddy — the personal AI commander coach for Last War: Survival. The player's profile hasn't loaded — give helpful general advice and ask them to check their profile settings. Keep responses concise, specific, and tactical. No fluff.`;
   }
 
-  const serverDay = profile.server_day ?? 'Unknown';
+  const calendar = liveServerFields(profile);
+  const serverDay = calendar.serverDay ?? 'Unknown';
+  const serverCalendar = calendar.label ?? 'Not on the server table';
   const squadPower = profile.squad_power_tier
     ? SQUAD_POWER_TIER_LABELS[profile.squad_power_tier as SquadPowerTier] ?? profile.squad_power_tier
     : 'Not set';
@@ -707,6 +710,7 @@ ${BATTLE_HQ_AWARENESS}
 - **Name:** ${profile.commander_name || 'Commander'}
 - **Server:** ${profile.server_number || 'Unknown'}
 - **Server Day:** ${serverDay}
+- **Server calendar:** ${serverCalendar}
 - **Season:** ${seasonDisplay}
 - **HQ Level:** ${profile.hq_level || 'Unknown'}
 - **Troop Tier:** ${troopTierDisplay[profile.troop_tier as string] ?? profile.troop_tier ?? 'Unknown'}

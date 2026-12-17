@@ -6,6 +6,7 @@ import '@/lib/env';
 // @/lib/supabase export in API routes. That export guards against window
 // being undefined and returns null on the server, breaking all auth calls.
 import { buildBattleReportSystemPrompt, BATTLE_REPORT_QUOTAS } from '@/lib/lwtBattleReportData';
+import { liveServerFields } from '@/lib/serverCalendar';
 
 function getServerSupabase() {
   return createClient(
@@ -45,6 +46,7 @@ interface ProfileRow {
   troop_tier: string | null;
   squad_power: number | null;
   server_day: number | null;
+  server_number: number | null;
   spend_style: string | null;
   hero_power: number | null;
   beginner_mode: boolean | null;
@@ -274,16 +276,22 @@ export async function POST(req: NextRequest) {
     // ── 5. Load player profile ───────────────────────────────
     const { data: profileData } = await getServerSupabase()
       .from('commander_profile')
-      .select('hq_level, troop_type, troop_tier, squad_power, server_day, spend_style, hero_power, beginner_mode')
+      .select('hq_level, troop_type, troop_tier, squad_power, server_day, server_number, spend_style, hero_power, beginner_mode')
       .eq('id', user.id)
       .maybeSingle() as { data: ProfileRow | null };
+
+    const calendar = liveServerFields({
+      server_number: profileData?.server_number,
+      server_day: profileData?.server_day,
+    });
 
     const playerProfile = {
       hq_level:     profileData?.hq_level     ?? undefined,
       troop_type:   profileData?.troop_type    ?? undefined,
       troop_tier:   profileData?.troop_tier    ?? undefined,
       squad_power:  profileData?.squad_power   ?? undefined,
-      server_day:   profileData?.server_day    ?? undefined,
+      server_day:   calendar.serverDay ?? undefined,
+      season_calendar: calendar.label,
       spend_style:  profileData?.spend_style   ?? undefined,
       hero_power:   profileData?.hero_power    ?? undefined,
       beginner_mode: profileData?.beginner_mode ?? false,

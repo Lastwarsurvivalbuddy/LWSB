@@ -30,6 +30,7 @@
 
 import type { SquadPowerTier, RankBucket, PowerBucket, KillTier } from '@/lib/profileTypes'
 import { SQUAD_POWER_TIER_LABELS, RANK_BUCKET_LABELS, KILL_TIER_TITLES } from '@/lib/profileTypes'
+import { withLiveServerDay } from '@/lib/serverCalendar'
 
 export type ActionPriority = 'critical' | 'high' | 'medium' | 'low'
 
@@ -143,7 +144,10 @@ export function getDuelDay(now: Date = new Date()): DuelDayResult {
 export interface CommanderProfile {
   hq_level: number
   commander_name?: string
-  server_day?: number
+  server_number?: number | string | null
+  server_day?: number | null
+  server_start_date?: string | null
+  computed_server_day?: number | null
   season?: number
   spend_style: string
   playstyle: string
@@ -418,7 +422,8 @@ function getBeginnerStrategicInsight(day: number, hq: number): string {
 //     season 1 → troop power-up day copy (includes Exclusive Weapon shards)
 //     season 2+ → Ghost Ops copy
 
-export function generateActionPlan(profile: CommanderProfile): ActionPlanResult {
+export function generateActionPlan(input: CommanderProfile): ActionPlanResult {
+  const profile = withLiveServerDay(input)
   if (profile.beginner_mode) {
     return generateBeginnerActionPlan(profile)
   }
