@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/serverCalendar.test.ts src/lib/onboardingSteps.test.ts src/lib/adminUsers.test.ts src/lib/contactReplyLog.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/serverCalendar.test.ts src/lib/onboardingSteps.test.ts src/lib/adminUsers.test.ts src/lib/contactReplyLog.test.ts src/lib/adminDau.test.ts src/lib/safeMarkdown.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.98.0",

@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { parseAdminNotes, replyChannelLabel, type ReplyChannel } from '@/lib/contactReplyLog'
+import SafeMarkdown from '@/components/SafeMarkdown'
 
 interface StatsData {
   totalUsers: number
@@ -194,6 +195,24 @@ function defaultReplyChannel(submission: ContactSubmission): ReplyChannel {
   return 'email'
 }
 
+function dauChartBars(series: { date: string; count: number }[]) {
+  if (series.length > 0) return series
+  const bars: { date: string; count: number }[] = []
+  const today = new Date()
+  for (let offset = 6; offset >= 0; offset--) {
+    const day = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()))
+    day.setUTCDate(day.getUTCDate() - offset)
+    bars.push({ date: day.toISOString().slice(0, 10), count: 0 })
+  }
+  return bars
+}
+
+function dauWeekday(date: string): string {
+  const parsed = new Date(`${date}T12:00:00Z`)
+  if (Number.isNaN(parsed.getTime())) return ''
+  return parsed.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).slice(0, 2)
+}
+
 function formatShortDate(value: string | null): string {
   if (!value) return '—'
   const date = new Date(value)
@@ -382,6 +401,7 @@ export default function MissionControlPage() {
   const [token, setToken] = useState<string | null>(null)
 
   const [screenshotUrls, setScreenshotUrls] = useState<Record<string, string>>({})
+  const [screenshotMissing, setScreenshotMissing] = useState<Record<string, boolean>>({})
   const [acting, setActing] = useState<string | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editClaim, setEditClaim] = useState('')
@@ -481,17 +501,6 @@ export default function MissionControlPage() {
     if (!res.ok) { setStatsError('Failed to load stats.'); return }
     const data = await res.json()
     setStats(data)
-
-    const urls: Record<string, string> = {}
-    for (const sub of (data.submissions ?? []) as Submission[]) {
-      if (sub.screenshot_path) {
-        const { data: urlData } = await supabase.storage
-          .from('submission-screenshots')
-          .createSignedUrl(sub.screenshot_path, 3600)
-        if (urlData?.signedUrl) urls[sub.id] = urlData.signedUrl
-      }
-    }
-    setScreenshotUrls(urls)
   }, [router])
 
   const fetchAffiliates = useCallback(async (accessToken: string) => {
@@ -703,6 +712,28 @@ export default function MissionControlPage() {
   useEffect(() => {
     if (authorized && token) fetchStats(token)
   }, [authorized, token, fetchStats])
+
+  useEffect(() => {
+    if (activeTab !== 'submissions' || !stats) return
+    let cancelled = false
+    async function signSubmissionScreenshots() {
+      const urls: Record<string, string> = {}
+      const missing: Record<string, boolean> = {}
+      for (const sub of stats?.submissions ?? []) {
+        if (!sub.screenshot_path) continue
+        const { data: urlData, error } = await supabase.storage
+          .from('submission-screenshots')
+          .createSignedUrl(sub.screenshot_path, 3600)
+        if (error || !urlData?.signedUrl) missing[sub.id] = true
+        else urls[sub.id] = urlData.signedUrl
+      }
+      if (cancelled) return
+      setScreenshotUrls(urls)
+      setScreenshotMissing(missing)
+    }
+    signSubmissionScreenshots()
+    return () => { cancelled = true }
+  }, [activeTab, stats])
 
   useEffect(() => {
     if (authorized && token && activeTab === 'affiliates') fetchAffiliates(token)
@@ -1177,7 +1208,7 @@ export default function MissionControlPage() {
                 <div className="grid grid-cols-2 gap-3 mb-6 sm:grid-cols-4">
                   {[
                     { label: 'Total users', value: stats.totalUsers.toLocaleString(), delta: `+${stats.signupsThisWeek} this week`, up: true },
-                    { label: 'MRR', value: `$${stats.mrr.toLocaleString('en-US', { maximumFractionDigits: 0 })}`, delta: `+$${stats.foundingLtm} LTM`, up: true },
+                    { label: 'MRR', value: `$${stats.mrr.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, delta: `+$${stats.foundingLtm} LTM`, up: true },
                     { label: 'DAU today', value: stats.todayDau.toLocaleString(), delta: `${stats.totalUsers ? Math.round(stats.todayDau / stats.totalUsers * 100) : 0}% of base`, up: true },
                     { label: 'API spend (mo)', value: `$${stats.apiCostThisMonth.toFixed(2)}`, delta: 'est. from usage', up: false },
                   ].map(card => (
@@ -1213,15 +1244,15 @@ export default function MissionControlPage() {
                     <p className="text-xs font-bold text-zinc-300 mb-1">DAU — last 7 days</p>
                     <p className="text-[11px] text-zinc-600 mb-3">Unique active users</p>
                     <div className="flex items-end gap-1.5 h-16">
-                      {(stats.dauSeries.length > 0 ? stats.dauSeries : Array(7).fill({ date: '', count: 0 })).map((d, i) => (
-                        <div key={i} className="flex-1 flex flex-col items-center gap-1">
+                      {dauChartBars(stats.dauSeries).map((d) => (
+                        <div key={d.date} className="flex-1 flex flex-col items-center gap-1">
                           <div
                             title={`${d.date}: ${d.count}`}
                             className="w-full bg-sky-500/60 hover:bg-sky-500 rounded-sm transition-colors"
                             style={{ height: `${Math.max(2, Math.round((d.count / maxDau) * 52))}px` }}
                           />
-                          <span className="text-[9px] text-zinc-700">
-                            {d.date ? new Date(d.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 2) : ''}
+                          <span className="text-[9px] text-zinc-500">
+                            {dauWeekday(d.date)}
                           </span>
                         </div>
                       ))}
@@ -1233,7 +1264,7 @@ export default function MissionControlPage() {
                     <p className="text-[11px] text-zinc-600 mb-3">Subscribers + MRR</p>
                     {tierConfig.map(tier => {
                       const count = stats.tierCounts?.[tier.key] || 0
-                      const rev = tier.key === 'founding' ? `$${count * 99} LTM` : `$${(count * tier.mrr).toFixed(0)}/mo`
+                      const rev = tier.key === 'founding' ? `$${count * 99} LTM` : `$${(count * tier.mrr).toFixed(2)}/mo`
                       const barPct = Math.round((count / maxTierCount) * 100)
                       return (
                         <div key={tier.key} className="flex items-center gap-2 mb-2">
@@ -1343,6 +1374,11 @@ export default function MissionControlPage() {
                     alt="Submission screenshot"
                     className="max-w-full max-h-48 rounded-xl border border-zinc-800 mb-4 block"
                   />
+                )}
+                {sub.screenshot_path && screenshotMissing[sub.id] && (
+                  <p className="text-xs text-amber-500/90 border border-amber-900/50 bg-amber-950/40 rounded-lg px-3 py-2 mb-4">
+                    Screenshot unavailable
+                  </p>
                 )}
 
                 {editingId === sub.id ? (
@@ -2476,8 +2512,10 @@ export default function MissionControlPage() {
                         <div className="px-4 pb-4 pt-1 border-t border-zinc-800/60 space-y-3">
                           <div>
                             <p className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest mb-2">Full Response</p>
-                            <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto">
-                              {fb.response_text || <span className="text-zinc-600 italic">no response text stored</span>}
+                            <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3 max-h-72 overflow-y-auto">
+                              {fb.response_text
+                                ? <SafeMarkdown text={fb.response_text} />
+                                : <span className="text-xs text-zinc-600 italic">no response text stored</span>}
                             </div>
                           </div>
                           <div className="flex items-center gap-4 text-[11px] font-mono text-zinc-600 pt-1">

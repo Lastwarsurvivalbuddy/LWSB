@@ -1,7 +1,8 @@
 import '@/lib/env'
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
 import { queryAdminUsers, type AdminUserRow } from '@/lib/adminUsers'
+import { activityDateKey, buildDauSeries, lastSevenUtcDates, type ActivityEvent } from '@/lib/adminDau'
 import { fetchAllRows, listAllAuthUsers } from '@/lib/adminPaging'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
@@ -248,27 +249,15 @@ export async function GET(req: NextRequest) {
   }, 0)
   const foundingLtm = tierCounts['founding'] * 99
 
-  const sevenDaysAgo = new Date()
-  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
-  const sevenDaysAgoStr = sevenDaysAgo.toISOString().split('T')[0]
-
-  const { data: dauRows } = await supabase
-    .from('daily_usage')
-    .select('user_id, usage_date')
-    .gte('usage_date', sevenDaysAgoStr)
-
-  const dauByDay: Record<string, Set<string>> = {}
-  for (const row of (dauRows || [])) {
-    const d = row.usage_date
-    if (!dauByDay[d]) dauByDay[d] = new Set()
-    dauByDay[d].add(row.user_id)
-  }
-  const dauSeries = Object.entries(dauByDay)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, users]) => ({ date, count: users.size }))
-
-  const todayStr = new Date().toISOString().split('T')[0]
-  const todayDau = dauByDay[todayStr]?.size || 0
+  // daily_usage.usage_date is the monthly quota bucket (YYYY-MM-01), so a
+  // "last 7 days" filter on it misses the current month and cannot split
+  // users by day. DAU comes from tables that record a real day.
+  const dauDays = lastSevenUtcDates()
+  const dauStart = dauDays[0]
+  const dauStartIso = `${dauStart}T00:00:00.000Z`
+  const activity = await loadRecentActivity(supabase, dauStart, dauStartIso)
+  const dauSeries = buildDauSeries(activity)
+  const todayDau = dauSeries[dauSeries.length - 1]?.count ?? 0
 
   const thisMonthStart = new Date()
   thisMonthStart.setDate(1)
@@ -361,4 +350,100 @@ export async function GET(req: NextRequest) {
     submissions: enrichedSubmissions,
     modQueue: modQueue || [],
   })
+}
+
+async function loadRecentActivity(
+  supabase: SupabaseClient,
+  startDate: string,
+  startIso: string,
+): Promise<ActivityEvent[]> {
+  const events: ActivityEvent[] = []
+
+  const push = (userId: unknown, date: unknown) => {
+    if (typeof userId !== 'string' || typeof date !== 'string') return
+    if (!activityDateKey(date)) return
+    events.push({ userId, date })
+  }
+
+  const sources: Array<() => Promise<void>> = [
+    async () => {
+      const rows = await fetchAllRows<{ id: string; last_active_at: string | null }>(range =>
+        supabase
+          .from('profiles')
+          .select('id, last_active_at')
+          .gte('last_active_at', startIso)
+          .order('id', { ascending: true })
+          .range(range, range + 999),
+      )
+      for (const row of rows) push(row.id, row.last_active_at)
+    },
+    async () => {
+      const rows = await fetchAllRows<{ user_id: string; session_date: string | null }>(range =>
+        supabase
+          .from('chat_sessions')
+          .select('user_id, session_date')
+          .gte('session_date', startDate)
+          .order('session_date', { ascending: true })
+          .order('user_id', { ascending: true })
+          .range(range, range + 999),
+      )
+      for (const row of rows) push(row.user_id, row.session_date)
+    },
+    async () => {
+      const rows = await fetchAllRows<{ user_id: string; action_date: string | null }>(range =>
+        supabase
+          .from('action_completions')
+          .select('user_id, action_date')
+          .gte('action_date', startDate)
+          .order('action_date', { ascending: true })
+          .order('user_id', { ascending: true })
+          .range(range, range + 999),
+      )
+      for (const row of rows) push(row.user_id, row.action_date)
+    },
+    async () => {
+      const rows = await fetchAllRows<{ user_id: string; briefing_date: string | null }>(range =>
+        supabase
+          .from('daily_briefings')
+          .select('user_id, briefing_date')
+          .gte('briefing_date', startDate)
+          .order('briefing_date', { ascending: true })
+          .order('user_id', { ascending: true })
+          .range(range, range + 999),
+      )
+      for (const row of rows) push(row.user_id, row.briefing_date)
+    },
+    async () => {
+      const rows = await fetchAllRows<{ user_id: string; created_at: string | null }>(range =>
+        supabase
+          .from('battle_reports')
+          .select('user_id, created_at')
+          .gte('created_at', startIso)
+          .order('created_at', { ascending: true })
+          .range(range, range + 999),
+      )
+      for (const row of rows) push(row.user_id, row.created_at)
+    },
+    async () => {
+      const rows = await fetchAllRows<{ user_id: string; created_at: string | null }>(range =>
+        supabase
+          .from('community_submissions')
+          .select('user_id, created_at')
+          .gte('created_at', startIso)
+          .order('created_at', { ascending: true })
+          .range(range, range + 999),
+      )
+      for (const row of rows) push(row.user_id, row.created_at)
+    },
+  ]
+
+  for (const source of sources) {
+    try {
+      await source()
+    } catch (err) {
+      console.error('[admin stats] skipped a DAU source:', err instanceof Error ? err.message : err)
+    }
+  }
+
+  return events
 }
