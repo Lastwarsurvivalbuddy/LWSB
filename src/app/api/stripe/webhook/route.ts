@@ -98,9 +98,10 @@ export async function POST(req: NextRequest) {
           bonusQuestions,
         })
 
-        // Record affiliate conversion if ref_code present
-        if (refCode) {
-          await recordAffiliateConversion(userId, tier, refCode, session.id)
+        // Record affiliate conversion if ref_code present (or saved on the account at signup)
+        const checkoutRefCode = refCode ?? await getSignupReferralCode(userId)
+        if (checkoutRefCode) {
+          await recordAffiliateConversion(userId, tier, checkoutRefCode, session.id)
         }
         break
       }
@@ -155,10 +156,11 @@ export async function POST(req: NextRequest) {
         })
 
         // Record affiliate conversion on first invoice only
-        if (refCode) {
-          const isFirstInvoice = (invoice as any).billing_reason === 'subscription_create'
-          if (isFirstInvoice) {
-            await recordAffiliateConversion(userId, tier || 'pro', refCode, subscriptionId)
+        const isFirstInvoice = (invoice as any).billing_reason === 'subscription_create'
+        if (isFirstInvoice) {
+          const invoiceRefCode = refCode ?? await getSignupReferralCode(userId)
+          if (invoiceRefCode) {
+            await recordAffiliateConversion(userId, tier || 'pro', invoiceRefCode, subscriptionId)
           }
         }
         break
@@ -377,7 +379,7 @@ async function recordAffiliateConversion(
     const { data: affiliate } = await supabaseAdmin
       .from('affiliates')
       .select('id')
-      .eq('referral_code', refCode)
+      .ilike('referral_code', escapeLikePattern(refCode))
       .eq('status', 'approved')
       .maybeSingle()
 
@@ -415,4 +417,22 @@ async function recordAffiliateConversion(
   } catch (err) {
     console.error('recordAffiliateConversion error:', err)
   }
+}
+// Referral code saved on the account at signup (auth user metadata), used when the
+// Stripe checkout did not carry one, e.g. the confirmation link opened on another device.
+async function getSignupReferralCode(userId: string): Promise<string | null> {
+  try {
+    const { data, error } = await supabaseAdmin.auth.admin.getUserById(userId)
+    if (error || !data?.user) return null
+    const ref = data.user.user_metadata?.ref_code
+    return typeof ref === 'string' && /^[a-zA-Z0-9-_]{3,32}$/.test(ref) ? ref : null
+  } catch (err) {
+    console.error('getSignupReferralCode error:', err)
+    return null
+  }
+}
+
+// Escape LIKE wildcards so a code is matched literally, ignoring upper/lower case.
+function escapeLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, m => '\\' + m)
 }

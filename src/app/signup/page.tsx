@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { readReferralCode } from '@/lib/referral'
 
 const TIER_LABELS: Record<string, string> = {
   pro: 'Buddy Pro',
@@ -42,7 +43,14 @@ function SignUpForm() {
     }
     setLoading(true)
     setMessage('')
-    const { error } = await supabase.auth.signUp({ email, password })
+    // Keep the referral code on the account itself, so it survives the email
+    // confirmation link being opened in another browser or on another device.
+    const refCode = readReferralCode()
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      ...(refCode ? { options: { data: { ref_code: refCode } } } : {}),
+    })
     if (error) {
       setMessage(error.message)
     } else {

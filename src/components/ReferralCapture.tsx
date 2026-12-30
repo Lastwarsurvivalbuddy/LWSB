@@ -1,9 +1,11 @@
 'use client'
 import { useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { isValidReferralCode, storeReferralCode, readReferralCode } from '@/lib/referral'
 
 // Drop this component into your root layout or splash page.
-// It silently captures ?ref=CODE from any URL and sets a 30-day cookie.
+// It silently captures ?ref=CODE from any URL and saves it for 30 days in the
+// lwsb_ref cookie and in localStorage, so checkout can find it either way.
 // No render output — purely a side-effect component.
 
 export default function ReferralCapture() {
@@ -11,21 +13,13 @@ export default function ReferralCapture() {
 
   useEffect(() => {
     const ref = searchParams.get('ref')
-    if (!ref) return
-
-    // Validate format: letters, numbers, hyphens only
-    if (!/^[a-zA-Z0-9-_]{3,32}$/.test(ref)) return
-
-    // Set cookie for 30 days — don't overwrite if already set
-    const existing = document.cookie
-      .split('; ')
-      .find(row => row.startsWith('lwsb_ref='))
-
-    if (!existing) {
-      const expires = new Date()
-      expires.setDate(expires.getDate() + 30)
-      document.cookie = `lwsb_ref=${encodeURIComponent(ref)}; expires=${expires.toUTCString()}; path=/; SameSite=Lax`
+    if (isValidReferralCode(ref)) {
+      // First code wins; storeReferralCode does not overwrite an existing one.
+      storeReferralCode(ref)
+      return
     }
+    // No ?ref on this page: mirror an existing cookie into localStorage (and back).
+    readReferralCode()
   }, [searchParams])
 
   return null
@@ -33,9 +27,5 @@ export default function ReferralCapture() {
 
 // ── UTILITY: read ref cookie on client ──────────────────────
 export function getRefCookie(): string | null {
-  if (typeof document === 'undefined') return null
-  const match = document.cookie
-    .split('; ')
-    .find(row => row.startsWith('lwsb_ref='))
-  return match ? decodeURIComponent(match.split('=')[1]) : null
+  return readReferralCode()
 }
