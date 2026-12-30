@@ -1,8 +1,8 @@
 // src/lib/lwtSeason6Data.ts
 // Season 6 (Shadow Rainforest / Lost Rainforest) guide data
-// Source: cpt-hedge.com — Powered by cpt-hedge.com per partnership agreement §3.4
+// Source: community-reported Season 6 guides (unofficial)
 //
-// Synced from these Hedge guides (May 5 baseline · May 23 refresh · June 15 refresh):
+// Synced from these community-reported guides (May 5 baseline · May 23 refresh · June 15 refresh):
 //   • /guides/season-6-ultimate-guide
 //   • /guides/season-6-war-merit
 //   • /guides/season-6-faction-war-ranks
@@ -33,7 +33,7 @@
 //
 // ✅ LIVE DATA — Season 6 launched April 13, 2026 on first batch of servers (8-week season).
 // First-batch servers are at/near settlement (~June 8). Later server batches span the whole
-// 8-week arc, so full-arc coverage matters. Re-pull on Hedge Discord guide announcements.
+// 8-week arc, so full-arc coverage matters. Refresh when later community guides are published.
 // Last synced: June 15, 2026 (Session 161 — end-of-season comprehensive sync)
 // Injected into buildSystemPrompt() via getSeason6Summary() when player.season === 6
 //
@@ -44,32 +44,32 @@
 //     Alliance Settlement Rewards
 //   • CLOSED TBDs: Kim Stars 3-5 Damage Reduction (now 4.00/4.50/5.00),
 //     DVA full DR ladder (2.50→5.00), Tesla full DR ladder
-//   • ⚠️ SCHEDULE CONFLICT FLAGGED: Hedge's ultimate guide was revised to a schedule one
-//     week earlier than several dedicated guides. Hedge is now INTERNALLY INCONSISTENT:
+//   • ⚠️ SCHEDULE CONFLICT FLAGGED: the community-reported ultimate guide was revised to a schedule one
+//     week earlier than several dedicated guides. Those community-reported guides disagree:
 //       - Outpost placement: dedicated Outpost guide says Weeks 3-6; ultimate guide says 4-7
 //       - Global Expedition: hero guides say Weeks 2/4/6; ultimate guide says 1(d4)/3/5
 //       - Tesla Awakening: Tesla guide + ultimate say Week 5; Kim/DVA guides say Week 6
 //       - Faction Duel: Faction Duel guide + ultimate body say Week 7; ultimate FAQ says Week 8
 //     HANDLING: dedicated-guide numbers kept as primary per section; ultimate-guide divergence
 //     flagged inline. Buddy must tell players to confirm exact weeks in the in-game event
-//     calendar (Hedge's own ultimate guide says the same).
+//     calendar (the community-reported ultimate guide says the same).
 
 // @ts-nocheck
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ⚠️ SCHEDULE-CONFLICT NOTE — read before answering any "what week is X" question
 // ─────────────────────────────────────────────────────────────────────────────
-// Hedge's guides disagree on the exact week of several back-half events (see CHANGE
+// Community-reported guides disagree on the exact week of several back-half events (see CHANGE
 // NOTES above). When a player asks for a precise week/day, give the value(s) shown in
-// the relevant section but add: "Hedge's guides list slightly different weeks for some
+// the relevant section but add: "Community-reported guides list slightly different weeks for some
 // late-season events — confirm against your in-game event calendar, which is authoritative."
 // Do NOT present a contested week as if it were certain.
 
 export const SEASON6_SCHEDULE_CONFLICT = `
-SEASON 6 — SCHEDULE CONFLICT ADVISORY (Powered by cpt-hedge.com)
+SEASON 6 — SCHEDULE CONFLICT ADVISORY
 
-Hedge revised the ultimate-guide roadmap to a schedule about one week earlier than several
-of its dedicated event guides, and did not reconcile them. Known disagreements:
+Community reports revised the ultimate-guide roadmap to a schedule about one week earlier than several
+dedicated event guides, and those reports were not reconciled. Known disagreements:
 
 | Event                  | Dedicated guide(s)        | Ultimate guide        |
 |------------------------|---------------------------|-----------------------|
@@ -80,7 +80,7 @@ of its dedicated event guides, and did not reconcile them. Known disagreements:
 | Faction Duel           | Week 7 (Faction Duel gd)  | Week 7 body / W8 FAQ  |
 
 When a player asks for an exact week or day, relay the value but tell them to verify in the
-in-game event calendar — Hedge's own ultimate guide says the in-game display is authoritative.
+in-game event calendar — the community-reported ultimate guide says the in-game display is authoritative.
 Never state a contested week as certain.
 `;
 
@@ -169,7 +169,7 @@ PRE-SEASON: Faction Selection (Leader picks faction for their 4 Warzones, perman
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_FACTION_WAR_RANKS = `
-SEASON 6 — FACTION WAR RANKS (Powered by cpt-hedge.com)
+SEASON 6 — FACTION WAR RANKS
 
 19 ranks total. First 15 advance by hitting Total War Merit thresholds.
 Final 4 (Bloodguard, Centurion, Legate, Chieftain) are POSITION-BASED — top of the warzone Total War Merit ranking.
@@ -242,7 +242,7 @@ COSMETIC REWARDS: higher ranks unlock Title / Avatar Frame / Nameplate. Top 4 ra
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_FACTION_TECH = `
-SEASON 6 — FACTION TECHNOLOGY (Powered by cpt-hedge.com)
+SEASON 6 — FACTION TECHNOLOGY
 
 The faction-wide shared-growth engine. Every member of a Faction donates to a single pooled total; reaching thresholds auto-unlocks Faction Functions and Faction Buffs that apply EQUALLY to all members of the faction (no per-alliance distinction, no per-player cap). One of S6's three core systems.
 
@@ -294,7 +294,7 @@ TIPS:
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_ALLIANCE_PACT = `
-SEASON 6 — ALLIANCE PACT (Powered by cpt-hedge.com)
+SEASON 6 — ALLIANCE PACT
 
 A formal cooperation agreement between two alliances IN THE SAME FACTION. Enables shared territory, mutual defense, reinforcement.
 
@@ -341,7 +341,7 @@ PACT EXTENSION FOR SANCTUARY DUEL: a pact partner of an eligible alliance can pa
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_FISHING = `
-SEASON 6 — FISHING (Powered by cpt-hedge.com)
+SEASON 6 — FISHING
 
 Lightweight daily activity replacing Strongholds with Fishing Grounds. Doesn't affect combat power, but feeds Alliance + Faction progression via catch donations and earns War Merit. (Capturing/holding Fishing Grounds = see Stronghold Conquest section.)
 
@@ -394,7 +394,7 @@ TIPS: activate Golden Bait daily · check the Index before spending bait · Quic
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_BLESSED_FISH = `
-SEASON 6 — BLESSED FISH (Powered by cpt-hedge.com)
+SEASON 6 — BLESSED FISH
 
 Special fish caught through normal Fishing that act as consumable blessings (like S5's Special Coffee) — one active at a time. Higher-level Fishing Grounds give stronger blessings.
 
@@ -423,7 +423,7 @@ TIPS: prioritize higher-level grounds for stronger blessings · time usage (spee
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_STRONGHOLD_CONQUEST = `
-SEASON 6 — STRONGHOLD CONQUEST (Powered by cpt-hedge.com)
+SEASON 6 — STRONGHOLD CONQUEST
 
 The conquest side of Fishing Grounds (Strongholds): capturing, reinforcing, holding during Faction Clash. (Catch-and-donate side = Fishing section.)
 
@@ -465,7 +465,7 @@ TIPS: commit bigger numbers to capture faster · coordinate combined captures ea
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_ALTAR_CONQUEST = `
-SEASON 6 — ALTAR CONQUEST (Powered by cpt-hedge.com)
+SEASON 6 — ALTAR CONQUEST
 
 WHEN: Every Tuesday at 12:00 server time, starting Week 3. Each Conquest phase = exactly 1 hour.
 WHERE: Central Area held by the Great River Clan.
@@ -514,7 +514,7 @@ STRATEGIC DOCTRINE:
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_ALLIANCE_SKILLS = `
-SEASON 6 — ALLIANCE SKILLS (Powered by cpt-hedge.com)
+SEASON 6 — ALLIANCE SKILLS
 
 Six powerful alliance abilities, unlocked via Faction Tech + Altar Conquest, activated by specific leadership ROLES using Alliance Energy. Access: Alliance → Alliance Skill (once the first is unlocked).
 
@@ -563,7 +563,7 @@ TIPS: use Frog's Gifts often (cheap, benefits all) · expand energy cap via Fact
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_CITY_FACTION_CLASH = `
-SEASON 6 — CITY CLASH & FACTION CLASH / DESTROY (Powered by cpt-hedge.com)
+SEASON 6 — CITY CLASH & FACTION CLASH / DESTROY
 
 The core battlefield system. S6 revolves around permanently DESTROYING enemy cities for Influence Points — every destroyed city is gone for good.
 
@@ -642,11 +642,11 @@ TIPS: defend your Sanctuary (destroying enemy Sanctuary swings top-60 IP) · coo
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_WARZONE_OUTPOST = `
-SEASON 6 — WARZONE OUTPOSTS (Powered by cpt-hedge.com)
+SEASON 6 — WARZONE OUTPOSTS
 
 Each Warzone has 4 Outpost slots at the corners of its Sanctuary area. ONE-TIME STRATEGIC RESOURCES — once destroyed, gone forever (no rebuild, unlike S5). Differs from S5 (no shared central zone).
 
-⚠️ PLACEMENT-WEEK CONFLICT: Hedge's DEDICATED Outpost guide (below) says placement Weeks 3/4/5/6; Hedge's ULTIMATE guide says Weeks 4/5/6/7. Hedge has not reconciled the two. The dedicated guide is kept as primary here; tell players to confirm the exact week in the in-game event calendar.
+⚠️ PLACEMENT-WEEK CONFLICT: the community-reported dedicated Outpost guide (below) says placement Weeks 3/4/5/6; the community-reported ultimate guide says Weeks 4/5/6/7. Those reports were not reconciled. The dedicated guide is kept as primary here; tell players to confirm the exact week in the in-game event calendar.
 
 OUTPOST PLACEMENT (one per week, per dedicated Outpost guide):
 | Outpost | Week | Season Day  |
@@ -689,7 +689,7 @@ STRATEGIC DOCTRINE:
 5. Destroying an Outpost permanently closes that area (cuts territory links) — think twice if the link helps your own routing.
 6. Defenders: deny the first connection — defend surrounding Cities/Strongholds aggressively.
 
-Hedge's tip: "Each Warzone Outpost is a one-time strategic resource... there is no rebuild mechanic — plan accordingly and prioritize your most exposed Outposts."
+Community-reported tip: "Each Warzone Outpost is a one-time strategic resource... there is no rebuild mechanic — plan accordingly and prioritize your most exposed Outposts."
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -697,7 +697,7 @@ Hedge's tip: "Each Warzone Outpost is a one-time strategic resource... there is 
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_SANCTUARY_DUEL = `
-SEASON 6 — SANCTUARY DUEL (Powered by cpt-hedge.com)
+SEASON 6 — SANCTUARY DUEL
 
 The CENTERPIECE BATTLE EVENT of S6. Highest-stakes moment of each of Weeks 5, 6, 7. Destroying an enemy Sanctuary shifts massive Influence Points between factions; individual ranking rewards are among the best of the season. Success depends on the territorial setup built in prior weeks.
 
@@ -760,7 +760,7 @@ STRATEGIC DOCTRINE:
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_WAR_MERIT_SHOP = `
-SEASON 6 — WAR MERIT SHOP (Powered by cpt-hedge.com)
+SEASON 6 — WAR MERIT SHOP
 
 Spend earned War Merit on seasonal resources, upgrade items, and speed-ups. Spending does NOT affect War Merit rankings (the leaderboard total is a one-way counter).
 
@@ -854,7 +854,7 @@ PURCHASE STRATEGY:
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_SEASONAL_RESOURCES = `
-SEASON 6 — SEASONAL RESOURCES (Powered by cpt-hedge.com)
+SEASON 6 — SEASONAL RESOURCES
 
 Three key seasonal resources: Rainforest Mushrooms, Spore, War Merit. Quick reference for every source (daily / one-time / passive).
 
@@ -888,7 +888,7 @@ KEY CAPS: Mushrooms from shop = 40× 10k/day (400k/day). Spore from shop only op
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_PURGE_ACTION = `
-SEASON 6 — PURGE ACTION (Powered by cpt-hedge.com)
+SEASON 6 — PURGE ACTION
 
 A 9-day solo event (first week and a half). Compete daily on how high a zombie level you can defeat. No alliance element — purely individual combat power + Virus Resistance.
 
@@ -929,7 +929,7 @@ TIPS: push every day before reset (rewards settle daily) · prioritize Fungus In
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_RAINFORESTS_WRATH = `
-SEASON 6 — RAINFOREST'S WRATH (Powered by cpt-hedge.com)
+SEASON 6 — RAINFOREST'S WRATH
 
 A Week-1 event (first 7 days). Doom Elite first kills build alliance Support Points → spawn a Giant Devouring Flower; killing it drops boxes (Skill Medals) for everyone nearby. Two parallel tracks (alliance-wide flower spawns + individual Support Points).
 
@@ -963,7 +963,7 @@ TIPS: prioritize the 20-flower participation track early (easier) · pace flower
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_BENEATH_THE_RUINS = `
-SEASON 6 — BENEATH THE RUINS (Powered by cpt-hedge.com)
+SEASON 6 — BENEATH THE RUINS
 
 S6's minigame — a descending platformer (like S5's High Noon Duel role). Solo stage mode + a PvP Duel Mode. Rewards Season Resources + War Merit.
 
@@ -992,11 +992,11 @@ DUEL MODE (Week 2+):
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_TACTICS_CARDS = `
-SEASON 6 — TACTICS CARDS (Powered by cpt-hedge.com)
+SEASON 6 — TACTICS CARDS
 
 THE BIG CHANGE: The Hybrid Squad (4+1) card is REMOVED in S6. S4/S5 mixed-squad meta is gone (Tank+Adam, Air+Murphy, Quickstride+Mixed, Garrison+Mixed, PvE Zombie Killer all need rethinking). Pure single-type squads are the new standard.
 
-THREE NEW UNIVERSAL CARDS (PvP battles only — they do NOT apply in Global Expedition or PvE). Updated from the cpt-hedge.com Season 6 Tactics Cards guide as fetched Dec 17, 2026 (the Aug 28, 2026 card revision). REPORTED BY CPT-HEDGE (unofficial).
+THREE NEW UNIVERSAL CARDS (PvP battles only — they do NOT apply in Global Expedition or PvE). Updated from the community-reported Season 6 Tactics Cards guide as fetched Dec 17, 2026 (the Aug 28, 2026 card revision). COMMUNITY-REPORTED (unofficial).
 1. AFTERMATH BURST (Missile): all Missile Heroes gain +18.75% damage over time (+6.25% per level) AND +0.72% Attack Boost at the start of battle (Lv.1). The DoT portion only affects damage-over-time skills, not regular damage. Among Missiles, that part benefits Swift's burn and Fiona's radiation. The Attack Boost applies to all Missile Heroes regardless of skill.
 2. DIMENSIONAL CRIT (Tank): the Tank Hero with the HIGHEST ATTACK gains +2.70% Crit Rate at the start of battle (Lv.1), +0.9% per level. Targets one hero (often Kimberly or Stetmann; Exclusive Weapon level and gear decide; Kimberly's Awakened skills may shift which hero has the highest Attack). There is no card that buffs every Tank hero.
 3. FRONTAL SUPPRESSION (Aircraft): ALL Aircraft Heroes gain +1.50% Attack Speed (+0.9% per level) AND +1.50% auto-attack damage at the start of battle (Lv.1). Row does not matter. Formation placement does not change who gets this buff.
@@ -1016,13 +1016,13 @@ Look for 3-attribute cards, all SSR minimum. UR "Tactics Card Level Up" is the h
 
 COUNTER REVERSAL becomes critical in S6 — pure squads are more exposed to type counters than old mixed squads.
 
-EARLY-SEASON STARTING SETUPS (Hedge baseline):
+EARLY-SEASON STARTING SETUPS (community-reported baseline):
 - MISSILE / Aftermath Burst: Aftermath Burst, Counter Reversal, Quickstride-Attribute Boost, Quickstride-Contaminated Land · Core: Quickstride-Morale Boost, Quickstride-Quick March (or Battlestreak-Morale Boost)
 - TANK / Dimensional Crit: Dimensional Crit, Counter Reversal, Quickstride-Attribute Boost, Quickstride-Contaminated Land · Core: Quickstride-Morale Boost, Quickstride-Quick March (or Garrison-Defensive Regroup)
 - AIRCRAFT / Frontal Suppression: Frontal Suppression, Counter Reversal, Quickstride-Attribute Boost, Quickstride-Contaminated Land · Core: Quickstride-Morale Boost, Quickstride-Quick March (or Garrison-Defensive Regroup)
 - GARRISON DEFENSE (any type): type-matched Universal, Counter Reversal, Garrison-Duration, Garrison-Attribute Boost · Core: Garrison-Defensive Regroup (active), Garrison-Morale Boost
 
-Tactics Card Packs available in the War Merit Shop (daily/weekly). Counter Reversal "arguably more important in Season 6 than before" per Hedge.
+Tactics Card Packs available in the War Merit Shop (daily/weekly). Counter Reversal "arguably more important in Season 6 than before" per community reports.
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1030,11 +1030,11 @@ Tactics Card Packs available in the War Merit Shop (daily/weekly). Counter Rever
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_GLOBAL_EXPEDITION = `
-SEASON 6 — GLOBAL EXPEDITION (Powered by cpt-hedge.com)
+SEASON 6 — GLOBAL EXPEDITION
 
 NEW S6 mode. THE primary FREE source of Hero Awakening Shards.
 
-⚠️ ROUND-WEEK CONFLICT: Hedge's hero guides (Kim/DVA) say rounds open in Weeks 2 / 4 / 6; Hedge's ultimate guide (and the Tesla guide) say Week 1 (Day 4) / Week 3 / Week 5. Hedge has not reconciled them. Relay both if pressed and tell players to confirm in-game.
+⚠️ ROUND-WEEK CONFLICT: community-reported hero guides (Kim/DVA) say rounds open in Weeks 2 / 4 / 6; the community-reported ultimate guide (and the Tesla guide) say Week 1 (Day 4) / Week 3 / Week 5. Those reports were not reconciled. Relay both if pressed and tell players to confirm in-game.
 
 WHEN: 3 rounds × 14 days each.
 - Per ULTIMATE/Tesla guides: Round 1 (Kim) opens Day 4 of Week 1; Round 2 (DVA) Day 1 of Week 3; Round 3 (Tesla) Day 1 of Week 5.
@@ -1072,7 +1072,7 @@ DOCTRINE: push HARD during each 14-day window (points don't carry) · named shar
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_HERO_AWAKENING_DETAIL = `
-SEASON 6 — HERO AWAKENING DETAIL (Powered by cpt-hedge.com)
+SEASON 6 — HERO AWAKENING DETAIL
 
 S6 SCHEDULE:
 - Week 1: Kimberly (Ember Light) — DETAILED BELOW
@@ -1097,7 +1097,7 @@ SHARD SOURCES (all FREE — no paid path remaining):
 1. HERO AWAKENING TRIAL (opens when the hero gets Awakened form): Basic Trial = 3 stages, each gives 2,000 Skill Medals + 1 Awakening Shard + 200 Diamonds. Up to 10 shards TOTAL per hero across Basic+Advanced+Ultimate (Advanced/Ultimate per-stage rewards not fully published; total cap 10).
 2. GLOBAL EXPEDITION — see Global Expedition section. Currently the PRIMARY path.
 3. Battle Pass / paid packs (70 + 300 shards) were available initially but REMOVED. Shards now entirely free-to-earn.
-4. Hedge expects post-S6 Black Market may include Awakening Shards — unconfirmed.
+4. Community reports expect post-S6 Black Market may include Awakening Shards — unconfirmed.
 
 KEY IMPLICATION: it is NO LONGER POSSIBLE to unlock an Awakening on the day it becomes available (Trial + Global Expedition don't yield 50 shards on Day 1).
 
@@ -1129,9 +1129,9 @@ DAMAGE REDUCTION (passive) — NOW FULLY PUBLISHED:
 | 3               | 4.00%            |
 | 4               | 4.50%            |
 | 5               | 5.00%            |
-Awakening also grants Hero HP/Attack/Defense buffs scaling per tier (exact values not published by Hedge).
+Awakening also grants Hero HP/Attack/Defense buffs scaling per tier (exact values not published in community reports).
 
-VERDICT (Hedge): "If Kimberly is part of your main squad, yes — the Awakening is a strong upgrade and well worth pursuing." Particularly strong in a full Tank squad.
+VERDICT (community-reported): "If Kimberly is part of your main squad, yes — the Awakening is a strong upgrade and well worth pursuing." Particularly strong in a full Tank squad.
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1139,7 +1139,7 @@ VERDICT (Hedge): "If Kimberly is part of your main squad, yes — the Awakening 
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_DVA_AWAKENING = `
-SEASON 6 — DVA AWAKENING (Powered by cpt-hedge.com)
+SEASON 6 — DVA AWAKENING
 
 WHEN: Week 3 (second hero after Kimberly, before Tesla).
 UNLOCK PREREQS: DVA at 5 Stars · DVA's EW at Lv.20+ · 50 DVA-specific Awakening Shards.
@@ -1169,12 +1169,12 @@ DAMAGE REDUCTION (passive) — NOW FULLY PUBLISHED:
 | 3               | 4.00%            |
 | 4               | 4.50%            |
 | 5               | 5.00%            |
-Also grants Hero HP/Attack/Defense buffs scaling per tier (exact values not published by Hedge).
+Also grants Hero HP/Attack/Defense buffs scaling per tier (exact values not published in community reports).
 
 SCALING WITH FULL AIRCRAFT SQUAD (5 stacks): base +100% AS · +1★ another +50% AS · +3★ another +25% Attack · 2★/4★ follow-up boosts compound. Output during Starred Ace scales heavily in a dedicated Aircraft squad.
-UPGRADING: Skill Medals, max level 40 (see Hedge Skill Medal Calculator).
+UPGRADING: Skill Medals, max level 40 (see the community skill medal calculator).
 
-VERDICT (Hedge): "If DVA is part of your main squad, yes — a worthwhile upgrade... gets significantly better the more Aircraft heroes you field." Ace Boost rewards full air squads.
+VERDICT (community-reported): "If DVA is part of your main squad, yes — a worthwhile upgrade... gets significantly better the more Aircraft heroes you field." Ace Boost rewards full air squads.
 
 POSITIONING: the updated Frontal Suppression card buffs every Aircraft hero, front or back, so DVA does not have to sit in the back row to receive it. For full-Aircraft Starred Ace maximization, back-row Attack Speed still compounds with Ace Boost stacks.
 `;
@@ -1184,7 +1184,7 @@ POSITIONING: the updated Frontal Suppression card buffs every Aircraft hero, fro
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_TESLA_AWAKENING = `
-SEASON 6 — TESLA AWAKENING (Powered by cpt-hedge.com)
+SEASON 6 — TESLA AWAKENING
 
 WHEN: Week 5 (third hero, after Kim and DVA).
   ⚠️ WEEK CONTESTED: Tesla's own guide + the ultimate guide say Week 5; older Kim/DVA guides reference Week 6. Treat as Week 5; confirm in the in-game event calendar.
@@ -1219,11 +1219,11 @@ DAMAGE REDUCTION (passive) — FULLY PUBLISHED:
 | 3               | 4.00%            |
 | 4               | 4.50%            |
 | 5               | 5.00%            |
-Also grants Hero HP/Attack/Defense buffs scaling per tier (exact values not published by Hedge).
+Also grants Hero HP/Attack/Defense buffs scaling per tier (exact values not published in community reports).
 
 UPGRADING: Awakening Skill via Skill Medals, max level 40 (726.47%/bounce figure is at Lv.40).
 
-VERDICT (Hedge): a strong upgrade for squads built around Tesla + Missile heroes — Inductive Current scales with how many Missile heroes you field, and the chain-bounce bonuses (3★/5★) plus 2-stacks-per-bounce (1★) compound the DoT. Best realized in a dedicated Missile squad.
+VERDICT (community-reported): a strong upgrade for squads built around Tesla + Missile heroes — Inductive Current scales with how many Missile heroes you field, and the chain-bounce bonuses (3★/5★) plus 2-stacks-per-bounce (1★) compound the DoT. Best realized in a dedicated Missile squad.
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1231,7 +1231,7 @@ VERDICT (Hedge): a strong upgrade for squads built around Tesla + Missile heroes
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_BRAZ_UR_PROMOTION = `
-SEASON 6 — BRAZ UR PROMOTION — REPORTED BY CPT-HEDGE (unofficial)
+SEASON 6 — BRAZ UR PROMOTION — COMMUNITY-REPORTED (unofficial)
 
 NOT an Awakening. Braz gets an SSR→UR promotion. It is a different system from Hero Awakening (Kimberly, DVA, Tesla). No Awakening Shards. No Exclusive Weapon level 20 requirement. The hero's name is Braz. The Season 6 promotion guide does not use the name Blaz.
 
@@ -1263,7 +1263,7 @@ SSR SKILLS IT REPLACES:
 - Zombie Killer (passive): +28.30% damage to Monsters.
 - Special Tactics (expertise): +10% HP, Attack, and Defense.
 
-VERDICT (Hedge): promote. UR is the upgrade for Faction Clash and PvP. The SSR Zombie Killer passive is stronger only if Braz is used mainly to farm Monsters.
+VERDICT (community-reported): promote. UR is the upgrade for Faction Clash and PvP. The SSR Zombie Killer passive is stronger only if Braz is used mainly to farm Monsters.
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1271,7 +1271,7 @@ VERDICT (Hedge): promote. UR is the upgrade for Faction Clash and PvP. The SSR Z
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_FACTION_DUEL = `
-SEASON 6 — FACTION DUEL (Powered by cpt-hedge.com)
+SEASON 6 — FACTION DUEL
 
 The grand finale of S6 — an all-out battle between Deepwood Clan and Wetland Clan for the Ancestral Temple and the Central Area.
 
@@ -1293,7 +1293,7 @@ WHY IT MATTERS: 30,000,000 IP is the single largest faction-ranking swing in the
 
 DOCTRINE: Presidents/VPs lock Strategic Areas during the Mon-Sat prep · contest the 3 Giant Cannons early · treat the duel as both the faction-deciding event AND a last individual War Merit push.
 
-NOTE: full prep-phase Strategic Area mechanics, leading-Warzone privileges, exact individual point tables, and reward chests are detailed in Hedge's dedicated Faction Duel guide; relay the high-level structure above and point players there for the granular tables, which were still being finalized at last sync.
+NOTE: full prep-phase Strategic Area mechanics, leading-Warzone privileges, exact individual point tables, and reward chests are detailed in the community-reported Faction Duel guide; relay the high-level structure above and note that the granular tables were still being finalized at last sync.
 `;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1301,7 +1301,7 @@ NOTE: full prep-phase Strategic Area mechanics, leading-Warzone privileges, exac
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_ALLIANCE_SETTLEMENT = `
-SEASON 6 — ALLIANCE SETTLEMENT REWARDS (Powered by cpt-hedge.com)
+SEASON 6 — ALLIANCE SETTLEMENT REWARDS
 
 End-of-season payout for your alliance, tracked by the Settlement Countdown on the Alliance screen. At zero, your alliance is slotted into one of 8 tiers by overall season performance; every member gets a package set by that tier + their role.
 
@@ -1348,9 +1348,9 @@ CLIMBING TIPS:
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_WEEKLY_SCHEDULE = `
-SEASON 6 — WEEKLY SCHEDULE (Powered by cpt-hedge.com)
+SEASON 6 — WEEKLY SCHEDULE
 
-⚠️ Hedge's guides disagree on several back-half weeks (see Schedule-Conflict advisory). Contested
+⚠️ Community-reported guides disagree on several back-half weeks (see Schedule-Conflict advisory). Contested
 items are marked [CONTESTED] with both numberings. Always tell players to confirm exact weeks/days
 in the in-game event calendar, which is authoritative.
 
@@ -1421,10 +1421,10 @@ RECURRING EACH WEEK FROM WEEK 3:
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const SEASON6_FAQ = `
-SEASON 6 — FAQ (Powered by cpt-hedge.com)
+SEASON 6 — FAQ
 
 Q: When does Season 6 / each event happen exactly?
-A: S6 launched April 13, 2026 (first batch; 8-week season; later batches launched later). Hedge's guides disagree on several back-half weeks (Outpost placement, Global Expedition rounds, Tesla Awakening, Faction Duel). Give the value(s) from the relevant section but tell the player to confirm in the in-game event calendar — it's authoritative. Never present a contested week as certain.
+A: S6 launched April 13, 2026 (first batch; 8-week season; later batches launched later). Community-reported guides disagree on several back-half weeks (Outpost placement, Global Expedition rounds, Tesla Awakening, Faction Duel). Give the value(s) from the relevant section but tell the player to confirm in the in-game event calendar — it's authoritative. Never present a contested week as certain.
 
 Q: How do enemy cities work — capture or destroy?
 A: You DESTROY enemy-faction cities (permanent ruin, no capture) once Faction Clash opens in Week 3. The Declare War button becomes Destroy. Destroy shares a 2/day limit with Declare War. IP on destruction: attacker +50% of the city's value, defender −100%, remaining 50% lost. Only the highest-contribution alliance is credited.
@@ -1451,10 +1451,10 @@ Q: What are the early-season events?
 A: Purge Action (Days 1-9, solo daily zombie-level ranking — Virus Resistance is key, ceiling ~16,500) · Rainforest's Wrath (Week 1, Doom Elite first kills → Devouring Flowers → Skill Medal boxes, 15/day) · Beneath the Ruins (minigame from Day 2; PvP Duels from Week 2, wager up to 3,000 War Merit / 4,000 with Season Skill).
 
 Q: Hero Awakening — which heroes, what order, and can I unlock Day 1?
-A: Kimberly (Week 1), DVA (Week 3), Tesla (Week 5 — contested vs Week 6). Each needs the hero at 5★, its EW at Lv.20+, and 50 named Awakening Shards. Day-1 unlock is NOT possible anymore (paid shard packs removed). Shards come free from the Hero Awakening Trial (up to 10) + Global Expedition. All three give a Damage Reduction ladder of 2.50% → 5.00% across 0-5 Awakening Stars; exact HP/Atk/Def values aren't published by Hedge.
+A: Kimberly (Week 1), DVA (Week 3), Tesla (Week 5 — contested vs Week 6). Each needs the hero at 5★, its EW at Lv.20+, and 50 named Awakening Shards. Day-1 unlock is NOT possible anymore (paid shard packs removed). Shards come free from the Hero Awakening Trial (up to 10) + Global Expedition. All three give a Damage Reduction ladder of 2.50% → 5.00% across 0-5 Awakening Stars; exact HP/Atk/Def values aren't published in community reports.
 
 Q: What changed with Tactics Cards?
-A: The Hybrid (4+1) card is REMOVED — pure single-type squads are the standard. Three new Universal cards are PvP only and do not apply in Global Expedition: Aftermath Burst (all Missile heroes +18.75% damage over time at Lv.1, +6.25% per level, plus +0.72% Attack Boost), Dimensional Crit (highest-Attack Tank hero +2.70% Crit Rate at Lv.1, +0.9% per level), Frontal Suppression (all Aircraft heroes +1.50% Attack Speed and +1.50% auto-attack damage at Lv.1, +0.9% Attack Speed per level, any row). Card max level raised to 12 (+3 from a UR attribute → 15). Counter Reversal matters more than ever. REPORTED BY CPT-HEDGE (unofficial).
+A: The Hybrid (4+1) card is REMOVED — pure single-type squads are the standard. Three new Universal cards are PvP only and do not apply in Global Expedition: Aftermath Burst (all Missile heroes +18.75% damage over time at Lv.1, +6.25% per level, plus +0.72% Attack Boost), Dimensional Crit (highest-Attack Tank hero +2.70% Crit Rate at Lv.1, +0.9% per level), Frontal Suppression (all Aircraft heroes +1.50% Attack Speed and +1.50% auto-attack damage at Lv.1, +0.9% Attack Speed per level, any row). Card max level raised to 12 (+3 from a UR attribute → 15). Counter Reversal matters more than ever. COMMUNITY-REPORTED (unofficial).
 
 Q: How do alliance settlement rewards work?
 A: 8 tiers at season end, by Influence Points ranking — with War Merit category performance (Total/Destruction/Kill/Garrison/Fortify + an IP threshold) as alternative paths for Tiers 2-7. Tier 8 is a guaranteed floor: use any Alliance Skill twice. You get the highest tier you qualify for. Rewards split by role (Leader/Tactician/Core/Elite/Valued, up to 100 members).
@@ -1471,10 +1471,10 @@ A: Same thing — Fishing Grounds replace Strongholds. Fish at them (Fishing sec
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function getSeason6Summary(): string {
-  return `## Season 6 Guide — Lost Rainforest / Shadow Rainforest (Powered by cpt-hedge.com)
+  return `## Season 6 Guide — Lost Rainforest / Shadow Rainforest
 
-You have detailed Season 6 guide data below, sourced from cpt-hedge.com. Use it to answer
-Season 6 questions accurately. When schedule weeks/days are contested between Hedge's guides
+You have detailed Season 6 guide data below, from community-reported sources. Use it to answer
+Season 6 questions accurately. When schedule weeks/days are contested between community-reported guides
 (flagged [CONTESTED] / ⚠️ below), relay the value(s) but tell the player to confirm in the
 in-game event calendar — never present a contested week as certain.
 
@@ -1534,7 +1534,7 @@ ${SEASON6_WEEKLY_SCHEDULE}
 
 ${SEASON6_FAQ}
 
-— End of Season 6 guide data. Powered by cpt-hedge.com —`;
+— End of Season 6 guide data —`;
 }
 
 // Dispatch helper — unchanged from v159. Returns the S6 summary when season === 6, else ''.

@@ -338,6 +338,6 @@ REMOVED PASSES — DO NOT RECOMMEND:
 - Custom Weekly Pass: removed from the game.
 - Special Training Pass: removed from the game.
 - Decorate Your Dreams: removed from the game.
-Do not put any of these in a spend plan. REPORTED BY CPT-HEDGE (unofficial).
+Do not put any of these in a spend plan. COMMUNITY-REPORTED (unofficial).
 `.trim();
 }

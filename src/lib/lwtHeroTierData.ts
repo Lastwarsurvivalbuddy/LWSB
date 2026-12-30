@@ -212,7 +212,7 @@ export const HERO_TIERS: HeroTier[] = [
         type: 'Blaster',
         role: 'Attack',
         specialty: 'Season 6 SSR to UR promotion, Physical Damage',
-        notes: 'REPORTED BY CPT-HEDGE (unofficial). The hero is Braz, not Blaz. Blaster who deals Physical Damage. SSR form is a Monster farmer (Zombie Killer +28.30% damage to Monsters). UR promotion opens week 3 of Season 6 until the season ends: 5-star SSR Braz plus 1 UR Hero Badge from Season Goals at 500,000 total War Merit. UR Ancestral Wrath hits every enemy and cuts attack speed by 30% for 8 seconds. Promote for Faction Clash and PvP. The SSR Zombie Killer passive is the one thing the UR version gives up.',
+        notes: 'COMMUNITY-REPORTED (unofficial). The hero is Braz, not Blaz. Blaster who deals Physical Damage. SSR form is a Monster farmer (Zombie Killer +28.30% damage to Monsters). UR promotion opens week 3 of Season 6 until the season ends: 5-star SSR Braz plus 1 UR Hero Badge from Season Goals at 500,000 total War Merit. UR Ancestral Wrath hits every enemy and cuts attack speed by 30% for 8 seconds. Promote for Faction Clash and PvP. The SSR Zombie Killer passive is the one thing the UR version gives up.',
       },
     ],
   },
@@ -274,7 +274,7 @@ export const HERO_KEY_NOTES = [
   'Sarah is a Marshall substitute for full Aircraft PvE — not a replacement in PvP.',
   'DVA and Morrison are the Aircraft offensive core — DVA is burst, Morrison is sustained armor-pierce.',
   'Tesla and Fiona are the Missile offensive core — Tesla for endgame scaling, Fiona for multi-target.',
-  'Braz is the Season 6 SSR→UR promotion (Blaster, Physical Damage). The name is Braz. REPORTED BY CPT-HEDGE (unofficial).',
+  'Braz is the Season 6 SSR→UR promotion (Blaster, Physical Damage). The name is Braz. COMMUNITY-REPORTED (unofficial).',
 ];
 
 // -----------------------------------------------------------------------

@@ -4,11 +4,11 @@
  * Canonical data for the Last War: Survival Crystal Event: Crystal Factory,
  * Amethyst Crystal / Crystal Ore economy, Crystal Shop, and Crystal Boss.
  *
- * SOURCE (pulled via Chrome MCP get_page_text, 2026-08-18 — never WebFetch Hedge):
- *   https://cpt-hedge.com/guides/crystal-event      (published 2026-08-18)
- *   https://cpt-hedge.com/buildings/crystal-factory (level table)
+ * SOURCE (pulled via Chrome MCP get_page_text, 2026-08-18):
+ *   community-reported Crystal Event guide (published 2026-08-18)
+ *   community-reported Crystal Factory level table
  *
- * Powered by cpt-hedge.com
+ * Community-reported (unofficial)
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * GATING NOTE — READ BEFORE WIRING THIS INTO ANY SEASON-GATED SURFACE.
@@ -23,9 +23,9 @@
  */
 
 export const CRYSTAL_EVENT_SOURCE = {
-  guideUrl: 'https://cpt-hedge.com/guides/crystal-event',
-  buildingUrl: 'https://cpt-hedge.com/buildings/crystal-factory',
-  attribution: 'Powered by cpt-hedge.com',
+  guideUrl: 'community-reported/crystal-event',
+  buildingUrl: 'community-reported/crystal-factory',
+  attribution: 'COMMUNITY-REPORTED (unofficial)',
   guidePublished: '2026-08-18',
   pulledAt: '2026-08-18',
 } as const
@@ -94,7 +94,7 @@ export const AMETHYST_CRYSTAL_NOTE =
 /**
  * Crystal Factory level table.
  *
- * `crystalOre` / `food` / `iron` / `buildTime` are null where Hedge has not yet
+ * `crystalOre` / `food` / `iron` / `buildTime` are null where community reports have not yet
  * published the value — the building page is explicitly flagged "missing level
  * data" beyond Lv.5 for costs. Output, power and max production time ARE
  * published for all 30 levels. Do not invent the missing costs.
@@ -211,7 +211,7 @@ export interface CrystalShopItem {
 
 /**
  * Crystal Shop catalog from the public Crystal Shop page, 2026-12-17.
- * REPORTED BY CPT-HEDGE (unofficial).
+ * COMMUNITY-REPORTED (unofficial).
  * Factory and Crystal Boss sections above were not re-pulled with this shop update.
  */
 export const CRYSTAL_SHOP_ITEMS: CrystalShopItem[] = [
@@ -349,7 +349,7 @@ export const CRYSTAL_BOSS_ACHIEVEMENTS = {
 } as const
 
 /**
- * ⚠️ SOURCE DISCREPANCY — FLAGGED, NOT RESOLVED (raise with Hedge).
+ * ⚠️ SOURCE DISCREPANCY — FLAGGED, NOT RESOLVED.
  *
  * The guide states you will clear the 140-attack tier "in about 47 days if you use every
  * attempt, well inside the event's 60-day window." That math is 140 ÷ 3 = 46.7 attack-days.
@@ -358,14 +358,14 @@ export const CRYSTAL_BOSS_ACHIEVEMENTS = {
  *
  * Still inside the 60-day window, but the margin is 6 days rather than 13. Per the
  * conflicting-canonical-sources doctrine: surface both, defer to authority. Buddy should quote
- * the conservative figure until Hedge confirms.
+ * the conservative figure until a later community report confirms.
  */
 export const CRYSTAL_BOSS_ATTACK_PACE = {
-  hedgeStatedDays: 47,
+  communityStatedDays: 47,
   recalculatedDays: 54,
   discrepancyFlagged: true,
   reason:
-    'Hedge\'s ~47-day figure assumes 3 attacks every calendar day, but the Boss is only up ' +
+    'The community-reported ~47-day figure assumes 3 attacks every calendar day, but the Boss is only up ' +
     'Monday–Saturday (6 days/week). 140 attacks ÷ 3 per day = ~47 attack-days ≈ ~54 calendar days.',
   guidance:
     'Either way the 140-attack tier is reachable inside the 60-day window, but the buffer is ' +
@@ -467,7 +467,7 @@ export function getCrystalEventSummary(): string {
 
 /** One-line provenance string for data-currency displays and admin surfaces. */
 export function getCrystalEventDataSummary(): string {
-  return `Crystal Event: ${CRYSTAL_FACTORY_LEVELS.length} factory levels, ${CRYSTAL_SHOP_ITEMS.length} shop items, ${CRYSTAL_BOSS_WEEKLY_REWARDS.length} boss phases, ${CRYSTAL_EVENT_TIPS.length} tips, ${CRYSTAL_EVENT_FAQ.length} FAQs — sourced ${CRYSTAL_EVENT_SOURCE.pulledAt} from cpt-hedge.com`
+  return `Crystal Event: ${CRYSTAL_FACTORY_LEVELS.length} factory levels, ${CRYSTAL_SHOP_ITEMS.length} shop items, ${CRYSTAL_BOSS_WEEKLY_REWARDS.length} boss phases, ${CRYSTAL_EVENT_TIPS.length} tips, ${CRYSTAL_EVENT_FAQ.length} FAQs — sourced ${CRYSTAL_EVENT_SOURCE.pulledAt} from community-reported data`
 }
 
 /** Lookup helper for factory level data. */

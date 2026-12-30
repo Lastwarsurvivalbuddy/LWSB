@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { HEDGE_SERVERS } from '../data/hedgeServers.ts'
+import { SERVER_TABLE } from '../data/serverTable.ts'
 import {
   dayCount,
   dayCountFromCalendarDate,
-  getHedgeServer,
+  getServerEntry,
   isKnownServer,
   liveServerFields,
   resolveServerCalendar,
@@ -32,7 +32,7 @@ describe('game day reset (02:00 UTC)', () => {
   })
 
   it('matches server #14, which opened at 01:59 UTC', () => {
-    const server = getHedgeServer(14)
+    const server = getServerEntry(14)
     assert.ok(server)
     assert.equal(dayCount(server.open, Date.parse('2023-09-30T01:30:00Z')), 1)
     assert.equal(dayCount(server.open, Date.parse('2023-09-30T02:00:00Z')), 2)
@@ -40,11 +40,11 @@ describe('game day reset (02:00 UTC)', () => {
   })
 })
 
-describe('hedge server table', () => {
+describe('server table', () => {
   it('imports every listed server and leaves the known gaps unknown', () => {
-    assert.equal(HEDGE_SERVERS.length, 2304)
-    assert.equal(getHedgeServer(3)?.season, 7)
-    assert.equal(getHedgeServer(2308)?.id, 2308)
+    assert.equal(SERVER_TABLE.length, 2304)
+    assert.equal(getServerEntry(3)?.season, 7)
+    assert.equal(getServerEntry(2308)?.id, 2308)
     assert.equal(isKnownServer(4), false)
     assert.equal(isKnownServer(7), false)
     assert.equal(isKnownServer(0), false)
@@ -72,7 +72,7 @@ describe('hedge server table', () => {
   })
 
   it('shows pre-season instead of a negative season day when the season has not started', () => {
-    const server = getHedgeServer(2308)
+    const server = getServerEntry(2308)
     assert.ok(server)
     const before = server.seasons[1] - 3 * 60 * 60 * 1000
     const calendar = resolveServerCalendar(2308, before)

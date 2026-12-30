@@ -3,13 +3,13 @@
 // Updated session 72: added Swift finisher mechanics, Sarah dual role (dev + combat), Schuyler backline
 //   targeting detail, Carlie/Murphy replacement logic, EW tier list, damage type counter layer
 // Updated session 153 (April 23, 2026): Full Exclusive Weapon audit. EXCLUSIVE_WEAPONS schema upgraded
-//   to include L1/L10/L20/L30 skill detail + mechanic + verdict per Hedge. All 15 EWs present, correct
+//   to include L1/L10/L20/L30 skill detail + mechanic + verdict from community reports. All 15 EWs present, correct
 //   season/week assignments. Schuyler + McGregor flagged exclusiveWeapon: true (had S3 EWs that weren't
 //   reflected). Marshall notes expanded to match depth of Lucius/DVA/Kimberly/Murphy. Williams notes
 //   corrected (had Murphy's L30 numbers by mistake). Lucius EW week is S4 week 1, Adam week 3,
 //   Williams week 6 (matches the Season 4 schedule). Late-game
 //   rule text refined to drop specific-week callouts (avoids future rot when EW schedules shift).
-//   EW data is Powered by cpt-hedge.com.
+//   EW data is community-reported.
 
 export interface HeroEntry {
   name: string;
@@ -207,7 +207,7 @@ export const HEROES: HeroEntry[] = [
     type: 'combat',
     playstyle: ['fighter', 'commander'],
     priority: 'medium',
-    notes: 'REPORTED BY CPT-HEDGE (unofficial). Season 6 SSR→UR promotion. The name is Braz, a Blaster hero who deals Physical Damage. There is no hero named Blaz in that guide. Promotion opens week 3 of Season 6 and stays open until the season ends. Requirements: SSR Braz at 5 stars (no level requirement) and 1 UR Hero Badge from Season Goals at 500,000 total War Merit. After promotion, stars reset to 3, skills reset to level 1, hero level is kept, the SSR Wall of Honor disappears, Skill Medals return by mail, Wall of Honor shards return as hero-specific SSR shards, and shards spent going from 0 to 5 stars are not returned. Returning from 3 to 5 stars costs 1,600 SSR shards. SSR and SSR Universal shards both work on the UR version. UR skills: Rocket Blast (auto) deals Physical Damage equal to 446.96% of Attack to 1 enemy. Ancestral Wrath (tactics) deals Physical Damage equal to 366.52% of Attack to all enemies and reduces their attack speed by 30% for 8 seconds. Promotion Synergy (passive) boosts Braz\'s Physical Damage by 15%, plus 6% for each promoted hero on the squad, up to 5 times (+30%, so +45% with a full squad of promoted heroes). Super Sensing (expertise) is +20% HP, Attack, and Defense and +10% skill cooldown speed. SSR skills it replaces: Rocket Spread 150.25% Physical Damage (1.55s cooldown), Intense Bombing 5 rockets at 150.50% each (9s cooldown), Zombie Killer +28.30% damage to Monsters, Special Tactics +10% HP/Attack/Defense. Hedge\'s verdict: promote. UR is the upgrade for Faction Clash and PvP. SSR Zombie Killer is the stronger Monster-farming passive, and that is the trade-off.',
+    notes: 'COMMUNITY-REPORTED (unofficial). Season 6 SSR→UR promotion. The name is Braz, a Blaster hero who deals Physical Damage. There is no hero named Blaz in that guide. Promotion opens week 3 of Season 6 and stays open until the season ends. Requirements: SSR Braz at 5 stars (no level requirement) and 1 UR Hero Badge from Season Goals at 500,000 total War Merit. After promotion, stars reset to 3, skills reset to level 1, hero level is kept, the SSR Wall of Honor disappears, Skill Medals return by mail, Wall of Honor shards return as hero-specific SSR shards, and shards spent going from 0 to 5 stars are not returned. Returning from 3 to 5 stars costs 1,600 SSR shards. SSR and SSR Universal shards both work on the UR version. UR skills: Rocket Blast (auto) deals Physical Damage equal to 446.96% of Attack to 1 enemy. Ancestral Wrath (tactics) deals Physical Damage equal to 366.52% of Attack to all enemies and reduces their attack speed by 30% for 8 seconds. Promotion Synergy (passive) boosts Braz\'s Physical Damage by 15%, plus 6% for each promoted hero on the squad, up to 5 times (+30%, so +45% with a full squad of promoted heroes). Super Sensing (expertise) is +20% HP, Attack, and Defense and +10% skill cooldown speed. SSR skills it replaces: Rocket Spread 150.25% Physical Damage (1.55s cooldown), Intense Bombing 5 rockets at 150.50% each (9s cooldown), Zombie Killer +28.30% damage to Monsters, Special Tactics +10% HP/Attack/Defense. community reports\'s verdict: promote. UR is the upgrade for Faction Clash and PvP. SSR Zombie Killer is the stronger Monster-farming passive, and that is the trade-off.',
     skillFocus: 'Ancestral Wrath (AoE attack-speed debuff) first after promotion → Promotion Synergy second',
     exclusiveWeapon: false,
   },
@@ -356,8 +356,7 @@ export const HERO_BY_PLAYSTYLE = {
 };
 
 // ── Exclusive Weapons — Full Detail ──────────────────────────────────
-// All data sourced from cpt-hedge.com. Powered by cpt-hedge.com attribution
-// is rendered in the system prompt when this section is included.
+// Exclusive Weapon data is community-reported and unofficial.
 export interface ExclusiveWeaponEntry {
   hero: string;
   heroType: 'tank' | 'aircraft' | 'missile';
@@ -651,8 +650,8 @@ export const EXCLUSIVE_WEAPONS: ExclusiveWeaponEntry[] = [
     l30Name: 'Tesla Barrier',
     l30Effect: 'Once fully charged, generate a shield that resists 1 Control effect (Stun, Overwhelm, Taunt), lasting 3 seconds.',
     mechanic: 'Charge: each auto-attack grants 1 charge, max 3. Triggers EM Charge (back-row attack) and Tesla Barrier (control resistance). Shield Damage: damages only the target\'s shield, not HP — no effect if target has no shield.',
-    verdict: 'Unlock for the stat boost, but NOT a game-changer. Shield Damage is limited by rarity of shields in combat (Lucius EW is the main shield source). Control resistance is genuinely useful vs Schuyler\'s Stun, Williams\'s Overwhelm, or McGregor\'s Taunt. Hedge explicitly recommends waiting for off-season Black Market rather than rushing.',
-    note: 'Not a game-changer per Hedge. Control resistance + situational shield damage. Consider waiting for off-season Black Market. Build after core squad weapons are established.',
+    verdict: 'Unlock for the stat boost, but NOT a game-changer. Shield Damage is limited by rarity of shields in combat (Lucius EW is the main shield source). Control resistance is genuinely useful vs Schuyler\'s Stun, Williams\'s Overwhelm, or McGregor\'s Taunt. Community reports recommend waiting for off-season Black Market rather than rushing.',
+    note: 'Not a game-changer per community reports. Control resistance + situational shield damage. Consider waiting for off-season Black Market. Build after core squad weapons are established.',
   },
   {
     hero: 'Morrison',
@@ -874,10 +873,10 @@ ${HERO_SKILL_RULES.map(r => `- ${r}`).join('\n')}
 ### Promotion Strategy
 ${HERO_PROMOTION_NOTES.map(n => `- ${n}`).join('\n')}
 
-### Exclusive Weapons — Priority Tier List (Powered by cpt-hedge.com)
+### Exclusive Weapons — Priority Tier List
 ${ewSortedByPriority.map(ew => `- **${ew.hero}** (Priority #${ew.priority}, S${ew.season} W${ew.week}): ${ew.note}`).join('\n')}
 
-### Exclusive Weapons — Full Skill Detail (Powered by cpt-hedge.com)
+### Exclusive Weapons — Full Skill Detail
 Complete L1/L10/L20/L30 breakdown for every EW currently in the game. When a commander asks what a specific EW does or how it scales, answer from this section. Lead with availability (season + week) so they know when it's on their server, then provide the skill detail.
 
 ${ewDetailSection}

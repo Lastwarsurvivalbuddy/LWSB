@@ -5,7 +5,7 @@
  * Source: lastwarhandbook.com/calculators/t10-research
  * Confirmed: Node names, count, max levels, troop types, resource types
  * PENDING: Per-level resource costs (client-rendered — not extractable from HTML)
- * Update target: cpt-hedge.com data OR manual calculator scrape
+ * Update target: community-reported data OR manual calculator scrape
  *
  * Last updated: March 6, 2026
  */
@@ -47,7 +47,7 @@ export const GATEKEEPER_NODES: GatekeeperNode[] = [
     name: 'Special Forces Foundation',
     order: 1,
     maxLevel: 10,
-    costsPerLevel: null, // ⚠️ PENDING — cpt-hedge or manual scrape
+    costsPerLevel: null, // ⚠️ PENDING — community-reported data or manual scrape
   },
   {
     id: 'elite_training_protocol',
@@ -174,6 +174,6 @@ T10 troops (Infantry, Cavalry, Ranged) are unlocked through the Special Forces r
 
 **Key decision point:** Use this when a player is deciding whether to start gatekeepers now or keep banking Valor Badges. Most useful once T9 core is stable.
 
-⚠️ Exact per-level resource costs pending — will be added when cpt-hedge data is available.
+⚠️ Exact per-level resource costs pending — will be added when community-reported data is available.
 `.trim();
 }

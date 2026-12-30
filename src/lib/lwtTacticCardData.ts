@@ -1,5 +1,5 @@
 // lwtTacticCardData.ts
-// Source: cpt-hedge.com/guides/season-5-tactics-cards (Dec 24, 2025)
+// Source: community-reported Season 5 tactics cards guide (Dec 24, 2025)
 // Covers Season 4 (Evernight Isle) + Season 5 (Wild West) Tactics Card system
 
 export const lwtTacticCardData = {
@@ -220,6 +220,6 @@ Core Cards have an additional restriction: cards in active cooldown cannot be sw
   applicability: {
     seasons: ["Season 4 (Evernight Isle)", "Season 5 (Wild West)"],
     note: "Regular Tactics Cards are season-specific and go inactive during off-season. Core Cards remain active always.",
-    source: "cpt-hedge.com/guides/season-5-tactics-cards",
+    source: "community-reported/season-5-tactics-cards",
   },
 };

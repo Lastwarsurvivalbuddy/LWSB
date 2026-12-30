@@ -1,7 +1,7 @@
 // lwtHotDealsData.ts
 // Hot Deals spend intelligence
-// Schedule and current rotation: public cpt-hedge.com hot deals guide, 2026-12-17.
-// REPORTED BY CPT-HEDGE (unofficial).
+// Schedule and current rotation: community-reported hot deals guide, 2026-12-17.
+// COMMUNITY-REPORTED (unofficial).
 
 export const REMOVED_HOT_DEALS = [
   {
@@ -22,7 +22,7 @@ export const REMOVED_HOT_DEALS = [
 ] as const;
 
 export const HOT_DEAL_SCHEDULE = {
-  source: 'REPORTED BY CPT-HEDGE (unofficial)',
+  source: 'COMMUNITY-REPORTED (unofficial)',
   verified: '2026-12-17',
   appliesFrom: 'Season 1 onward. A new season resets this schedule to Week 1, even if the previous week was mid-cycle.',
   seasonNote:
@@ -211,7 +211,7 @@ export function getHotDealsSummary(): string {
 
   return `
 ## Hot Deals — Spend Intelligence
-REPORTED BY CPT-HEDGE (unofficial). Schedule checked 2026-12-17.
+COMMUNITY-REPORTED (unofficial). Schedule checked 2026-12-17.
 
 ### Season schedule (8 weeks)
 ${season}

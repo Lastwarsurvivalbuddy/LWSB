@@ -1,6 +1,6 @@
 // lwtHeroSquadData.ts
 // Hero Squad Composition, Game-Stage Meta, Mixed Squads, Hero Power-Up Guide, Battle Report Analysis
-// Sources: cpt-hedge.com, allclash.com, lastwarhandbook.com, packsify.com, bluestacks.com
+// Sources: community-reported guides, allclash.com, lastwarhandbook.com, packsify.com, bluestacks.com
 // Session 59 — original build
 // Session 72 — added: battle report formation detection, morale system deep-dive,
 //   Swift/Schuyler/Sarah/Carlie non-obvious mechanics, EW tier, damage type layer,
