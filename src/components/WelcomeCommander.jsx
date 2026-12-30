@@ -353,7 +353,6 @@ export default function WelcomeCommander({ onComplete }) {
   const [showBuddy, setShowBuddy] = useState(false);
   const [showCommander, setShowCommander] = useState(false);
   const [showSub, setShowSub] = useState(false);
-  const [showHedge, setShowHedge] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
@@ -371,8 +370,6 @@ export default function WelcomeCommander({ onComplete }) {
     setShowBuddy(true);
     setTimeout(() => setShowCommander(true), 500);
     setTimeout(() => setShowSub(true), 1200);
-    // Hedge attribution stamps in after the sub-line settles
-    setTimeout(() => setShowHedge(true), 1800);
     setTimeout(() => setPhase("fizzle"), TOTAL_DURATION - 2900);
     setTimeout(() => {
       onComplete?.();
@@ -440,36 +437,6 @@ export default function WelcomeCommander({ onComplete }) {
           @keyframes vignettePulse {
             0%, 100% { opacity: 0.8; } 50% { opacity: 0.6; }
           }
-          /* Hedge attribution — amber stamp + bracket glow */
-          @keyframes hedgeStamp {
-            0% { opacity: 0; letter-spacing: 0.4em; transform: scaleX(1.08); }
-            60% { opacity: 1; letter-spacing: 0.18em; transform: scaleX(1.0); }
-            100% { opacity: 1; letter-spacing: 0.16em; transform: scaleX(1.0); }
-          }
-          @keyframes amberPulse {
-            0%, 100% {
-              text-shadow:
-                0 0 4px #ffaa00,
-                0 0 12px #ff8800,
-                0 0 24px #ff6600,
-                0 0 2px #ffcc44;
-            }
-            50% {
-              text-shadow:
-                0 0 8px #ffbb00,
-                0 0 20px #ff9900,
-                0 0 40px #ff7700,
-                0 0 4px #ffdd66;
-            }
-          }
-          @keyframes bracketFlicker {
-            0%, 100% { opacity: 1; }
-            12% { opacity: 0.6; }
-            13% { opacity: 1; }
-            55% { opacity: 1; }
-            56% { opacity: 0.7; }
-            57% { opacity: 1; }
-          }
           .buddy-text {
             animation: buddyStamp 0.5s cubic-bezier(0.22,1,0.36,1) both,
                        bigFlicker 4s 0.5s infinite,
@@ -485,11 +452,6 @@ export default function WelcomeCommander({ onComplete }) {
           }
           .bloom-buddy { animation: bloomErupt 1.4s ease-out both; }
           .bloom-commander { animation: bloomCommander 1.6s ease-out both; }
-          .hedge-attribution {
-            animation: hedgeStamp 0.6s cubic-bezier(0.22,1,0.36,1) both,
-                       amberPulse 2.8s 0.6s ease-in-out infinite,
-                       bracketFlicker 5s 0.6s infinite;
-          }
         `}</style>
 
         {/* CRT scanlines */}
@@ -520,16 +482,6 @@ export default function WelcomeCommander({ onComplete }) {
             position: "fixed", inset: 0,
             background: "radial-gradient(ellipse at 50% 55%, rgba(240,10,0,0.26) 0%, transparent 55%)",
             pointerEvents: "none", zIndex: 1,
-          }} />
-        )}
-
-        {/* Hedge attribution — amber bloom behind the box */}
-        {showHedge && (
-          <div style={{
-            position: "fixed", inset: 0,
-            background: "radial-gradient(ellipse at 50% 68%, rgba(180,90,0,0.12) 0%, transparent 45%)",
-            pointerEvents: "none", zIndex: 1,
-            animation: "vignettePulse 3s ease-in-out infinite",
           }} />
         )}
 
@@ -568,22 +520,6 @@ export default function WelcomeCommander({ onComplete }) {
             </div>
           )}
 
-          {/* ── HEDGE ATTRIBUTION — amber bracket stamp ── */}
-          {showHedge && (
-            <div className="hedge-attribution" style={{
-              marginTop: "20px",
-              color: "#ffaa00",
-              fontSize: "10px",
-              fontWeight: "bold",
-              letterSpacing: "0.16em",
-              padding: "5px 14px",
-              border: "1px solid #aa6600",
-              boxShadow: "0 0 8px #ff880044, 0 0 20px #ff660022, inset 0 0 6px #ff770011",
-              background: "rgba(80, 30, 0, 0.25)",
-            }}>
-              [ POWERED BY CPT-HEDGE.COM ]
-            </div>
-          )}
         </div>
       </div>
     );

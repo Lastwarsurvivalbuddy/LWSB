@@ -595,7 +595,7 @@ export default function NewBattleHqPage() {
         {/* Footer attribution */}
         <div className="mt-10 pt-6 border-t border-zinc-900 text-center">
           <p className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase">
-            Powered by lastwarsurvivalbuddy.com · Data from cpt-hedge.com
+            Powered by lastwarsurvivalbuddy.com
           </p>
         </div>
       </div>

@@ -558,15 +558,6 @@ function Footer() {
           className="text-[#e8a020] hover:underline"
         >
           LastWarSurvivalBuddy.com
-        </a>{' '}
-        +{' '}
-        <a
-          href="https://cpt-hedge.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#e8a020] hover:underline"
-        >
-          cpt-hedge.com
         </a>
       </p>
     </footer>
