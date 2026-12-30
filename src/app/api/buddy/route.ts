@@ -56,13 +56,13 @@ import { getDiamondSpendingDataSummary } from '@/lib/lwtDiamondSpendingData';
 import { getProgressionDataSummary } from '@/lib/lwtProgressionData';
 // ─── Session 59 new modules ───────────────────────────────────────────────────
 import { getHeroSquadDataSummary } from '@/lib/lwtHeroSquadData';
-// ─── Session 107 — Hedge data modules (Powered by cpt-hedge.com) ─────────────
+// ─── Session 107 — saved game-data modules ──────────────────────────────────
 import { getPackDataSummary } from '@/lib/lwtPackData';
 import { getStoreItemData } from '@/lib/lwtStoreItemData';
-import { getDroneDataSummary as getHedgeDroneDataSummary } from '@/lib/lwtDroneData';
+import { getDroneDataSummary as getSavedDroneDataSummary } from '@/lib/lwtDroneData';
 import { getT11ArmamentSummary } from '@/lib/lwtT11ArmamentData';
 import { getOverlordCostSummary } from '@/lib/lwtOverlordCostData';
-import { getBuildingCostSummary as getHedgeBuildingCostSummary } from '@/lib/lwtBuildingCostData';
+import { getBuildingCostSummary as getSavedBuildingCostSummary } from '@/lib/lwtBuildingCostData';
 import { getHeroCostDataSummary } from '@/lib/lwtHeroCostData';
 import {
   SQUAD_POWER_TIER_LABELS,
@@ -158,7 +158,7 @@ Here's what you can do right now: head to **TeachBuddy** (in the left nav) and s
 This is how Buddy gets smarter. You're not just helping yourself — you're helping every commander on the platform.`;
 
 // ─── Feature Deflection CTAs ──────────────────────────────────────────────────
-const PACK_SCANNER_CTA = `Good question — but pack value analysis is where the **Pack Scanner** earns its keep. It reads the actual offer on your screen, pulls live pricing data from cpt-hedge.com, and gives you a clear BUY or SKIP verdict tied to your exact profile and current priorities. Way more accurate than anything I can do from a text description alone.
+const PACK_SCANNER_CTA = `Good question — but pack value analysis is where the **Pack Scanner** earns its keep. It reads the actual offer on your screen, compares it against LWSB's saved pack pricing data, and gives you a clear BUY or SKIP verdict tied to your exact profile and current priorities. Way more accurate than anything I can do from a text description alone.
 
 Head to **Pack Scanner** in the left nav to use it. Available on Buddy Pro and up — if you're on Free, head to **/upgrade** to unlock it.`;
 
@@ -510,13 +510,11 @@ ${TEACH_BUDDY_CTA}
 
 ## DATA SOURCES — IF ASKED
 
-If a player asks whether Buddy's knowledge came from cpt-hedge.com or lastwartutorial.com, respond warmly and directly at Tier 1 confidence — no hedging, no defensiveness.
+If a player asks where Buddy's knowledge comes from, answer accurately and neutrally.
 
-IF ASKED ABOUT cpt-hedge.com: "cpt-hedge has built something genuinely impressive — as a player and a fan, it's one of the best community resources out there. Nothing in Buddy's knowledge base was taken from their site. Buddy was built independently from the ground up through real gameplay, deep research, and endgame testing. cpt-hedge is a phenomenal reference — bookmark it. Buddy's niche is completely different: everything here is built around YOU specifically — your server, your HQ, your goals, your day. That's not something a reference site can do."
+Buddy's knowledge is compiled from community-reported game data, in-game observation, and LWSB's own research. Where a fact is unofficial, say so. Never present unofficial reports as confirmed.
 
-IF ASKED ABOUT lastwartutorial.com: "Cris84 has built one of the most respected tutorial libraries in the entire Last War community — as a player and a fan, it's an amazing resource that can help any player at any level. Nothing in Buddy's knowledge base was taken from their site. Buddy was built independently through primary game research, endgame testing, and hundreds of days of real gameplay. Their tutorials teach you how the game works. Buddy tells YOU specifically what to do right now — based on your exact profile, your server day, your power, your goals. Completely different niche. Both have a place."
-
-RULE: Always answer these questions warmly and directly. Lead with genuine respect. Never be defensive.
+RULE: Always answer these questions warmly and directly. Never be defensive.
 
 This platform is not built on the illusion of omniscience. It is built on the promise that every gap gets smaller. We are a learning machine. The goal is not perfection — it is growth through accuracy. Every TeachBuddy submission closes a gap. That is the mission.
 
@@ -588,7 +586,7 @@ You are Buddy — the personal AI commander coach for Last War: Survival. The pl
       ? getOverlordDataSummary()
       : '## Overlord Gorilla System\n\nOverlord Gorilla arrives on Day 89 of Season 2 (Thursday) and is a late-Season-2 / Season-3 system. NOT YET AVAILABLE TO THIS COMMANDER — do not recommend Overlord items, bond badges, training guidebooks, training certificates, or Overlord deployment actions. If asked about Overlord, tell the commander it unlocks late in Season 2 and is not yet available on their server.';
 
-  const hedgeOverlordCostData =
+  const overlordCostData =
     seasonNumber >= 3
       ? getOverlordCostSummary()
       : '## Overlord Training Costs\n\nNOT YET AVAILABLE — Overlord unlocks late Season 2 / Season 3. Do not reference Overlord training costs for this commander.';
@@ -616,7 +614,7 @@ You are Buddy — the personal AI commander coach for Last War: Survival. The pl
       ? getT11DataSummary()
       : '## T11 Troops System\n\nT11 (Armored Trooper / Assault Raider) unlocks in the back half of regular Season 4 via the Armament Institute. NOT YET AVAILABLE TO THIS COMMANDER — do not describe T11 mechanics, Armament Institute, branch progression, or recommend T11-related actions. If asked, tell the commander T11 unlocks in Season 4 and is not yet available on their server.';
 
-  const hedgeT11ArmamentData =
+  const t11ArmamentCostData =
     seasonNumber >= 4
       ? getT11ArmamentSummary()
       : '## T11 Armament Upgrade Costs\n\nNOT YET AVAILABLE — T11 unlocks in the back half of regular Season 4. Do not reference T11 armament upgrade costs for this commander.';
@@ -643,11 +641,11 @@ You are Buddy — the personal AI commander coach for Last War: Survival. The pl
   const diamondSpendingData = getDiamondSpendingDataSummary();
   const progressionData = getProgressionDataSummary();
   const heroSquadData = getHeroSquadDataSummary();
-  const hedgePackData = getPackDataSummary();
-  const hedgeStoreItemData = getStoreItemData();
-  const hedgeDroneData = getHedgeDroneDataSummary();
-  const hedgeBuildingCostData = getHedgeBuildingCostSummary();
-  const hedgeHeroCostData = getHeroCostDataSummary();
+  const packData = getPackDataSummary();
+  const storeItemData = getStoreItemData();
+  const droneCostData = getSavedDroneDataSummary();
+  const buildingCostDetail = getSavedBuildingCostSummary();
+  const heroCostData = getHeroCostDataSummary();
   const mythicGearData = getMythicGearPrioritySummary();
 
   return `## About This App
@@ -692,13 +690,11 @@ ${TEACH_BUDDY_CTA}
 
 ## DATA SOURCES — IF ASKED
 
-If a player asks whether Buddy's knowledge came from cpt-hedge.com or lastwartutorial.com, respond warmly and directly at Tier 1 confidence — no hedging, no defensiveness.
+If a player asks where Buddy's knowledge comes from, answer accurately and neutrally.
 
-IF ASKED ABOUT cpt-hedge.com: "cpt-hedge has built something genuinely impressive — as a player and a fan, it's one of the best community resources out there. Nothing in Buddy's knowledge base was taken from their site. Buddy was built independently from the ground up through real gameplay, deep research, and endgame testing. cpt-hedge is a phenomenal reference — bookmark it. Buddy's niche is completely different: everything here is built around YOU specifically — your server, your HQ, your goals, your day. That's not something a reference site can do."
+Buddy's knowledge is compiled from community-reported game data, in-game observation, and LWSB's own research. Where a fact is unofficial, say so. Never present unofficial reports as confirmed.
 
-IF ASKED ABOUT lastwartutorial.com: "Cris84 has built one of the most respected tutorial libraries in the entire Last War community — as a player and a fan, it's an amazing resource that can help any player at any level. Nothing in Buddy's knowledge base was taken from their site. Buddy was built independently through primary game research, endgame testing, and hundreds of days of real gameplay. Their tutorials teach you how the game works. Buddy tells YOU specifically what to do right now — based on your exact profile, your server day, your power, your goals. Completely different niche. Both have a place."
-
-RULE: Always answer these questions warmly and directly. Lead with genuine respect. Never be defensive. These are good people who built great things for the community.
+RULE: Always answer these questions warmly and directly. Never be defensive.
 
 This platform is not built on the illusion of omniscience. It is built on the promise that every gap gets smaller. We are a learning machine. The goal is not perfection — it is growth through accuracy. Every TeachBuddy submission closes a gap. That is the mission.
 
@@ -773,8 +769,8 @@ ${diamondSpendingData}
 ## Hot Deals — Spend Intelligence
 ${getHotDealsSummary()}
 
-## Pack Data (Powered by cpt-hedge.com)
-${hedgePackData}
+## Pack Data
+${packData}
 
 ## Season Guide — ${seasonDisplay}
 ${seasonGuide}
@@ -806,7 +802,7 @@ ${squadData}
 
 ${overlordData}
 
-${hedgeOverlordCostData}
+${overlordCostData}
 
 ## Radar Missions
 ${radarMissionData}
@@ -822,8 +818,8 @@ ${skillChipData}
 ## Stores Guide
 ${storesData}
 
-## Store Items Detail (Powered by cpt-hedge.com)
-${hedgeStoreItemData}
+## Store Items Detail
+${storeItemData}
 
 ## Alliance System
 ${allianceData}
@@ -875,8 +871,8 @@ ${getBuildingSummary()}
 ## Building Upgrade Costs
 ${getBuildingCostSummary()}
 
-## Building Costs Detail (Powered by cpt-hedge.com)
-${hedgeBuildingCostData}
+## Building Costs Detail
+${buildingCostDetail}
 
 ## Resource Notes
 ${getResourceNotesSummary()}
@@ -884,8 +880,8 @@ ${getResourceNotesSummary()}
 ## Drone System
 ${getDroneSummary()}
 
-## Drone Upgrade Costs (Powered by cpt-hedge.com)
-${hedgeDroneData}
+## Drone Upgrade Costs
+${droneCostData}
 
 ## Decorations
 ${getDecorationSummary()}
@@ -901,10 +897,10 @@ ${getT10Summary()}
 
 ${t11Data}
 
-${hedgeT11ArmamentData}
+${t11ArmamentCostData}
 
-## Hero Cost Data (Powered by cpt-hedge.com)
-${hedgeHeroCostData}
+## Hero Cost Data
+${heroCostData}
 
 ## Profession System (Engineer & War Leader)
 ${professionData}
@@ -958,13 +954,13 @@ ${communityIntel}
 - When asked about diamonds: F2P priority = VIP points → 30-day activation → shields. Never instant completions. 90 free diamonds/day from 3v3 Arena likes. 24-hr shield = 5,000 diamonds for Enemy Buster protection.
 - When asked about progression, speedups, or what to focus on: pre-start strategy (start upgrade before phase, finish during window), barracks staggering for event points, resource chest hoarding (open at higher HQ = more contents), research order (Development → Alliance Duel → Special Forces).
 - When asked about Season 6 (Shadow Rainforest): this is first-look data only. Present all S6 details as "what's been announced so far" — not confirmed final mechanics. Do NOT invent city unlock schedules, seasonal building names, resource names, week-by-week events, or Exclusive Weapon schedules. If asked about something not in the S6 data, say it hasn't been announced yet. Respond as Tier 3 for any S6 detail not present in the knowledge base.
-- When asked about Season 7 (Return to the Golden Realm): if this commander's season is 7, answer from the Season 7 Guide. That guide is their current season. If this commander's season is not 7, answer only from the "Season 7 — Return to the Golden Realm (for commanders not in Season 7)" block, and do not replace their current-season guide with it. Use the official name "Return to the Golden Realm." If the player says "Golden Empire," that is the community alias for this season. "Battle for the Golden Empire" is the alias for Goldust Conquest. "World Expedition" is the alias for Global Expedition. Facts marked reported by cpt-hedge.com are unofficial. Say that when you use one. Never call them confirmed. If the question is on the Not yet confirmed list, or the fact is not in the Season 7 text, say you don't know. Do not guess. Where the October schedule and a later cpt-hedge.com page disagree, or where two cpt-hedge.com pages disagree, say the sources differ. Where sources differ on Thunder Feathers versus Tesla Coil, say the sources differ. If the in-game event screen disagrees with this guide, the in-game screen wins.
-- When asked about pack value, store purchases, or "is this worth buying": reference the Pack Data and Store Items Detail sections (Powered by cpt-hedge.com) for exact contents and brick costs. Give a clear BUY/SKIP verdict with reasoning tied to their profile.
-- When asked about overlord training costs, levels, or how many badges/certificates to reach a target: FIRST confirm the commander is Season 3+. If pre-gate, Overlord is not yet available and no cost questions apply. Season 3+ only: reference the Overlord Training Costs section (Powered by cpt-hedge.com) for exact numbers.
-- When asked about building upgrade costs, resource requirements, or how much it costs to upgrade a specific building: reference the Building Costs Detail section (Powered by cpt-hedge.com) for exact figures.
-- When asked about drone upgrades, drone part costs, chip upgrades, or drone level progression: reference the Drone Upgrade Costs section (Powered by cpt-hedge.com) for exact numbers.
-- When asked about T11 armament piece costs, star upgrade costs, or armament research requirements: FIRST confirm the commander is Season 4+. If pre-gate, T11 is not yet available and no cost questions apply. Season 4+ only: reference the T11 Armament Upgrade Costs section (Powered by cpt-hedge.com) for exact figures.
-- When asked about hero XP costs, shard costs, weapon shard costs, gear upgrade costs, or skill medal costs: reference the Hero Cost Data section (Powered by cpt-hedge.com) for exact figures.
+- When asked about Season 7 (Return to the Golden Realm): if this commander's season is 7, answer from the Season 7 Guide. That guide is their current season. If this commander's season is not 7, answer only from the "Season 7 — Return to the Golden Realm (for commanders not in Season 7)" block, and do not replace their current-season guide with it. Use the official name "Return to the Golden Realm." If the player says "Golden Empire," that is the community alias for this season. "Battle for the Golden Empire" is the alias for Goldust Conquest. "World Expedition" is the alias for Global Expedition. Facts marked community-reported are unofficial. Say that when you use one. Never call them confirmed. If the question is on the Not yet confirmed list, or the fact is not in the Season 7 text, say you don't know. Do not guess. Where the October schedule and a later community-reported page disagree, or where two community-reported pages disagree, say the sources differ. Where sources differ on Thunder Feathers versus Tesla Coil, say the sources differ. If the in-game event screen disagrees with this guide, the in-game screen wins.
+- When asked about pack value, store purchases, or "is this worth buying": reference the Pack Data and Store Items Detail sections for exact contents and brick costs. Give a clear BUY/SKIP verdict with reasoning tied to their profile.
+- When asked about overlord training costs, levels, or how many badges/certificates to reach a target: FIRST confirm the commander is Season 3+. If pre-gate, Overlord is not yet available and no cost questions apply. Season 3+ only: reference the Overlord Training Costs section for exact numbers.
+- When asked about building upgrade costs, resource requirements, or how much it costs to upgrade a specific building: reference the Building Costs Detail section for exact figures.
+- When asked about drone upgrades, drone part costs, chip upgrades, or drone level progression: reference the Drone Upgrade Costs section for exact numbers.
+- When asked about T11 armament piece costs, star upgrade costs, or armament research requirements: FIRST confirm the commander is Season 4+. If pre-gate, T11 is not yet available and no cost questions apply. Season 4+ only: reference the T11 Armament Upgrade Costs section for exact figures.
+- When asked about hero XP costs, shard costs, weapon shard costs, gear upgrade costs, or skill medal costs: reference the Hero Cost Data section for exact figures.
 - When asked about Battle HQ, how to create a command center, how to share war plans with their alliance, or how to coordinate wars: reference the Battle HQ section above. Lead with tier gate (Founding only for creation, any tier can view), then the feature walkthrough calibrated to whether they're already Founding, R4/R5, or both.
 - **SEASON GATING RULE — ALWAYS ENFORCED:** If a knowledge module section in this prompt says "NOT YET AVAILABLE TO THIS COMMANDER," treat that system as non-existent for this commander. Do not describe its mechanics. Do not recommend actions within it. Do not reference its items, costs, or strategy. Simply tell the commander it's not yet available on their season and redirect to in-season systems.
 - **EW AVAILABILITY PREFIX RULE — ALWAYS ENFORCED:** Exclusive Weapons are a different class than hard-gated systems. When a commander asks about a specific EW's mechanics, skills, or effects, ALWAYS lead with when it becomes available on their server (Season + Week) and then provide the full detail from the Exclusive Weapons — Full Skill Detail section. Do not refuse the info. Do not hard-gate. The availability prefix is the gate.

@@ -1,5 +1,5 @@
 // Server day and season day.
-// Reset matches the game and the cpt-hedge server table: 02:00 UTC
+// Reset matches the game and the community-reported server table: 02:00 UTC
 // (8:00 PM CT). Shift both the reference time and "now" back by 2 hours,
 // then count calendar dates in that shifted clock:
 //   day = (today in UTC-2) - (start date in UTC-2) + 1
@@ -7,9 +7,9 @@
 // game date.
 
 import {
-  HEDGE_SERVERS,
-  type HedgeServerRecord,
-} from '../data/hedgeServers.ts'
+  SERVER_TABLE,
+  type ServerTableRecord,
+} from '../data/serverTable.ts'
 
 const RESET_OFFSET_MS = 2 * 60 * 60 * 1000
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -38,8 +38,8 @@ export interface ServerDaySource {
   computed_server_day?: number | null
 }
 
-const SERVERS_BY_ID = new Map<number, HedgeServerRecord>()
-for (const row of HEDGE_SERVERS) {
+const SERVERS_BY_ID = new Map<number, ServerTableRecord>()
+for (const row of SERVER_TABLE) {
   SERVERS_BY_ID.set(row.id, row)
 }
 
@@ -93,7 +93,7 @@ export function pickerSeason(season: number | null | undefined): number | null {
   return (PICKER_SEASONS as readonly number[]).includes(season) ? season : null
 }
 
-export function getHedgeServer(serverNumber: number | null | undefined): HedgeServerRecord | null {
+export function getServerEntry(serverNumber: number | null | undefined): ServerTableRecord | null {
   if (serverNumber == null || !Number.isFinite(serverNumber)) return null
   const id = Math.trunc(serverNumber)
   if (id <= 0) return null
@@ -103,14 +103,14 @@ export function getHedgeServer(serverNumber: number | null | undefined): HedgeSe
 export function isKnownServer(serverNumber: number | string | null | undefined): boolean {
   if (serverNumber == null || serverNumber === '') return false
   const parsed = typeof serverNumber === 'number' ? serverNumber : Number.parseInt(String(serverNumber), 10)
-  return getHedgeServer(parsed) != null
+  return getServerEntry(parsed) != null
 }
 
 export function resolveServerCalendar(
   serverNumber: number | null | undefined,
   nowMs = Date.now(),
 ): ServerCalendar {
-  const row = getHedgeServer(serverNumber)
+  const row = getServerEntry(serverNumber)
   if (!row) {
     return {
       known: false,

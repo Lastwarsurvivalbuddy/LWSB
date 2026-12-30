@@ -19,7 +19,7 @@ const requiredInGuide = [
   '## Season 7 Guide — Return to the Golden Realm',
   'November 23, 2026',
   'servers 3-164',
-  'REPORTED BY CPT-HEDGE (unofficial)',
+  'COMMUNITY-REPORTED (unofficial)',
   'Combat Lab',
   'Meow-lody',
   'Dawnbound Pact',
@@ -97,8 +97,8 @@ const events = getEventDataSummary();
 if (!events.includes('80 Bounty Bullets') || !events.includes('5,000 Silver Bricks')) {
   throw new Error('Bounty Blitz daily rewards are missing from event data');
 }
-if (!events.includes('REPORTED BY CPT-HEDGE (unofficial)')) {
-  throw new Error('Bounty Blitz is not labeled as reported by cpt-hedge');
+if (!events.includes('COMMUNITY-REPORTED (unofficial)')) {
+  throw new Error('Bounty Blitz is not labeled as community-reported');
 }
 
 const combinedForQuestion = `${forSeason6.seasonGuide}\n${forSeason6.season7Upcoming}`;

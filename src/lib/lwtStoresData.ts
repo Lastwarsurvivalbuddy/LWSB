@@ -1,8 +1,8 @@
 // lwtStoresData.ts
-// Sources: lastwartutorial.com/stores/ + cpt-hedge.com/guides/stores (all store pages)
-// Full rewrite — merges original strategic advice with cpt-hedge brick-cost pricing data
+// Sources: lastwartutorial.com/stores/ + community-reported store guides (all store pages)
+// Full rewrite — merges original strategic advice with community-reported brick-cost pricing data
 // All prices in BRICKS unless otherwise noted. 1 brick ≈ $0.001 USD.
-// Currency conversion rates sourced from cpt-hedge.com
+// Currency conversion rates from community-reported data
 
 // ─────────────────────────────────────────────
 // BRICK CONVERSION REFERENCE
@@ -556,7 +556,7 @@ export const STORES_CRYSTAL = `
 CRYSTAL SHOP:
 Currency: Amethyst Crystal (cannot be bought with bricks)
 Location: Crystal Factory, during the Crystal Event. Limits reset on the 1st of each month.
-REPORTED BY CPT-HEDGE (unofficial).
+COMMUNITY-REPORTED (unofficial).
 
 ITEMS:
 - Gold Bricks: 500 for 5,000 Amethyst, ×24 per month
@@ -574,7 +574,7 @@ export const STORES_SEASON = `
 SEASON STORE:
 Currency: Season Merit (earned during the season — it cannot be purchased)
 Reset: Refreshes at the start of every season
-REPORTED BY CPT-HEDGE (unofficial).
+COMMUNITY-REPORTED (unofficial).
 
 PERMANENT ONE-TIME DECORATIONS:
 - Dominance Sanctuary: 1,000 Season Merit

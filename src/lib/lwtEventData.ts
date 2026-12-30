@@ -487,7 +487,7 @@ Day 5 remains the best day — 3 Arms Race phases overlap + 4x training multipli
 Never rush duel actions at reset — wait for the right Arms Race phase window.
 Hero Advancement speedups do NOT score Alliance Duel VS — use them during Arms Race Hero phase only.
 
-### Bounty Blitz — REPORTED BY CPT-HEDGE (unofficial)
+### Bounty Blitz — COMMUNITY-REPORTED (unofficial)
 Published Dec 10, 2026. A 6-day Hot Deals task event that runs in the same week as Bounty Hunter. It has its own tab next to Bounty Hunter. Tasks reset every day. Each task can be completed once per day. Unclaimed rewards are mailed the next day, and anything still unclaimed when the event ends is mailed too. Claim them yourself on the last day — mail that arrives after Bounty Hunter ends cannot be used until the next Bounty Hunter. Bounty Vouchers stay after the event.
 
 Daily tasks:
