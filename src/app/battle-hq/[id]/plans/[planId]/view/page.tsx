@@ -634,16 +634,7 @@ export default function BattlePlanViewPage() {
         <div className="pt-4 pb-8 text-center">
           <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase">
             Powered by{' '}
-            <span className="text-zinc-400">lastwarsurvivalbuddy.com</span> ·
-            Data from{' '}
-            <a
-              href="https://cpt-hedge.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-amber-500"
-            >
-              cpt-hedge.com
-            </a>
+            <span className="text-zinc-400">lastwarsurvivalbuddy.com</span>
           </div>
         </div>
       </div>
