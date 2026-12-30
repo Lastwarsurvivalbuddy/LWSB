@@ -36,7 +36,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { tier, ref_code } = await req.json()
+    const { tier, ref_code: bodyRefCode } = await req.json()
+    // Fall back to the lwsb_ref cookie, which the browser sends with this request.
+    let cookieRefCode: string | null = null
+    try {
+      const raw = req.cookies.get('lwsb_ref')?.value
+      cookieRefCode = raw ? decodeURIComponent(raw) : null
+    } catch {
+      cookieRefCode = null
+    }
+    const ref_code: unknown = bodyRefCode || cookieRefCode
     if (!tier || !PRICE_MAP[tier]) {
       return NextResponse.json({ error: 'Invalid tier' }, { status: 400 })
     }
@@ -48,7 +57,7 @@ export async function POST(req: NextRequest) {
       user_id: user.id,
       tier,
     }
-    if (ref_code && /^[a-zA-Z0-9-_]{3,32}$/.test(ref_code)) {
+    if (typeof ref_code === 'string' && /^[a-zA-Z0-9-_]{3,32}$/.test(ref_code)) {
       metadata.ref_code = ref_code
     }
 

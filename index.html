@@ -1129,7 +1129,8 @@
         try { ref = localStorage.getItem('lwsb_ref'); } catch (e) { ref = null; }
       }
       if (!ref || !REF_RE.test(ref)) return;
-      var links = document.querySelectorAll('a[href*="/signup"], a[href*="/signin"]');
+      // Carry the code on every link into the app (signup, sign-in, guide, affiliate), not just signup/sign-in.
+      var links = document.querySelectorAll('a[href*="lwsb.vercel.app"], a[href*="www.lastwarsurvivalbuddy.com"], a[href*="/signup"], a[href*="/signin"]');
       for (var i = 0; i < links.length; i++) {
         try {
           var url = new URL(links[i].href);

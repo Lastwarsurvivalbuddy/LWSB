@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { readReferralCode } from '@/lib/referral'
 
 const TIERS = [
   {
@@ -107,13 +108,9 @@ const COLOR_MAP: Record<string, Record<string, string>> = {
   },
 }
 
+// Referral code saved by ReferralCapture (cookie or localStorage) or passed as ?ref=.
 function getRefCode(): string | null {
-  if (typeof window === 'undefined') return null
-  try {
-    return localStorage.getItem('lwsb_ref') || null
-  } catch {
-    return null
-  }
+  return readReferralCode()
 }
 
 export default function UpgradePage() {
